@@ -179,7 +179,6 @@
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/googleplaystore.png",
     "file": "GooglePlayStore.apk",
     "packageName": "com.android.vending",
-    "preinstalled": true,
     "versionCode": 1,
     "category": "Tools",
     "tags": [
