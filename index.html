@@ -712,6 +712,22 @@ body {
 @media(max-width:750px) { .welcome-illustration { width:118px; } }
 @media(max-width:750px){ .welcome-panel{padding:28px 21px;} .welcome-tile{min-height:190px;} .welcome-art,.welcome-art img{height:90px;} .welcome-title{font-size:17px;} .welcome-detail{font-size:13px;} }
 @media(max-width:530px){ .welcome-tiles{grid-template-columns:1fr;} .welcome-tile{min-height:155px;} }
+/* One-time Entertainment install notice; fits the A5's 960 x 540 CSS viewport. */
+.ent-install-card { max-width:760px; max-height:94vh; padding:25px 28px; }
+.ent-install-label { flex:none!important; overflow:visible!important; color:var(--accent); font-size:11px; letter-spacing:1.6px; font-weight:800; margin-bottom:12px; }
+.ent-install-card .modal-title { flex:none; margin-bottom:15px; overflow-wrap:anywhere; }
+.ent-install-body { font-size:16px; line-height:1.5; color:var(--text2); }
+.ent-install-body p { margin:0 0 16px; }
+.ent-install-body strong { color:var(--text); }
+.ent-install-disclaimer { padding:15px; border-radius:12px; background:rgba(120,170,230,.10); font-size:14px; }
+.ent-install-option { display:flex; gap:15px; align-items:center; padding:15px; border:1px solid var(--border); border-radius:12px; }
+.ent-install-option[hidden] { display:none; }
+.ent-install-option input { width:24px; height:24px; flex:none; accent-color:var(--accent); }
+.ent-install-option:focus-within { outline:3px solid var(--accent); outline-offset:2px; }
+.ent-install-option small { display:block; font-size:13px; margin-top:4px; }
+.ent-install-actions { display:flex; gap:14px; justify-content:flex-end; flex:none!important; overflow:visible!important; margin:22px 0 0!important; padding:0!important; }
+@media(max-width:560px) { .ent-install-card{padding:22px;} .ent-install-actions{flex-direction:column-reverse;} .ent-install-actions .btn{justify-content:center;} }
+
 </style>
 </head>
 <body>
@@ -927,6 +943,27 @@ body {
      starts that app's install AND immediately preps the next step, so
      whatever the user returns to after handling the native installer is
      already the next one, ready to go. -->
+<!-- One-time Entertainment download acknowledgement. -->
+<div id="entInstallNotice" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="entInstallGreeting">
+ <div class="modal-card ent-install-card">
+  <div class="ent-install-label">ENTERTAINMENT</div>
+  <div class="modal-title" id="entInstallGreeting">A quick heads-up before you install</div>
+  <div class="ent-install-body">
+   <p>Before you install, remember to keep your Entertainment apps up to date. If an app stops working, check for an update using <strong>LinkDrop</strong>, available in <strong>Entertainment → Tools</strong>.</p>
+   <p class="ent-install-disclaimer">These apps are provided and maintained by third parties. Projector Guy does not own or maintain them. You’re responsible for keeping your apps up to date.</p>
+   <label id="entLinkDropOption" class="ent-install-option"><input id="entLinkDropChoice" type="checkbox"><span><strong>Also install LinkDrop</strong><small>Recommended for keeping your Entertainment apps up to date.</small></span></label>
+  </div>
+  <div class="ent-install-actions"><button id="entInstallCancel" class="btn nav-focusable" type="button">Go back</button><button id="entInstallAccept" class="btn btn-primary nav-focusable" type="button">I hear you loud and clear!</button></div>
+ </div>
+</div>
+<div id="entLinkDropFollowup" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="entLinkDropTitle">
+ <div class="modal-card ent-install-card">
+  <div class="modal-title" id="entLinkDropTitle">Next up: LinkDrop</div>
+  <div class="ent-install-body"><p>Finish installing <strong id="entFirstAppName">your chosen app</strong>, then select <strong>Install LinkDrop</strong> below.</p><p>You can also find LinkDrop later in Entertainment → Tools.</p></div>
+  <div class="ent-install-actions"><button id="entSkipLinkDrop" class="btn nav-focusable" type="button">Not now</button><button id="entInstallLinkDrop" class="btn btn-primary nav-focusable" type="button">Install LinkDrop</button></div>
+ </div>
+</div>
+
 <div id="installQueueModal" class="modal hidden">
   <div class="modal-card">
     <div class="modal-title" id="installQueueTitle">Install all</div>
@@ -1872,6 +1909,115 @@ document.addEventListener('click', e => {
 }, true);
 document.getElementById('preinstalledClose').addEventListener('click', () => preinstalledModal.classList.add('hidden'));
 preinstalledModal.addEventListener('click', e => { if (e.target === preinstalledModal) preinstalledModal.classList.add('hidden'); });
+
+// Entertainment notice is acknowledged once per installation, including app updates.
+const ENT_INSTALL_ACK_KEY = 'xbj_ent_install_ack_v1';
+const entInstallNotice = document.getElementById('entInstallNotice');
+const entInstallAccept = document.getElementById('entInstallAccept');
+const entInstallCancel = document.getElementById('entInstallCancel');
+const entLinkDropChoice = document.getElementById('entLinkDropChoice');
+const entLinkDropOption = document.getElementById('entLinkDropOption');
+const entLinkDropFollowup = document.getElementById('entLinkDropFollowup');
+let pendingEntertainmentInstall = null;
+let entNoticeAcknowledged = false;
+let entNoticeReturnFocus = null;
+function entertainmentNoticeAccepted() {
+  try { return entNoticeAcknowledged || localStorage.getItem(ENT_INSTALL_ACK_KEY) === '1'; }
+  catch (_) { return entNoticeAcknowledged; }
+}
+function linkDropInstalled() {
+  try { return !!(window.AndroidBridge && typeof AndroidBridge.isPackageInstalled === 'function'
+    && AndroidBridge.isPackageInstalled('com.linkdrop.tvapp')); } catch (_) { return false; }
+}
+function linkDropCatalogueApp() {
+  return visibleApps().find(a => a.packageName === 'com.linkdrop.tvapp');
+}
+function closeEntertainmentNotice() {
+  entInstallNotice.classList.add('hidden');
+  pendingEntertainmentInstall = null;
+  try { entNoticeReturnFocus?.focus(); } catch (_) {}
+}
+function startCatalogueDownload(app, href) {
+  if (!hasAndroidBridge()) { window.location.assign(href || appHref(app)); return; }
+  if (hasSplits(app)) {
+    if (typeof AndroidBridge.downloadAppSplits !== 'function') {
+      window.alert('Please update Projector Guy to install this app bundle.'); return;
+    }
+    AndroidBridge.downloadAppSplits(JSON.stringify(getSplitUrls(app)), app.name);
+  } else AndroidBridge.downloadApp(href || appHref(app), app.name);
+}
+function offerEntertainmentNotice(app, href, trigger) {
+  if (!app || !isHiddenApp(app) || entertainmentNoticeAccepted()) return false;
+  entNoticeReturnFocus = trigger;
+  pendingEntertainmentInstall = { app, href };
+  const user = (localStorage.getItem('xbj_username') || '').trim().replace(/^@+/, '');
+  document.getElementById('entInstallGreeting').textContent = user
+    ? 'A quick heads-up, @' + user : 'A quick heads-up before you install';
+  const canOffer = hasAndroidBridge() && typeof AndroidBridge.isPackageInstalled === 'function'
+    && app.packageName !== 'com.linkdrop.tvapp' && !!linkDropCatalogueApp() && !linkDropInstalled();
+  entLinkDropOption.hidden = !canOffer;
+  entLinkDropChoice.checked = false;
+  entInstallNotice.classList.remove('hidden');
+  entInstallAccept.focus();
+  return true;
+}
+entInstallCancel.addEventListener('click', closeEntertainmentNotice);
+entInstallAccept.addEventListener('click', () => {
+  const pending = pendingEntertainmentInstall;
+  if (!pending) return;
+  const companion = !entLinkDropOption.hidden && entLinkDropChoice.checked ? linkDropCatalogueApp() : null;
+  entNoticeAcknowledged = true;
+  try { localStorage.setItem(ENT_INSTALL_ACK_KEY, '1'); } catch (_) {}
+  closeEntertainmentNotice();
+  if (companion && !linkDropInstalled()) {
+    document.getElementById('entFirstAppName').textContent = pending.app.name;
+    entLinkDropFollowup.classList.remove('hidden');
+    document.getElementById('entInstallLinkDrop').focus();
+  }
+  try { startCatalogueDownload(pending.app, pending.href); }
+  catch (_) { window.alert('The download could not be started. Please try again.'); }
+});
+document.getElementById('entInstallLinkDrop').addEventListener('click', () => {
+  const app = linkDropCatalogueApp();
+  if (!app) return;
+  entLinkDropFollowup.classList.add('hidden');
+  if (!linkDropInstalled()) startCatalogueDownload(app);
+});
+document.getElementById('entSkipLinkDrop').addEventListener('click', () => {
+  entLinkDropFollowup.classList.add('hidden');
+  try { entNoticeReturnFocus?.focus(); } catch (_) {}
+});
+// Capture both card and hero downloads before the normal Android handoff.
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[data-app]');
+  if (!link || link.dataset.preinstalled === '1') return;
+  const app = visibleApps().find(a => a.name === link.dataset.app);
+  if (offerEntertainmentNotice(app, link.getAttribute('href'), link)) {
+    e.preventDefault(); e.stopImmediatePropagation();
+  }
+}, true);
+// Keep D-pad focus inside the popup, including older Android TV WebViews.
+document.addEventListener('keydown', e => {
+  const modal = !entInstallNotice.classList.contains('hidden') ? entInstallNotice
+    : !entLinkDropFollowup.classList.contains('hidden') ? entLinkDropFollowup : null;
+  if (!modal) return;
+  const key = e.key;
+  if (key === 'Escape' || key === 'BrowserBack' || e.keyCode === 27) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (modal === entInstallNotice) closeEntertainmentNotice();
+    else document.getElementById('entSkipLinkDrop').click();
+    return;
+  }
+  const controls = [...modal.querySelectorAll('button,input')].filter(el => !el.disabled && el.getClientRects().length);
+  const index = controls.indexOf(document.activeElement);
+  if (['ArrowDown','ArrowRight','ArrowUp','ArrowLeft','Tab'].includes(key)) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    const back = key === 'ArrowUp' || key === 'ArrowLeft' || (key === 'Tab' && e.shiftKey);
+    controls[(index + (back ? -1 : 1) + controls.length) % controls.length]?.focus();
+  } else if ((key === 'Enter' || e.keyCode === 23) && document.activeElement === entLinkDropChoice) {
+    e.preventDefault(); e.stopImmediatePropagation(); entLinkDropChoice.checked = !entLinkDropChoice.checked;
+  }
+}, true);
 
 // ── "Install all" queue ──
 // There's no signal from the native side for when an install actually

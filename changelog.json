@@ -1,5 +1,15 @@
 [
   {
+    "id": 36,
+    "date": "5 December 2026",
+    "title": "A clearer first Entertainment download",
+    "items": [
+      "A personalised, once-only notice explains third-party app maintenance before the first Entertainment download. Your acknowledgement is saved across app restarts and updates.",
+      "Choose Also install LinkDrop if it is not already installed. Your selected app starts first; when its installer finishes, choose Install LinkDrop to continue.",
+      "Entertainment access codes and downloads outside Entertainment keep their existing behaviour."
+    ]
+  },
+  {
     "id": 35,
     "date": "23 November 2026",
     "title": "Live update-alert test — 2.15.6",
