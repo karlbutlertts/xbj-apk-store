@@ -1,0 +1,15 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+const code=html.slice(html.indexOf('function canRestartSetup()'),html.indexOf('function setView('));
+let model='a5pro',calls=[];
+const bridge={canRestartA5Setup:()=>true,restartA5Setup:user=>calls.push(user)};
+const c=vm.createContext({AndroidBridge:bridge,window:{AndroidBridge:bridge},loadModel:()=>model,localStorage:{getItem:()=> 'customer'},MODEL_LABELS:{a5pro:'A5 Pro',360:'360'},esc:String,entertainmentIsUnlocked:()=>false});
+vm.runInContext(code,c);
+assert.match(c.renderSettings(),/data-action="restart-setup"/);
+c.restartSetup();assert.deepEqual(calls,['customer']);
+model='360';assert.doesNotMatch(c.renderSettings(),/data-action="restart-setup"/);c.restartSetup();assert.equal(calls.length,1);
+model='a5pro';c.window.AndroidBridge={};assert.doesNotMatch(c.renderSettings(),/data-action="restart-setup"/);c.restartSetup();assert.equal(calls.length,1);
+c.window.AndroidBridge={...bridge,canRestartA5Setup:()=>false};assert.doesNotMatch(c.renderSettings(),/data-action="restart-setup"/);
+c.window.AndroidBridge=undefined;assert.doesNotMatch(c.renderSettings(),/data-action="restart-setup"/);
+console.log('PASS: supported A5 restart, customer passed through, other models/older APK/browser excluded; no activation-storage mutations.');

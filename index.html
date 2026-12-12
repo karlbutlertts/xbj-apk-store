@@ -1502,6 +1502,20 @@ function renderSearchResults(q) {
   }
 }
 
+function canRestartSetup() {
+  const bridge = window.AndroidBridge;
+  return loadModel() === 'a5pro' && bridge
+    && typeof bridge.canRestartA5Setup === 'function'
+    && typeof bridge.restartA5Setup === 'function'
+    && bridge.canRestartA5Setup();
+}
+
+function restartSetup() {
+  if (canRestartSetup()) {
+    window.AndroidBridge.restartA5Setup(localStorage.getItem('xbj_username') || '');
+  }
+}
+
 function renderSettings() {
   const model = loadModel();
   const user = localStorage.getItem('xbj_username');
@@ -1530,6 +1544,7 @@ function renderSettings() {
           <button class="panel-btn nav-focusable" type="button" data-action="check-updates">Check</button>
         </div>
         ${model === '360' && window.AndroidBridge && typeof AndroidBridge.showProjectorOptimisation === 'function' ? `<div class="panel-row"><div class="panel-label"><b>Optimise projector</b><span>Netflix navigation and animation settings, with restore</span></div><button class="panel-btn nav-focusable" type="button" data-action="optimise-projector">Open</button></div>` : ''}
+        ${canRestartSetup() ? `<div class="panel-row"><div class="panel-label"><b>Run setup again</b><span>Reopen the A5 Pro setup guide. Your activation and saved settings are kept.</span></div><button class="panel-btn nav-focusable" type="button" data-action="restart-setup">Start</button></div>` : ''}
         ${installRow}
       </div>
     </section>`;
@@ -2094,6 +2109,7 @@ topbar.addEventListener('click', e => {
 });
 
 const ACTIONS = {
+  'restart-setup': restartSetup,
   'unlock-ent':        openEntOverlay,
   'go-entertainment':  () => setView('entertainment'),
   'check-updates':     checkForAppUpdates,
