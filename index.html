@@ -456,15 +456,11 @@ body {
   border:1px solid rgba(90,166,255,0.4); border-radius:999px;
   font-family:'DM Sans',sans-serif; font-size:14px; font-weight:800;
   cursor:pointer; padding:10px 22px; outline:none;
-  animation:generateBtnPulse 1.8s ease-in-out infinite;
+  box-shadow:none;
 }
 .ent-generate-btn:hover { color:var(--text); }
-.ent-generate-btn:focus-visible, .ent-generate-btn.nav-focus { color:var(--text); box-shadow:0 0 0 3px var(--accent); }
+.ent-generate-btn:focus-visible, .ent-generate-btn.nav-focus { color:var(--text); outline:3px solid var(--accent); outline-offset:3px; }
 .ent-generate-btn:disabled { opacity:0.6; cursor:default; animation:none; box-shadow:none; }
-@keyframes generateBtnPulse {
-  0%, 100% { box-shadow:0 0 0 0 rgba(90,166,255,0.55); }
-  50% { box-shadow:0 0 0 9px rgba(90,166,255,0); }
-}
 .ent-generated-code {
   margin:0 0 16px; padding:14px 18px; border-radius:14px;
   background:rgba(90,166,255,0.12); border:1px solid rgba(90,166,255,0.35);
