@@ -2281,7 +2281,7 @@ const previousRenderSettings=renderSettings;
 renderSettings=function(){
   const model=loadModel()||'other',b=window.AndroidBridge;
   let rows='';
-  if(b&&typeof b.showUpdateNotifications==='function')rows+=customerSettingsRow('Home-screen update alerts','See updates on your projector launcher','Open','customer-alerts');
+  if(model==='a5pro'&&b&&typeof b.showUpdateNotifications==='function')rows+=customerSettingsRow('Home-screen update alerts','See updates on your projector launcher','Open','customer-alerts');
   if(b&&typeof b.showProjectorOptimisation==='function'&&(model==='360'||model==='a5pro'))rows+=customerSettingsRow('Improve performance','Speed, sound and restore options for your projector','Open','customer-optimise');
   if(b&&typeof b.hasPictureSettings==='function'&&b.hasPictureSettings())rows+=customerSettingsRow('Picture & Sound shortcut','Set up the Menu button on your remote','Set up','customer-picture-shortcut');
   if(b&&typeof b.openNetworkSpeedChecker==='function')rows+=customerSettingsRow('Check internet speed','Help with buffering or slow downloads','Check','customer-network');

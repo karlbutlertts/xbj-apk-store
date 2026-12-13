@@ -28,9 +28,9 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.15.16.apk",
+    "file": "ProjectorGuyApp-2.15.17.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 63,
+    "versionCode": 64,
     "category": "Tools",
     "tags": [
       "tools"
@@ -39,10 +39,10 @@
     "rating": 5,
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
     "updated": "13 December 2026",
-    "downloads": "Simpler installs: skip enabled permission settings and resume automatically after Back",
-    "updatedAt": "2026-12-13T18:57:43.464Z",
-    "versionName": "2.15.16",
-    "sha256": "0f141d0ee9235680bcd67867a1d1e098ec3ed9e1eb336fd87a49245a91a2145c"
+    "downloads": "Simpler menus, installed app shortcuts and separate update list",
+    "updatedAt": "2026-12-13T21:01:44.273Z",
+    "versionName": "2.15.17",
+    "sha256": "613d30b98ad67cb84ab541369e145a6700bb7fd2fbdcf9ead6b72388b9b713a4"
   },
   {
     "models": [
