@@ -28,21 +28,21 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.15.11.apk",
+    "file": "ProjectorGuyApp-2.15.12.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 58,
+    "versionCode": 59,
     "category": "Tools",
     "tags": [
       "tools"
     ],
-    "size": "4.5 MB",
+    "size": "5.7 MB",
     "rating": 5,
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
     "updated": "13 December 2026",
-    "downloads": "Guided activation setup for A5 Pro and supported XBJ 360",
-    "updatedAt": "2026-12-13T18:09:31.497Z",
-    "versionName": "2.15.11",
-    "sha256": "e4b2e13ec457678aaaff1790a362b9d753e751858038d1536ed194e4e37237ac"
+    "downloads": "360 setup restart and matching Black/White Edition artwork",
+    "updatedAt": "2026-12-13T18:18:15.699Z",
+    "versionName": "2.15.12",
+    "sha256": "1bc2fd0aa8c59dce3b0d49914a6f9489dcf0de208d1bc603d213422a74350b98"
   },
   {
     "models": [
@@ -193,7 +193,8 @@
   },
   {
     "models": [
-      "a5pro"
+      "a5pro",
+      "360"
     ],
     "name": "NOW TV",
     "abbr": "NW",
@@ -208,9 +209,9 @@
     "size": "11.4 MB",
     "rating": 4.1,
     "color": "linear-gradient(145deg,#0f5c5c,#052626)",
-    "updated": "22 November 2026",
-    "downloads": "Single APK · sign-in screen tested on A5",
-    "updatedAt": "2026-11-22T00:03:46.150628Z",
+    "updated": "13 December 2026",
+    "downloads": "NOW TV · sign-in required",
+    "updatedAt": "2026-12-13T18:18:15.699Z",
     "versionName": "7.11.200",
     "minSdk": 32,
     "sha256": "0cfa9aa4857c51df9507becafa7926857c0834c4769001fab991ea1c99a7f1b2"
