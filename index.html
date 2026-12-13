@@ -1287,7 +1287,7 @@ function wideCardHtml(o) {
 }
 
 const HELP_CARDS = [
-  { title:'Hidden Features',   sub:'Unlock the settings XBJ hides',  img:'img/hub-hidden-features.png', href:'tools.html' },
+  { title:'Projector features',   sub:'Unlock the settings XBJ hides',  img:'img/hub-hidden-features.png', href:'tools.html' },
   { title:'Firmware Update',   sub:'Flash the latest firmware',      img:'img/hub-firmware-update.png', href:'fix.html' },
   { title:'Tutorials',         sub:'Step-by-step video guides',      img:'img/hub-tutorials.png',       href:'tutorials.html' },
   { title:'Entertainment',     entLock:true },
@@ -1411,7 +1411,7 @@ function renderHome() {
     + rowHtml('Recently updated', recent)
     + rowHtml('📺 Live TV apps', byTag(open, 'livetv'))
     + rowHtml('🎬 Streaming', byTag(open, 'streaming'))
-    + rowHtml('🛠️ Tools', byTag(open, 'tools'))
+
     + entRow
     + `<section class="row">
          <div class="row-head"><div class="row-title">Your projector</div></div>
@@ -1544,7 +1544,6 @@ function renderSettings() {
           <div class="panel-label"><b>Check for updates</b><span>Update the Projector Guy app itself</span></div>
           <button class="panel-btn nav-focusable" type="button" data-action="check-updates">Check</button>
         </div>
-        ${model === '360' && window.AndroidBridge && typeof AndroidBridge.showProjectorOptimisation === 'function' ? `<div class="panel-row"><div class="panel-label"><b>Optimise projector</b><span>Netflix navigation and animation settings, with restore</span></div><button class="panel-btn nav-focusable" type="button" data-action="optimise-projector">Open</button></div>` : ''}
         ${canRestartSetup() ? `<div class="panel-row"><div class="panel-label"><b>Run setup again</b><span>Reopen your projector setup guide. Your activation and saved settings are kept.</span></div><button class="panel-btn nav-focusable" type="button" data-action="restart-setup">Start</button></div>` : ''}
         ${installRow}
       </div>
@@ -2250,6 +2249,100 @@ document.addEventListener('focusin', e => {
 // catalogue actually changed. First-ever load with nothing cached falls
 // straight through to the plain fetch, same as before.
 // ─────────────────────────────────────────────
+
+/* Shared customer menu: replaces older Android-injected duplicate shortcuts. */
+function installedCode(app) {
+  if(!window.AndroidBridge || typeof AndroidBridge.installedVersionCode!=='function')return null;
+  try{return Number(AndroidBridge.installedVersionCode(app.packageName));}catch(e){return null;}
+}
+function availableUpdates(){return openApps().filter(a=>{const n=installedCode(a);return n!==null&&n>=0&&Number(a.versionCode)>n;});}
+const originalCardHtml=cardHtml;
+cardHtml=function(a,i){
+  let html=originalCardHtml(a,i),n=installedCode(a);
+  if(n!==null&&n>=Number(a.versionCode)&&!isProjectorGuyApp(a)){
+    html=html.replace('<a class=','<button type="button" data-open-package="'+esc(a.packageName)+'" class=')
+      .replace(/ href="[^"]*"| download="[^"]*"| data-app="[^"]*"| data-preinstalled="[^"]*"/g,'').replace('</a>','</button>');
+    html=html.replace('<div class="card-sub">','<div class="card-sub"><b>Open app</b> · ');
+  }else if(n!==null&&!a.preinstalled){
+    html=html.replace('<div class="card-sub">','<div class="card-sub"><b>'+(n>=0?'Update':'Install')+'</b> · ');
+  }
+  return html;
+};
+const previousRenderHome=renderHome;
+renderHome=function(){
+  const installed=openApps().filter(a=>!isProjectorGuyApp(a)&&installedCode(a)!==null&&installedCode(a)>=0);
+  return (installed.length?rowHtml('Your installed apps',installed.map(a=>({...a,versionCode:installedCode(a)}))):'')+previousRenderHome();
+};
+function customerSettingsRow(title,description,label,action,href){
+  return '<div class="panel-row"><div class="panel-label"><b>'+title+'</b><span>'+description+'</span></div>'+
+    (href?'<a class="panel-btn nav-focusable" href="'+href+'">'+label+'</a>':'<button class="panel-btn nav-focusable" type="button" data-action="'+action+'">'+label+'</button>')+'</div>';
+}
+const previousRenderSettings=renderSettings;
+renderSettings=function(){
+  const model=loadModel()||'other',b=window.AndroidBridge;
+  let rows='';
+  if(b&&typeof b.showUpdateNotifications==='function')rows+=customerSettingsRow('Home-screen update alerts','See updates on your projector launcher','Open','customer-alerts');
+  if(b&&typeof b.showProjectorOptimisation==='function'&&(model==='360'||model==='a5pro'))rows+=customerSettingsRow('Improve performance','Speed, sound and restore options for your projector','Open','customer-optimise');
+  if(b&&typeof b.hasPictureSettings==='function'&&b.hasPictureSettings())rows+=customerSettingsRow('Picture & Sound shortcut','Set up the Menu button on your remote','Set up','customer-picture-shortcut');
+  if(b&&typeof b.openNetworkSpeedChecker==='function')rows+=customerSettingsRow('Check internet speed','Help with buffering or slow downloads','Check','customer-network');
+  if(b&&model==='a5pro'&&typeof b.openProjectorCare==='function')rows+=customerSettingsRow('Clean up storage','Review RAM and storage','Open','customer-clean');
+  rows+=customerSettingsRow('Tools & utilities','Downloads and projector utilities','Browse','customer-tools');
+  rows+=customerSettingsRow('Projector features','Explore features for your projector','Open','', 'tools.html?model='+model);
+  rows+=customerSettingsRow('Help & tutorials','Guides for getting started','Open','', 'tutorials.html?model='+model);
+  rows+=customerSettingsRow('Firmware update','Projector system updates and recovery','Open','', 'fix.html?model='+model);
+  rows+=customerSettingsRow('Remote control','Control your projector','Open','', 'remote.html?model='+model);
+  return previousRenderSettings().replace('>Preferences<','>Help & Settings<')
++'<section class="row"><div class="panel">'+rows+'</div></section>';
+};
+const previousRenderAppView=renderAppView;
+renderAppView=function(view){
+  if(view==='updates'){
+    const apps=availableUpdates();
+    return '<section class="row"><div class="row-head"><div class="row-title">Updates</div></div>'+
+      '<div class="panel">'+customerSettingsRow('Projector Guy app','Check for the latest version of this app','Check','check-updates')+'</div></section>'+
+      (apps.length?gridHtml('Installed apps with updates',apps):'<div class="empty-note">'+
+      (window.AndroidBridge&&typeof AndroidBridge.installedVersionCode==='function'?'Your installed catalogue apps are up to date.':'Update Projector Guy to see updates for your installed apps here.')+'</div>');
+  }
+  return previousRenderAppView(view);
+};
+const previousRenderTopbar=renderTopbar;
+renderTopbar=function(view){previousRenderTopbar(view);if(view==='updates'){topbar.innerHTML='';topbar.classList.add('hidden');}};
+ACTIONS['customer-alerts']=()=>AndroidBridge.showUpdateNotifications();
+ACTIONS['customer-optimise']=()=>AndroidBridge.showProjectorOptimisation(loadModel());
+ACTIONS['customer-network']=()=>AndroidBridge.openNetworkSpeedChecker();
+ACTIONS['customer-picture']=()=>AndroidBridge.openPictureAndSoundSettings();
+ACTIONS['customer-picture-shortcut']=()=>AndroidBridge.openPictureShortcutSetup();
+ACTIONS['customer-clean']=()=>AndroidBridge.openProjectorCare();
+ACTIONS['customer-tools']=()=>setView('tools');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open-package]');if(b&&window.AndroidBridge)AndroidBridge.launchApp(b.dataset.openPackage);});
+function applyCustomerMenu(){
+  sidebar.dataset.projectorControls='true';
+  const wanted=['home','livetv','streaming','entertainment','updates','settings','search'];
+  if(!sidebar.querySelector('[data-view="updates"]')){
+    const updates=sidebar.querySelector('[data-view="streaming"]').cloneNode(true);updates.dataset.view='updates';
+    updates.querySelector('.side-label').textContent='Updates';sidebar.appendChild(updates);
+  }
+  sidebar.querySelectorAll('.side-item,.side-group-label').forEach(el=>{
+    const show=wanted.includes(el.dataset.view);el.hidden=!show;el.style.display=show?'':'none';
+  });
+  const labels={livetv:'Watch TV',streaming:'Streaming',settings:'Help & Settings'};
+  wanted.forEach(v=>{const el=sidebar.querySelector('[data-view="'+v+'"]');if(el){if(labels[v])el.querySelector('.side-label').textContent=labels[v];sidebar.insertBefore(el,sidebar.querySelector(".side-spacer"));}});
+  const b=window.AndroidBridge;
+  let picture=sidebar.querySelector('#customerPicture');
+  if(b&&typeof b.hasPictureSettings==='function'&&b.hasPictureSettings()){
+    if(!picture){picture=document.createElement('button');picture.id='customerPicture';picture.type='button';picture.className='side-item nav-focusable';picture.dataset.action='customer-picture';picture.innerHTML='<span class="side-label">Picture & Sound</span>';sidebar.insertBefore(picture,sidebar.querySelector(".side-spacer"));}
+    picture.hidden=false;picture.style.display='';
+  }
+  const count=availableUpdates().length,updates=sidebar.querySelector('[data-view="updates"] .side-label');
+  if(updates)updates.textContent='Updates'+(count?' ('+count+')':'');
+}
+const previousEnterShell=enterShell;
+enterShell=function(view){previousEnterShell(view);applyCustomerMenu();};
+const previousRefreshView=refreshView;
+refreshView=function(){previousRefreshView();applyCustomerMenu();};
+applyCustomerMenu();
+if(!shell.classList.contains('hidden'))refreshView();
+
 const APPS_CACHE_KEY = 'xbj_apps_cache';
 
 try {
@@ -2279,3 +2372,4 @@ fetch(MANIFEST_URL + '?nc=' + Date.now())
 
 </body>
 </html>
+
