@@ -28,9 +28,9 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.15.14.apk",
+    "file": "ProjectorGuyApp-2.15.15.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 61,
+    "versionCode": 62,
     "category": "Tools",
     "tags": [
       "tools"
@@ -39,10 +39,10 @@
     "rating": 5,
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
     "updated": "13 December 2026",
-    "downloads": "Matching setup flow, A5 remote controls and restored 360 completion artwork",
-    "updatedAt": "2026-12-13T18:36:40.017Z",
-    "versionName": "2.15.14",
-    "sha256": "aded281ad7ad69321948742486700881dde2ad164e13979f0de7531514488e15"
+    "downloads": "Updated entertainment invitation during setup",
+    "updatedAt": "2026-12-13T18:38:33.414Z",
+    "versionName": "2.15.15",
+    "sha256": "14aabb636943f3bfb2339860e6b3a03fca471ed4b9e675d62fde1b024c9ffe0b"
   },
   {
     "models": [
