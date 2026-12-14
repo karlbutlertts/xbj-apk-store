@@ -28,9 +28,9 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.15.18.apk",
+    "file": "ProjectorGuyApp-2.15.19.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 65,
+    "versionCode": 66,
     "category": "Tools",
     "tags": [
       "tools"
@@ -39,10 +39,10 @@
     "rating": 5,
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
     "updated": "14 December 2026",
-    "downloads": "Lighter 360 menus, background pause and recovery after Android closes the app screen",
-    "updatedAt": "2026-12-14T00:01:23.339Z",
-    "versionName": "2.15.18",
-    "sha256": "36462cc517c97d6f74e8cd972d2d236ceeefa80f6c87bceeda6b83d56597e6ed"
+    "downloads": "Centred Home carousel, selected-app background and remembered app selection",
+    "updatedAt": "2026-12-14T00:43:29.266Z",
+    "versionName": "2.15.19",
+    "sha256": "8980c26b4edbd2e24ef036dd3cf3ae5881aa68a2d3b43ca6163251da68ead725"
   },
   {
     "models": [

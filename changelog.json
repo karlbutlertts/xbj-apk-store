@@ -1,5 +1,16 @@
 [
   {
+    "id": 38,
+    "date": "14 December 2026",
+    "title": "A cleaner Home screen — 2.15.19",
+    "items": [
+      "Your installed apps appear in one carousel, with the selected app's artwork in the background.",
+      "Removed the separate artwork panel and excessive empty space before the first tile. Short app rows stay centred.",
+      "The last selected app is remembered when returning or reopening the screen. Remote navigation and focus remain clear.",
+      "The layout is included in the Android update for A5 Pro and XBJ 360, and is also available on the website. Existing activation and app settings are kept."
+    ]
+  },
+  {
     "id": 37,
     "date": "14 December 2026",
     "title": "TellyGrid updated for your projector",
