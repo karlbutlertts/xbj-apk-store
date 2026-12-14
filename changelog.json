@@ -1,5 +1,14 @@
 [
   {
+    "id": 37,
+    "date": "14 December 2026",
+    "title": "TellyGrid updated for your projector",
+    "items": [
+      "TellyGrid 0.8.4-alpha.8.4 is available for A5 Pro and XBJ 360 as one downloadable APK.",
+      "Rebuilt without debugging and signed with the existing Projector Guy TellyGrid certificate to update our earlier faster copy while keeping its settings. Separate from the official TellyGrid package."
+    ]
+  },
+  {
     "id": 36,
     "date": "5 December 2026",
     "title": "A clearer first Entertainment download",

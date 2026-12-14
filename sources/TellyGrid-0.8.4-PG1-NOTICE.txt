@@ -1,0 +1,2 @@
+Based on TellyGrid tag v0.8.4-alpha.8.4, commit 6f5314a, from https://github.com/lozza/TellyGrid .
+Projector Guy compatibility rebuild: applicationId io.github.lozza.tellygrid.speedtest; versionCode 13; versionName 0.8.4-alpha.8.4-PG1; non-debug release; AGP 8.13.2 and Kotlin 2.2.0. Signed locally with the certificate of the previous PG1 copy, enabling v1 and v2 signatures. Signing material is not included. No app feature code changes. Not an official upstream APK.
