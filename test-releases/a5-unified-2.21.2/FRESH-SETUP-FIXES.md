@@ -22,3 +22,6 @@ Test branch only. Customer release and catalogue are unchanged.
 Full fresh setup and reboot of 2.21.8 still need a new-unit run. Physical remote Home latency needs customer confirmation. Factory keystone completion notice size remains unchanged: Android rejected the removable overlay because it lacks the factory signing/overlay permission. GitHub APK download delivery remains slower than the independent connection test; clearer progress does not change hosting speed. Continue watching depends on app-provided metadata; starter artwork is illustrative and not fabricated viewing history. Apps may reopen more slowly after cleanup.
 
 No signing keys, device account files or hybrid/auth.json are included in source snapshots.
+
+## Follow-up: 2.21.10 / code119
+Only missing permissions are offered; Android access is rechecked before opening settings and after return. Notification-listener grants are checked through NotificationManager with a bounded propagation wait. The redundant post-selection Home confirmation is removed. Starter cards now use distinct service-specific artwork (credits included), with genuine viewing history replacing them. Previous fixes retained.
