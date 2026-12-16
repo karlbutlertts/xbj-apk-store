@@ -1,0 +1,14 @@
+[
+  {
+    "id": "projector-guy-os-preview-20261216",
+    "enabled": true,
+    "minVersionCode": 67,
+    "models": [
+      "all"
+    ],
+    "title": "Projector Guy OS is coming 👀",
+    "body": "Something big is coming. Open Projector Guy for your first look.",
+    "actionLabel": "Take a look →",
+    "expiresAt": 1801440000000
+  }
+]
