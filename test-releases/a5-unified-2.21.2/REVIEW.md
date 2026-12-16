@@ -1,6 +1,6 @@
 # Unified A5 review build — 16 December 2026
 
-Private candidate: Projector Guy 2.21.1-a5-test, versionCode 110, package com.projectorguy.app. Test-only branch. Not in the customer catalogue; white A5 in-place testing is being recorded separately.
+Private candidate: Projector Guy 2.21.2-a5-test, versionCode 111, package com.projectorguy.app. Test-only branch. Not in the customer catalogue; white A5 in-place testing is being recorded separately.
 
 ## Customer route
 
@@ -43,3 +43,5 @@ The native public library sends the remaining split-bundle entry through the exi
 Isolated working source: /tmp/pg-unified-a5-review, based on /tmp/pg-hybrid-test 2.20.14-a5-test. The source archive excludes signing keys, keystore.properties and hybrid/auth.json. Restore the existing private signing/auth configuration locally before rebuilding the archive; it is not a standalone source distribution with credentials.
 
 This branch is for an explicitly requested test download. No public customer catalogue, Downloader code or customer notification is updated by this commit.
+
+Final review edits: single-line performance/picture-mode/Continue watching descriptions; HD artwork is enabled automatically rather than offered as a setup toggle. The white A5 upgrade introduction uses a side-by-side layout to keep the preview clear of its footer.

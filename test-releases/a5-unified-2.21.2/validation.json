@@ -1,0 +1,23 @@
+{
+  "unit_tests": 36,
+  "failures": 0,
+  "version": "2.21.2-a5-test",
+  "versionCode": 111,
+  "package": "com.projectorguy.app",
+  "apk_sha256": "60aba2dc27fc6ec95057e834566d637a7dcd95cd0da5962ef21ec9bfd4b70e9b",
+  "apk_bytes": 18788867,
+  "certificate_sha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
+  "setup_ui_fixture_check": "pass",
+  "screenshot_gallery_check": "pass",
+  "new_white_unit_test": "not_run",
+  "new_grey_unit_test": "not_run",
+  "published": false,
+  "copy_single_line_check": "pass",
+  "hd_artwork": "automatic; hidden from setup toggles",
+  "test_download_hash_verified": false,
+  "white_a5_in_place_install": "2.21.1 passed; final 2.21.2 being checked",
+  "activation_and_favourites_unchanged": true,
+  "white_a5_upgrade_screen": "opened",
+  "test_branch": "codex/a5-unified-test-20261216",
+  "distribution": "test_branch_only"
+}
