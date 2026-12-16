@@ -95,6 +95,7 @@ final class ProjectorOptimisation {
   if(!Build.DEVICE.startsWith("pioneer5")) throw new Exception("A5 Pro only");
   if(!busy.compareAndSet(false,true)) throw new Exception("Optimisation already running");
   prefs.edit().putBoolean("close_apps_on_exit",choices.optBoolean("closeBackgroundOnExit",false)).putBoolean("close_streaming_on_home",choices.optBoolean("closeBackgroundOnExit",false)).commit();
+  if(!choices.optBoolean("speed"))prefs.edit().remove("compilation_pending").remove("compilation_notice").commit();
   setupProgress=(message,done,total)->progress.update(message,10+(int)(90L*done/Math.max(1,total)),100);
   try(LocalAdb adb=new LocalAdb(activity)) {
    if(!command(adb,"su 0 id").contains("uid=0")) throw new Exception("Root access was not approved");
@@ -125,10 +126,15 @@ final class ProjectorOptimisation {
     if(!prefs.contains(snapshotKey)&&!prefs.edit().putString(snapshotKey,before.toString()).commit())throw new Exception("Could not save original animations");
     for(String key:keys)setAnimation(adb,key,"0");
     progress.update("Preparing the stock launcher…",9,100);configureLauncherHome(adb,true);
-    compileApps(adb);
-    if(!prefs.edit().putBoolean("speed_compilation_"+Build.FINGERPRINT,true).commit())throw new Exception("Could not save speed state");
+    try {
+     compileApps(adb);
+     if(!prefs.edit().putBoolean("speed_compilation_"+Build.FINGERPRINT,true).remove("compilation_pending").remove("compilation_notice").commit())throw new Exception("Could not save speed state");
+    } catch(CompilationStoragePolicy.Pause paused) {
+     if(!prefs.edit().remove("speed_compilation_"+Build.FINGERPRINT).putBoolean("compilation_pending",true).putString("compilation_notice",paused.getMessage()).commit())throw new Exception("Could not save deferred app preparation");
+     progress.update("App preparation left for later; continuing setup",100,100);
+    }
    }
-   progress.update("Optimisation verified and saved",1,1);
+   progress.update(prefs.getBoolean("compilation_pending",false)?"Other improvements saved; app preparation left for later":"Optimisation verified and saved",1,1);
   }finally{setupProgress=null;busy.set(false);}
  }
  private void gamingMode(Boolean enabled) {
@@ -350,11 +356,7 @@ final class ProjectorOptimisation {
   java.util.List<String> skipped = new java.util.ArrayList<>();
   for (String name : packages) {
    long available = new android.os.StatFs(android.os.Environment.getDataDirectory().getAbsolutePath()).getAvailableBytes();
-   long reserve = 400L * 1024 * 1024;
-   if (available < reserve) {
-    throw new Exception("App preparation paused: " + (available / (1024 * 1024)) + " MiB free. " + processed +
-        " apps processed. We keep a 400 MiB reserve. Your other selected settings are already saved. Free some storage and retry, or leave Improve projector speed unticked to finish the remaining setup.");
-   }
+   if(CompilationStoragePolicy.defer(available))throw new CompilationStoragePolicy.Pause(available,processed);
    if(setupProgress!=null)setupProgress.update("Preparing "+name,done,packages.size());
    int progress = done;
    activity.runOnUiThread(() -> {

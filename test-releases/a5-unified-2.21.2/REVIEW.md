@@ -45,3 +45,7 @@ Isolated working source: /tmp/pg-unified-a5-review, based on /tmp/pg-hybrid-test
 This branch is for an explicitly requested test download. No public customer catalogue, Downloader code or customer notification is updated by this commit.
 
 Final review edits: single-line performance/picture-mode/Continue watching descriptions; HD artwork is enabled automatically rather than offered as a setup toggle. The white A5 upgrade introduction uses a side-by-side layout to keep the preview clear of its footer.
+
+## 2.21.4 test update
+
+41 unit tests pass. Installed in place on white A5 .187; activation and favourites hashes unchanged. Optional compilation pauses below the 400 MiB reserve without blocking remaining setup. Home-choice WebView scales to the screen; actual-device screenshot verified. Home accessibility route handles the Home key only and matches the factory launcher package rather than an exact window class. Android Home tested; physical remote confirmation pending. Factory keystone notice remains unchanged: removable resource overlay rejected by factory signing/overlay policy. No firmware or calibration changes.

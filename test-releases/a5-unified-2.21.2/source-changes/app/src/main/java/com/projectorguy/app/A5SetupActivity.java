@@ -53,7 +53,7 @@ public class A5SetupActivity extends Activity {
  }
  private void publish(String state,String message,JSONArray apps,int index,int total)throws Exception{
   JSONObject j=new JSONObject().put("state",state).put("message",message).put("index",index).put("total",total);
-  if(apps!=null)j.put("apps",apps);snapshot=j.toString();
+  if(apps!=null)j.put("apps",apps);if(!is360()){j.put("compilationDeferred",getSharedPreferences("projector_optimisation",0).getBoolean("compilation_pending",false));j.put("compilationNotice",getSharedPreferences("projector_optimisation",0).getString("compilation_notice",""));}snapshot=j.toString();
  }
  private long code(PackageInfo p){return Build.VERSION.SDK_INT>=28?p.getLongVersionCode():p.versionCode;}
  private PackageInfo installed(String pkg){try{return getPackageManager().getPackageInfo(pkg,PackageManager.GET_SIGNATURES);}catch(Exception e){return null;}}
