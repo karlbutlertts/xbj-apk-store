@@ -1,11 +1,11 @@
 {
   "unit_tests": 47,
   "failures": 0,
-  "version": "2.21.11-a5-test",
-  "versionCode": 120,
+  "version": "2.21.13-a5-test",
+  "versionCode": 122,
   "package": "com.projectorguy.app",
-  "apk_sha256": "39d54fdfe03292c44d4a774bee63d5295cf425c350e85f53e9fae18f17925297",
-  "apk_bytes": 20324037,
+  "apk_sha256": "e9f2869e1cdfbf4e1d544861e0332fb9702395e3e27a0f124f87386cf3126f90",
+  "apk_bytes": 20324701,
   "certificate_sha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
   "setup_ui_fixture_check": "pass",
   "screenshot_gallery_check": "pass",
@@ -26,7 +26,7 @@
   "physical_home_key": "awaiting customer confirmation",
   "low_storage": "optional compilation deferred; remaining setup continues",
   "factory_notice": "unresolved: factory resource-overlay signing restriction",
-  "grey_a5_in_place_install": "pass: versionCode120",
+  "grey_a5_in_place_install": "pass: code122",
   "grey_fresh_setup": "2.21.4 fresh factory-reset flow tested; fixes bundled in 2.21.8, full fresh rerun pending",
   "permission_ui_fixture": "pass: missing-only cards, stale-click recheck, automatic continuation",
   "download_ui_fixture": "pass: active icon, fractional bar, stable DOM, install label, tick",
@@ -39,5 +39,6 @@
   "grey_home_activity_count": 1,
   "grey_home_memory_pss_kib": 88147,
   "home_confirmation": "removed: verified selection returns directly to caller/final card",
-  "guide_display_name": "Telly Grid TV Guide"
+  "guide_display_name": "Telly Grid TV Guide",
+  "hub_last_tile": "Picture presets, opens existing PicturePresetActivity"
 }
