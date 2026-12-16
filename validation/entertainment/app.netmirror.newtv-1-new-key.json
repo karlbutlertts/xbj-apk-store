@@ -1,0 +1,27 @@
+{
+  "package": "app.netmirror.newtv",
+  "versionName": "1.0",
+  "versionCode": 1,
+  "sha256": "e99229ea8d49b217ef59b6e20c31cbe3de0d0e297c679a98445044ba20ad0dba",
+  "signer_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+  "previous_catalogue_signer_sha256": "0562db943435899179bf0de3a444031b915a4cd285c9bb65887f34c565c44371",
+  "signing_key_change_approved_by": "Karl",
+  "approved_at": "2026-12-16T12:31:10.899480+00:00",
+  "signing_rotation_lineage_present": false,
+  "normal_update_from_previous_catalogue_signature": false,
+  "minSdk": 24,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "test": {
+    "install": "passed",
+    "launch": "passed",
+    "playback_verified": false,
+    "install_mode": "in-place on test unit",
+    "startup_screen": "six-digit code entry"
+  },
+  "testedAt": "2026-12-16T12:31:10.899480+00:00"
+}

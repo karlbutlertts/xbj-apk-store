@@ -1,0 +1,27 @@
+{
+  "package": "com.amhkor.voltratv",
+  "versionName": "13.0",
+  "versionCode": 14,
+  "sha256": "fc64cd63e713b2e7ee6667aaddf09b2edbb3ff0c8d8478fef73bbad3e8ebad55",
+  "signer_sha256": "528ca567f1d87eeeb0e03a80dcead8fe56107cc686701d478429410df85b43c0",
+  "previous_catalogue_signer_sha256": "0bc620470d6146f7ddc01f3725eec619a8d93e13ebbe6bb8ed8faafa7728fb30",
+  "signing_key_change_approved_by": "Karl",
+  "approved_at": "2026-12-16T12:31:10.899480+00:00",
+  "signing_rotation_lineage_present": false,
+  "normal_update_from_previous_catalogue_signature": false,
+  "minSdk": 23,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "test": {
+    "install": "passed",
+    "launch": "passed",
+    "playback_verified": false,
+    "install_mode": "replacement after authorised APK/data backup",
+    "startup_screen": "TV onboarding; second cold launch passed with original settings restored"
+  },
+  "testedAt": "2026-12-16T12:31:10.899480+00:00"
+}

@@ -576,19 +576,21 @@
     "name": "NetMirrorTV",
     "abbr": "NM",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/netmirrortv.png",
-    "file": "entertainment/streaming/netmirrortv.apk",
+    "file": "entertainment/streaming/NetMirrorTV-1.0-vc1-e99229ea.apk",
     "packageName": "app.netmirror.newtv",
     "versionCode": 1,
     "category": "Entertainment",
     "tags": [
       "streaming"
     ],
-    "size": "59 MB",
+    "size": "58 MB",
     "rating": 4.6,
     "color": "linear-gradient(145deg,#e2202f,#1a0505)",
-    "updated": "August 2026",
-    "downloads": "Stream movies & TV shows",
-    "updatedAt": "2026-08-12T00:00:00Z"
+    "updated": "December 2026",
+    "downloads": "New signing key: older Projector Guy copies may need uninstalling first; sign-in may be required.",
+    "updatedAt": "2026-12-16T12:31:10.899480+00:00",
+    "versionName": "1.0",
+    "sha256": "e99229ea8d49b217ef59b6e20c31cbe3de0d0e297c679a98445044ba20ad0dba"
   },
   {
     "models": [
@@ -621,19 +623,21 @@
     "name": "Voltra TV",
     "abbr": "VT",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/voltratv.png",
-    "file": "entertainment/sports/voltratv.apk",
+    "file": "entertainment/sports/VoltraTV-13.0-vc14-fc64cd63.apk",
     "packageName": "com.amhkor.voltratv",
-    "versionCode": 11,
+    "versionCode": 14,
     "category": "Entertainment",
     "tags": [
       "sports"
     ],
-    "size": "21 MB",
+    "size": "32 MB",
     "rating": 4.4,
     "color": "linear-gradient(145deg,#ff7a29,#160800)",
-    "updated": "August 2026",
-    "downloads": "Stream Sports and Live TV",
-    "updatedAt": "2026-08-22T00:00:00Z"
+    "updated": "December 2026",
+    "downloads": "New signing key: older Projector Guy copies may need uninstalling first; sign-in may be required.",
+    "updatedAt": "2026-12-16T12:31:10.899480+00:00",
+    "versionName": "13.0",
+    "sha256": "fc64cd63e713b2e7ee6667aaddf09b2edbb3ff0c8d8478fef73bbad3e8ebad55"
   },
   {
     "models": [
