@@ -16,6 +16,11 @@ ALIASES = {'org.clipbox.player':['ClipBox'], 'com.rmedia.rplayer':['Reezn'],
  'com.hdstreamz.app':['HD Streamz'], 'com.vyse.vyse_tv':['VyseTV','Vyse TV','Streaming Services'],
  'com.linkdrop.tvapp':['LinkDrop']}
 
+def entertainment_folder(entry):
+ tags=entry.get('tags',[])
+ category=next((t for t in ['sports','livetv','movies','streaming','tools'] if t in tags),'tools')
+ return P('entertainment')/category
+
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
 def clean(s): return re.sub(r'(https?://)[^/@\s]+@',r'\1[redacted]@',s)
 def run(args, timeout=60, binary=False, check=True):
@@ -180,7 +185,7 @@ def publish():
   if not validate(c['meta'],base,c['package'],int(entry['versionCode'])):c['status']='superseded';continue
   if c['test']['sha256']!=sha(c['apk']):raise RuntimeError('Tested bytes changed')
   filename=re.sub(r'[^A-Za-z0-9_.-]','-',c['name'])+'-'+re.sub(r'[^A-Za-z0-9_.-]','-',c['meta']['version'])+'-vc'+str(c['meta']['code'])+'.apk'
-  relative=str(P(entry['file']).parent/filename);repo_file='apks/'+relative;target=REPO/repo_file
+  relative=str(entertainment_folder(entry)/filename);repo_file='apks/'+relative;target=REPO/repo_file
   target.parent.mkdir(parents=True,exist_ok=True)
   if target.exists() and sha(target)!=c['meta']['sha256']:raise RuntimeError('Immutable APK filename collision')
   shutil.copy2(c['apk'],target);entry.update(file=relative,versionCode=c['meta']['code'],versionName=c['meta']['version'],sha256=c['meta']['sha256'],size=str(round(c['meta']['bytes']/1048576))+' MB',updated=dt.datetime.now().strftime('%B %Y'),updatedAt=now())
