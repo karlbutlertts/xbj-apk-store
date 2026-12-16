@@ -1,0 +1,21 @@
+{
+  "package": "org.clipbox.player",
+  "versionCode": 1632,
+  "versionName": "1.6.3.2",
+  "sha256": "071e795dfa56a567c895d7346ba0215fddc9b1cc7298c8f57cd65678c954e93e",
+  "signer_sha256": "b317fd151f2560e0b825c8a7cafa519076e4799c13ec219fd2777be866fd21cb",
+  "minSdk": 24,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a"
+  ],
+  "test": {
+    "device": "pioneer5_sdp_lr",
+    "api": 32,
+    "install": "passed",
+    "launch": "passed",
+    "playback": "not verified",
+    "sha256": "071e795dfa56a567c895d7346ba0215fddc9b1cc7298c8f57cd65678c954e93e"
+  },
+  "testedAt": "2026-12-16T04:24:25.675810+00:00"
+}

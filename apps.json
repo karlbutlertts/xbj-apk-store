@@ -665,19 +665,21 @@
     "name": "ClipBox",
     "abbr": "CB",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/clipbox.png",
-    "file": "entertainment/tools/clipbox.apk",
+    "file": "entertainment/tools/ClipBox-1.6.3.2-vc1632.apk",
     "packageName": "org.clipbox.player",
-    "versionCode": 157,
+    "versionCode": 1632,
     "category": "Entertainment",
     "tags": [
       "movies"
     ],
-    "size": "27 MB",
+    "size": "34 MB",
     "rating": 4.2,
     "color": "linear-gradient(145deg,#e42030,#1a1a1a)",
-    "updated": "August 2026",
+    "updated": "December 2026",
     "downloads": "Stream movies & TV shows",
-    "updatedAt": "2026-08-22T00:00:00Z"
+    "updatedAt": "2026-12-16T04:30:22.812743+00:00",
+    "versionName": "1.6.3.2",
+    "sha256": "071e795dfa56a567c895d7346ba0215fddc9b1cc7298c8f57cd65678c954e93e"
   },
   {
     "models": [
