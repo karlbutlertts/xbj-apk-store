@@ -27,6 +27,7 @@ public class A5SetupActivity extends Activity {
  private final Map<String,JSONObject> catalogue=new LinkedHashMap<>();
  private volatile String snapshot="{\"state\":\"scanning\",\"message\":\"Checking the A5 and app library…\"}";
  private volatile boolean stop;
+ private String activeIcon="",activeName="",activeStage="";private double appFraction;
  private static final String FEED="https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/apps.json";
  private static final String BASE="https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/apks/";
  @Override public void onCreate(Bundle saved){super.onCreate(saved);
@@ -53,6 +54,8 @@ public class A5SetupActivity extends Activity {
  }
  private void publish(String state,String message,JSONArray apps,int index,int total)throws Exception{
   JSONObject j=new JSONObject().put("state",state).put("message",message).put("index",index).put("total",total);
+  if("installing".equals(state))j.put("activeIcon",activeIcon).put("activeName",activeName).put("activeStage",activeStage).put("appFraction",appFraction);
+  final boolean working=java.util.Arrays.asList("installing","optimising","integrating").contains(state);runOnUiThread(()->{if(web!=null)web.setKeepScreenOn(working);});
   if(apps!=null)j.put("apps",apps);if(!is360()){j.put("compilationDeferred",getSharedPreferences("projector_optimisation",0).getBoolean("compilation_pending",false));j.put("compilationNotice",getSharedPreferences("projector_optimisation",0).getString("compilation_notice",""));}snapshot=j.toString();
  }
  private long code(PackageInfo p){return Build.VERSION.SDK_INT>=28?p.getLongVersionCode():p.versionCode;}
@@ -101,6 +104,7 @@ public class A5SetupActivity extends Activity {
     if(stop){r.put("status","skipped");results.put(r);continue;}
     PackageInfo existing=installed(id);
     if(existing!=null&&code(existing)>=a.getLong("versionCode")){r.put("status","kept");results.put(r);continue;}
+    activeIcon=a.optString("icon","");activeName=a.getString("name");activeStage="download";appFraction=0;
     File folder=new File(getExternalFilesDir(null),"setup-"+i);folder.mkdirs();String session=null;
     try{
      JSONArray parts=a.optJSONArray("splits");if(parts==null)parts=new JSONArray().put(new JSONObject().put("file",a.getString("file")).put("url",a.optString("url","")).put("sha256",a.optString("sha256","")));
@@ -111,7 +115,7 @@ public class A5SetupActivity extends Activity {
       File f=new File(folder,n==0?"base.apk":"split_"+n+".apk");HttpURLConnection c=connection(url);long expected=c.getContentLengthLong(),got=0;java.security.MessageDigest digest=java.security.MessageDigest.getInstance("SHA-256");
       try(InputStream in=c.getInputStream();OutputStream out=new FileOutputStream(f)){byte[] buf=new byte[65536];int count;long last=0;
        while((count=in.read(buf))!=-1){out.write(buf,0,count);digest.update(buf,0,count);got+=count;if(getExternalFilesDir(null).getUsableSpace()<100000000)throw new IOException("Not enough free storage");
-        if(got-last>1048576){publish("installing","Downloading "+a.getString("name")+" · "+(got/1048576)+" MB"+(expected>0?" / "+(expected/1048576)+" MB":""),results,i,selected.length());last=got;}}
+        if(android.os.SystemClock.elapsedRealtime()-last>=400){appFraction=.85*(n+(expected>0?Math.min(1,(double)got/expected):0))/parts.length();publish("installing","Downloading "+a.getString("name")+" · "+(got/1048576)+" MB"+(expected>0?" / "+(expected/1048576)+" MB":""),results,i,selected.length());last=android.os.SystemClock.elapsedRealtime();}}
       }finally{c.disconnect();}
       if(got==0||(expected>0&&got!=expected))throw new IOException("Incomplete download");
       String expectedHash=part.isNull("sha256")?"":part.optString("sha256","");if(!expectedHash.isEmpty()){StringBuilder actualHash=new StringBuilder();for(byte value:digest.digest())actualHash.append(String.format(java.util.Locale.ROOT,"%02x",value));if(!expectedHash.matches("[a-fA-F0-9]{64}")||!expectedHash.equalsIgnoreCase(actualHash.toString()))throw new IOException("Download hash does not match the library. Your existing app has been kept.");}
@@ -123,13 +127,13 @@ public class A5SetupActivity extends Activity {
       if(existing!=null&&!Arrays.equals(existing.signatures,archive.signatures))throw new IOException("Needs a fresh install: signature differs. Kept your existing app and login.");
       files.add(f);total+=f.length();
      }
-     publish("installing","Installing "+a.getString("name"),results,i,selected.length());
+     activeStage="install";appFraction=.9;publish("installing","Installing "+a.getString("name"),results,i,selected.length());
      String made=command(adb,"pm install-create -r -S "+total);java.util.regex.Matcher match=java.util.regex.Pattern.compile("\\[(\\d+)\\]").matcher(made);
      if(!match.find())throw new IOException(made);session=match.group(1);
      for(File f:files){String written=command(adb,"cat '"+f.getAbsolutePath()+"' | pm install-write -S "+f.length()+" "+session+" "+f.getName()+" -");if(!written.contains("Success"))throw new IOException(written);}
      String committed=command(adb,"pm install-commit "+session);session=null;if(!committed.contains("Success"))throw new IOException(committed);
      PackageInfo after=installed(id);if(after==null||code(after)!=a.getLong("versionCode"))throw new IOException("Installation could not be verified");
-     r.put("status","ready");
+     r.put("status","ready");activeStage="done";appFraction=1;publish("installing",a.getString("name")+" is ready",results,i,selected.length());Thread.sleep(650);
     }catch(Exception e){r.put("status","attention").put("message",String.valueOf(e.getMessage()));}
     finally{if(session!=null)try{command(adb,"pm install-abandon "+session);}catch(Exception ignored){}File[] fs=folder.listFiles();if(fs!=null)for(File f:fs)f.delete();folder.delete();}
     results.put(r);getSharedPreferences(pref(),0).edit().putString("results",results.toString()).commit();
@@ -164,6 +168,8 @@ public class A5SetupActivity extends Activity {
   @JavascriptInterface public void markComplete(){if(is360()&&!busy.get())getSharedPreferences(pref(),0).edit().putBoolean("complete",true).commit();}
   @JavascriptInterface public void checkConnection(){if(!busy.compareAndSet(false,true))return;new Thread(()->{try{publish("connecting","Checking the projector’s one-time approval…",null,0,1);String message=SetupIntegration.connect(A5SetupActivity.this);publish("connected",message,null,1,1);}catch(Exception e){fail(e);}finally{busy.set(false);}},"SetupConnection").start();}
   @JavascriptInterface public void experience(String json){if(!busy.compareAndSet(false,true))return;new Thread(()->{try{JSONObject choices=new JSONObject(json);publish("integrating","Connecting playback history, HD artwork and app navigation…",null,0,1);SetupIntegration.apply(A5SetupActivity.this,choices.optBoolean("history",true),true,choices.optBoolean("shade",true),choices.optBoolean("alerts",true),choices.optBoolean("picture",true));getSharedPreferences(pref(),0).edit().putBoolean("experience_ready",true).commit();publish("integrated","Your Home helpers and preferences are connected.",null,1,1);}catch(Exception e){fail(e);}finally{busy.set(false);}},"SetupExperience").start();}
+  @JavascriptInterface public String permissionStatus(){try{JSONObject j=new JSONObject();j.put("history",SetupIntegration.hasListener(A5SetupActivity.this));j.put("alerts",UpdateBanner.allowed(A5SetupActivity.this));return j.toString();}catch(Exception e){return "{}";}}
+  @JavascriptInterface public void grantPermission(String kind){runOnUiThread(()->{try{if("history".equals(kind))startActivity(new Intent("android.settings.NOTIFICATION_LISTENER_DETAIL_SETTINGS").putExtra("android.provider.extra.NOTIFICATION_LISTENER_COMPONENT_NAME",new android.content.ComponentName(A5SetupActivity.this,PlaybackWatcherService.class).flattenToString()));else if("alerts".equals(kind))startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,android.net.Uri.parse("package:"+getPackageName())));}catch(Exception e){if("history".equals(kind))startActivity(new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));}});}
   @JavascriptInterface public void playbackSettings(){runOnUiThread(()->startActivity(new Intent(A5SetupActivity.this,WatchingHistoryActivity.class)));}
   @JavascriptInterface public void homeUpgradeThenEndCard(){if(busy.get())return;runOnUiThread(()->startActivityForResult(new Intent(A5SetupActivity.this,HomeUpgradeActivity.class),881));}
   @JavascriptInterface public void endCard(){runOnUiThread(()->web.loadUrl("file:///android_asset/"+assets()+"endcard.html"));}
@@ -172,7 +178,7 @@ public class A5SetupActivity extends Activity {
  }
  @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(request==881&&web!=null){if(result==RESULT_OK){String choice=getSharedPreferences("home_upgrade",0).getString("choice","");if(is360()||SetupFlowPolicy.canFinish(busy.get(),choice.equals(getSharedPreferences("home_upgrade",0).getString("boot_choice_verified","!")),choice)){getSharedPreferences(pref(),0).edit().putBoolean("complete",true).putInt("journey_version",2).commit();web.loadUrl("file:///android_asset/"+assets()+"endcard.html");}}else web.evaluateJavascript("window.pgHomeChoiceCancelled&&window.pgHomeChoiceCancelled()",null);}}
  @Override protected void onPause(){if(web!=null)web.onPause();super.onPause();}
- @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
+ @Override protected void onResume(){super.onResume();if(web!=null){web.onResume();web.evaluateJavascript("window.pgPermissionReturn&&window.pgPermissionReturn()",null);}}
  @Override protected void onDestroy(){if(web!=null){web.stopLoading();web.removeJavascriptInterface("A5Setup");web.destroy();web=null;}super.onDestroy();}
  @Override public boolean dispatchKeyEvent(android.view.KeyEvent event){
   int key=event.getKeyCode();

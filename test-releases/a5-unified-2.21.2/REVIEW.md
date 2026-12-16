@@ -49,3 +49,7 @@ Final review edits: single-line performance/picture-mode/Continue watching descr
 ## 2.21.4 test update
 
 41 unit tests pass. Installed in place on white A5 .187; activation and favourites hashes unchanged. Optional compilation pauses below the 400 MiB reserve without blocking remaining setup. Home-choice WebView scales to the screen; actual-device screenshot verified. Home accessibility route handles the Home key only and matches the factory launcher package rather than an exact window class. Android Home tested; physical remote confirmation pending. Factory keystone notice remains unchanged: removable resource overlay rejected by factory signing/overlay policy. No firmware or calibration changes.
+
+## Consolidated 2.21.8 / code117
+
+See FRESH-SETUP-FIXES.md and validation.json for the final included changes and remaining checks. Installed on grey A5 .170, activation/favourites hashes unchanged. 47 unit tests pass; permission and progress browser fixtures pass. Actual Home/guide screenshots checked. One retained Home Activity measured. Full fresh setup/reboot of this final candidate still needs testing. Factory keystone notice remains unresolved.

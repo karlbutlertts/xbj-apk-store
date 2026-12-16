@@ -357,7 +357,7 @@ final class ProjectorOptimisation {
   for (String name : packages) {
    long available = new android.os.StatFs(android.os.Environment.getDataDirectory().getAbsolutePath()).getAvailableBytes();
    if(CompilationStoragePolicy.defer(available))throw new CompilationStoragePolicy.Pause(available,processed);
-   if(setupProgress!=null)setupProgress.update("Preparing "+name,done,packages.size());
+   if(setupProgress!=null)setupProgress.update("Preparing apps for faster launch · "+(done+1)+" of "+packages.size(),done,packages.size());
    int progress = done;
    activity.runOnUiThread(() -> {
     if (speedProgress != null) {
