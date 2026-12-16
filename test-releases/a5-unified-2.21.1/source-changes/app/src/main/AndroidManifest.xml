@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Optional ADB provisioning for the A5 Pro Picture Shortcut. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- To install the downloaded update APK on API 26+ -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- Needed to write firmware files straight onto a USB drive. On
+         Android 11+, MainActivity.requestManageStorage() requests
+         MANAGE_EXTERNAL_STORAGE at launch; on older versions it requests
+         the two below instead. Without declaring them here, both requests
+         are no-ops and every USB file write fails with EACCES. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <!-- USB host so the projector exposes plugged-in drives -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+
+    <!-- This runs on a projector's TV-style launcher, not a touchscreen,
+         and doesn't require the leanback UI package to be present. -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+
+    <!-- Visibility into hidden factory/engineering menu packages (Android 11+) -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <queries>
+        <package android:name="com.newlink.provision" />
+        <package android:name="com.zeasn.launcher" />
+        <package android:name="com.sstar.factorymenu" />
+        <package android:name="com.sstar.systemcontrol" />
+        <package android:name="com.sstar.customizedmenu" />
+        <package android:name="com.newlink.projector.service" />
+        <package android:name="com.newlink.factorymenu" />
+        <package android:name="com.newlink.service" />
+        <package android:name="com.zhiying.settings" />
+        <package android:name="com.android.tv.settings" />
+
+        <!-- Visibility for XBJ Remote Control's streaming-app hotkeys —
+             without these, getLaunchIntentForPackage() returns null for an
+             installed-but-undeclared package under Android 11+ package
+             visibility, indistinguishable from the app not being installed. -->
+        <package android:name="com.netflix.mediaclient" />
+        <package android:name="com.disney.disneyplus" />
+        <package android:name="com.amazon.amazonvideo.livingroom" />
+        <package android:name="com.google.android.youtube.tv" />
+    </queries>
+
+    
+    <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA"/><uses-permission android:name="android.permission.READ_TV_LISTINGS"/>
+    <application
+        android:allowBackup="false"
+        android:banner="@drawable/tv_banner"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:requestLegacyExternalStorage="true"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.ProjectorGuy">
+
+        <activity android:name=".WatchingHistoryActivity" android:exported="false" android:screenOrientation="landscape"/>
+        <service android:name=".PlaybackWatcherService" android:label="Projector Guy playback history" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
+        <service android:name=".LauncherUpdateService" android:exported="true" android:label="Projector Guy launcher update alerts" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter><meta-data android:name="android.accessibilityservice" android:resource="@xml/launcher_update_service"/></service>
+        <service android:name=".UpdateCheckJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
+        <receiver android:name=".UpdateCheckBootReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
+        <activity android:name=".FactoryTranslationActivity" android:exported="false" android:screenOrientation="landscape" />
+        <service android:name=".FactoryMenuEnglishService" android:exported="true" android:label="Projector Guy English factory menus" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/factory_menu_english" />
+        </service>
+        <activity android:name=".ProjectorCareActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".NetworkSpeedActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".A5SetupActivity" android:exported="false" android:screenOrientation="landscape" />
+        <!-- Vendor SDK for picture/sound-mode control (com.newlink.android.projector),
+             backed by NLProjector.jar on the device's framework classpath. Not present
+             on non-XBJ hardware, hence required="false". -->
+        <uses-library android:name="com.newlink.android.projector" android:required="false" />
+        <activity android:name=".PictureShortcutSetupActivity" android:exported="false" android:screenOrientation="landscape" />
+
+        <service
+            android:name=".PictureMenuShortcutService"
+            android:exported="true"
+            android:label="@string/picture_shortcut_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/picture_menu_shortcut" />
+        </service>
+
+        <receiver android:name=".PictureShortcutBootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".TouchOverlayBootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".InstallResultReceiver" android:exported="false" />
+
+        <activity android:name=".LaunchActivity" android:exported="true" android:noHistory="true" android:screenOrientation="landscape"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter></activity>
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:screenOrientation="landscape"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.ProjectorGuy">
+
+        </activity>
+
+        <!-- Standalone launcher shortcut for picture presets — shows up as
+             its own icon on the home screen, reachable without going
+             through the main app's WebView UI. Replaced an earlier
+             double-MENU-press overlay attempt (see PicturePresetActivity's
+             class comment for why that didn't work on this firmware). -->
+        <activity
+            android:name=".PicturePresetActivity"
+            android:label="@string/picture_preset_activity_name"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:exported="true"
+            android:theme="@style/Theme.ProjectorGuy">
+        </activity>
+
+        <!-- Lets XBJ Remote Control move focus/click via the accessibility
+             node tree — see RemoteAccessibilityService's class comment for
+             why this is the mechanism (no root/system-signing needed) and
+             what it can and can't reach. Requires the user to manually
+             enable it once under Settings > Accessibility. -->
+        <service
+            android:name=".RemoteAccessibilityService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/remote_accessibility_service" />
+        </service>
+
+        <!-- Exposes the cached update APK to the system package installer -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    <activity android:name=".GuideInstallActivity" android:exported="true" android:screenOrientation="landscape" />
+    <activity android:name=".HomeUpgradeActivity" android:exported="true" android:screenOrientation="landscape"/>
+<activity android:name="com.projectorguy.cinema.MainActivity" android:label="Projector Guy Home" android:exported="true" android:screenOrientation="landscape" android:launchMode="singleTask"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter></activity><activity android:name="com.projectorguy.cinema.QuickControlsActivity" android:exported="false" android:screenOrientation="landscape"/><activity android:name=".HybridEntertainmentActivity" android:exported="false" android:screenOrientation="landscape" android:launchMode="singleTop"/><activity android:name=".VerifiedAppInstallActivity" android:exported="false" android:screenOrientation="landscape"/><service android:name=".ItvxSelectionService" android:exported="true" android:label="Projector Guy ITVX selection shade" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter><meta-data android:name="android.accessibilityservice" android:resource="@xml/itvx_selection_service"/></service><activity android:name=".ProjectorHubActivity" android:exported="false" android:screenOrientation="landscape"/><activity android:name=".PublicLibraryActivity" android:exported="false" android:screenOrientation="landscape"/></application>
+</manifest>

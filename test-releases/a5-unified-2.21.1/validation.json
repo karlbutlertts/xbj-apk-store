@@ -1,0 +1,19 @@
+{
+  "unit_tests": 36,
+  "failures": 0,
+  "version": "2.21.1-a5-test",
+  "versionCode": 110,
+  "package": "com.projectorguy.app",
+  "apk_sha256": "ec05b6a0299cae24c4a239f8b66852f545cb5dc26a2e4db358faebc0d93a3ab1",
+  "apk_bytes": 18788813,
+  "certificate_sha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
+  "setup_ui_fixture_check": "pass",
+  "screenshot_gallery_check": "pass",
+  "new_white_unit_test": "not_run",
+  "new_grey_unit_test": "not_run",
+  "published": false,
+  "copy_single_line_check": "pass",
+  "hd_artwork": "automatic; hidden from setup toggles",
+  "distribution": "test_branch_only",
+  "customer_catalogue_updated": false
+}

@@ -1,0 +1,6 @@
+(function(){
+ if(document.getElementById('pg-onboarding-colours'))return;
+ var style=document.createElement('style');style.id='pg-onboarding-colours';
+ style.textContent=':root{--bg:#0b1424;--surface:#1c2c42cc;--surface2:#16263b;--text:#edf3fb;--text2:#bdcde0;--text3:#93aac3;--blue:#a5e5ed;--accent:#a5e5ed;--accent-deep:#70cdd9;--accent-ink:#092136;--border:#30465e}body{font-family:Arial,sans-serif}#hub{background:linear-gradient(135deg,#142238,#080e1b)}#lock,#modelPicker,#projectorWelcome{--accent:#a5e5ed;--accent-deep:#70cdd9;--accent-ink:#092136;color:#edf3fb}#lock{background:linear-gradient(135deg,#142238,#080e1b)}#lock::before,#lock::after{display:none}#lock .lock-card{background:linear-gradient(135deg,#1c2c42e6,#132237e6);border:1px solid #30465e;border-radius:24px}#lock .lock-logo-text span{color:#a5e5ed}#lock .lock-input{background:#1c2c42;border-color:#30465e;color:#edf3fb;border-radius:18px}#lock .lock-input:focus{border-color:#a5edff;box-shadow:0 0 0 1px #a5edff}#lock #lockBtn{background:#a5e5ed;color:#092136;border-radius:24px}#lock #lockBtn:focus-visible,#modelPicker button:focus-visible,#projectorWelcome button:focus-visible{outline:2px solid #a5edff;outline-offset:3px}#modelPicker .model-card,#projectorWelcome .welcome-tile{background:#1c2c42cc;border-color:#30465e}';
+ document.head.appendChild(style);
+})();

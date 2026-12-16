@@ -1,0 +1,13 @@
+package com.projectorguy.app;
+import android.app.*;import android.content.*;import android.webkit.*;import org.json.*;import java.io.*;
+public final class HybridAccess {
+ public static String activationUsername(Context c){return prefs(c).getString("username","").trim();}
+ public static void loadActivationUsername(Activity activity,java.util.function.Consumer<String> done){String name=activationUsername(activity);if(!name.isEmpty()){done.accept(name);return;}verifyActivation(activity,active->done.accept(active?activationUsername(activity):""));}
+ static final String ORIGIN="https://karlbutlertts.github.io/xbj-apk-store/";
+ static android.content.SharedPreferences prefs(Context c){return c.getSharedPreferences("hybrid_ent",0);}
+ public static boolean activated(Context c){return prefs(c).getBoolean("activated",false);}
+ static boolean unlocked(Context c){long now=System.currentTimeMillis();return activated(c)&&now<prefs(c).getLong("until",0)&&now>=prefs(c).getLong("issued",0);}
+ static String read(InputStream input)throws Exception{try(InputStream in=input;ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toString("UTF-8");}}
+ static JSONObject config(Context c)throws Exception{return new JSONObject(read(c.getAssets().open("hybrid/auth.json")));}
+ static void verifyActivation(Activity a,java.util.function.Consumer<Boolean> done){if(activated(a)){done.accept(true);return;}WebView probe=new WebView(a);probe.getSettings().setJavaScriptEnabled(true);probe.getSettings().setDomStorageEnabled(true);probe.setWebViewClient(new WebViewClient(){boolean completed;public void onPageFinished(WebView view,String url){if(completed)return;completed=true;view.evaluateJavascript("JSON.stringify({active:localStorage.getItem('xbj_activated')==='1'||Number(localStorage.getItem('xbj_unlocked_until'))>0,name:localStorage.getItem('xbj_username')||'',ack:localStorage.getItem('xbj_ent_install_ack_v1')==='1'})",value->{boolean active=false;try{Object decoded=new JSONTokener(value).nextValue();JSONObject data=new JSONObject(String.valueOf(decoded));String cookie=CookieManager.getInstance().getCookie(ORIGIN);active=data.optBoolean("active")||cookie!=null&&java.util.regex.Pattern.compile("(?:^|;\\s*)xbj_activated=1(?:;|$)").matcher(cookie).find();if(active)prefs(a).edit().putBoolean("activated",true).putString("username",data.optString("name")).putBoolean("notice",data.optBoolean("ack")).apply();}catch(Exception ignored){}probe.destroy();done.accept(active);});}public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}});probe.loadDataWithBaseURL(ORIGIN,"<!doctype html><html><body></body></html>","text/html","UTF-8",null);}
+}
