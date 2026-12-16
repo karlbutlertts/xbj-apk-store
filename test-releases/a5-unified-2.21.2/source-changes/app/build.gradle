@@ -17,8 +17,8 @@ android {
         buildConfigField "boolean", "A5_SETUP_ENABLED", "true"
         minSdk 21
         targetSdk 34
-        versionCode 119
-        versionName "2.21.10-a5-test"
+        versionCode 120
+        versionName "2.21.11-a5-test"
     }
 
     signingConfigs {
