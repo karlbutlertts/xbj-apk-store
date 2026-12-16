@@ -15,9 +15,10 @@
   "copy_single_line_check": "pass",
   "hd_artwork": "automatic; hidden from setup toggles",
   "test_download_hash_verified": false,
-  "white_a5_in_place_install": "2.21.1 passed; final 2.21.2 being checked",
+  "white_a5_in_place_install": "pass: 2.21.2, versionCode 111",
   "activation_and_favourites_unchanged": true,
   "white_a5_upgrade_screen": "opened",
   "test_branch": "codex/a5-unified-test-20261216",
-  "distribution": "test_branch_only"
+  "distribution": "test_branch_only",
+  "fresh_install_flow": "not_yet_tested_on_new_unit"
 }
