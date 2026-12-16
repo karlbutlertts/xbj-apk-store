@@ -1,0 +1,23 @@
+{
+  "package": "com.rmedia.rplayer",
+  "versionCode": 39,
+  "versionName": "2.0.20",
+  "sha256": "0b4a21911bd7b6b4967915a47d1cb5906358e3098433216272d99b1a0dc2e64b",
+  "signer_sha256": "17ecb978bcf2da1d3743eb59a4b7fbfb316f801fecb54fd319d8b30ac5595c41",
+  "minSdk": 24,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "test": {
+    "device": "pioneer5_sdp_lr",
+    "api": 32,
+    "install": "passed",
+    "launch": "passed",
+    "playback": "not verified",
+    "sha256": "0b4a21911bd7b6b4967915a47d1cb5906358e3098433216272d99b1a0dc2e64b"
+  },
+  "testedAt": "2026-12-16T04:23:46.204880+00:00"
+}

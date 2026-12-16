@@ -642,19 +642,21 @@
     "name": "Reezn",
     "abbr": "RZ",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/reezn.png",
-    "file": "entertainment/streaming/reezn.apk",
+    "file": "entertainment/streaming/Reezn-2.0.20-vc39.apk",
     "packageName": "com.rmedia.rplayer",
-    "versionCode": 35,
+    "versionCode": 39,
     "category": "Entertainment",
     "tags": [
       "livetv"
     ],
-    "size": "26 MB",
+    "size": "34 MB",
     "rating": 4.3,
     "color": "linear-gradient(145deg,#f01e34,#150000)",
-    "updated": "August 2026",
+    "updated": "December 2026",
     "downloads": "Stream Sports and Live TV",
-    "updatedAt": "2026-08-22T00:00:00Z"
+    "updatedAt": "2026-12-16T04:27:05.195839+00:00",
+    "versionName": "2.0.20",
+    "sha256": "0b4a21911bd7b6b4967915a47d1cb5906358e3098433216272d99b1a0dc2e64b"
   },
   {
     "models": [
