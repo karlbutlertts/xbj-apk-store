@@ -1,0 +1,11 @@
+{
+  "version": "2.15.20",
+  "versionCode": 67,
+  "unit_tests": 16,
+  "failures": 0,
+  "apk_sha256": "16ad2db07122c67261320780024c5e703b3c9eee5fbb139211f57dd8c5477d0c",
+  "certificate_sha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
+  "manifest_unchanged": true,
+  "device_feature_test": "grey A5 .170, same classes in code121; banner shown and seen flag persisted",
+  "customer_apk_device_install": "not performed over higher-version test app"
+}
