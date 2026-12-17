@@ -43,5 +43,18 @@
   "hub_last_tile": "Picture presets, opens existing PicturePresetActivity",
   "update_notes": "New Software update page in Home settings. Check your version, review update notes and download a verified in-place update. Projector Guy notifications open the update page. Activation, favourites and settings remain in place.",
   "channel": "private-a5-test",
-  "firmware_updates": false
+  "firmware_updates": false,
+  "software_update_device_test": {
+    "device": "A5 grey test",
+    "from_code": 127,
+    "to_code": 128,
+    "downloaded_in_app": true,
+    "hash_package_signature_checks": "passed",
+    "installed_via_android_installer": true,
+    "favourites_and_setup_exact_file_hashes_preserved": true,
+    "initial_install_permission": "enabled through ADB because OEM screen exposed only NLFactoryMenu",
+    "customer_first_permission_flow": "unresolved on this firmware",
+    "automatic_return_after_self_update": "not_verified",
+    "customer_release": "not_published"
+  }
 }
