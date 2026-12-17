@@ -1,6 +1,6 @@
 # Projector Guy software updates
 
-Private A5 test build 2.21.17, code 126. Home settings > Software update.
+Private A5 test build 2.21.19, code 128. Home settings > Software update.
 
 Test builds use this branch metadata; customer builds use the existing main app catalogue. No firmware updates or production catalogue changes. Downloads require a newer version and SHA-256 from the channel. The shared installer verifies package, version, Android compatibility and signing compatibility; self-update can never uninstall the app to change keys.
 
