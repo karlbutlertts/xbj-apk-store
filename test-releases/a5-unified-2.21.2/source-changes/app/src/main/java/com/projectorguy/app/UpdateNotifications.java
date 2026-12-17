@@ -14,12 +14,13 @@ final class UpdateNotifications {
   if(j.getPendingJob(PERIODIC)==null)j.schedule(new JobInfo.Builder(PERIODIC,service).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPeriodic(6*60*60*1000L).setPersisted(true).build());
   if(j.getPendingJob(ONCE)==null)j.schedule(new JobInfo.Builder(ONCE,service).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setMinimumLatency(60000).setOverrideDeadline(15*60*1000).build());
  }
+ static Intent openUpdateIntent(Context c){boolean own=false;try{JSONArray pending=new JSONArray(prefs(c).getString("pending","[]"));for(int i=0;i<pending.length();i++){JSONObject a=pending.getJSONObject(i);if(!a.has("noticeId")&&(c.getPackageName().equals(a.optString("packageName"))||"com.projectorguy.app".equals(a.optString("packageName"))))own=true;}}catch(Exception ignored){}return new Intent(c,own?SoftwareUpdateActivity.class:MainActivity.class).putExtra("update_notification",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);}
  static String check(Context c)throws Exception{
   if(!enabled(c))return "disabled";
   if(prefs(c).getBoolean("launcher_configured",false))LauncherUpdateSetup.ensure(c);
   HttpURLConnection connection=(HttpURLConnection)new URL("https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/apps.json").openConnection();connection.setConnectTimeout(10000);connection.setReadTimeout(10000);connection.setUseCaches(false);
   String body;try(InputStream in=connection.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1){if(out.size()+n>2*1024*1024)throw new IOException("Update feed too large");out.write(b,0,n);}body=out.toString("UTF-8");}finally{connection.disconnect();}
-  JSONArray candidates=findUpdates(c,new JSONArray(body));String result=candidates.length()==0?"up-to-date":queue(c,candidates,false);
+  JSONArray candidates=findUpdates(c,new JSONArray(body));if(BuildConfig.VERSION_NAME.contains("-a5-test")){try{String testBody=GuideInstallActivity.readLimited(GuideInstallActivity.connection(SoftwareUpdateActivity.REPO+SoftwareUpdateActivity.TEST_PATH+"validation.json"),256*1024);JSONObject testRelease=new JSONObject(testBody);JSONArray own=findUpdates(c,new JSONArray().put(new JSONObject().put("packageName",c.getPackageName()).put("name","Projector Guy").put("versionCode",testRelease.getLong("versionCode"))));for(int k=0;k<own.length();k++)candidates.put(own.getJSONObject(k));}catch(Exception e){android.util.Log.w("PGUpdates","Private test update check unavailable",e);}}String result=candidates.length()==0?"up-to-date":queue(c,candidates,false);
   if(!"queued".equals(result)){try{JSONArray notices=AnnouncementFeed.pending(c);if(notices.length()>0)return queue(c,notices,false);}catch(Exception e){android.util.Log.w("PGAnnouncements","Announcement check unavailable",e);}}
   return result;
  }
@@ -53,7 +54,7 @@ final class UpdateNotifications {
   channel(c);NotificationManager manager=((NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE));
   if(Build.VERSION.SDK_INT>=24&&!manager.areNotificationsEnabled())return "notifications-blocked";
   if(Build.VERSION.SDK_INT>=26&&manager.getNotificationChannel(CHANNEL).getImportance()==NotificationManager.IMPORTANCE_NONE)return "channel-blocked";
-  Intent intent=new Intent(c,MainActivity.class).putExtra("update_notification",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+  Intent intent=new Intent(c,SoftwareUpdateActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   PendingIntent open=PendingIntent.getActivity(c,NOTICE,intent,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
   NotificationCompat.Builder b=new NotificationCompat.Builder(c,CHANNEL);
   b.setSmallIcon(R.drawable.ic_update_notice).setContentTitle(test?"Projector Guy update — TEST":"Projector Guy update available").setContentText("Version "+name+" is ready. Open to review and install.").setCategory(Notification.CATEGORY_RECOMMENDATION).setPriority(Notification.PRIORITY_HIGH).setAutoCancel(true).setContentIntent(open).setOnlyAlertOnce(true).setVisibility(Notification.VISIBILITY_PUBLIC).addAction(new NotificationCompat.Action.Builder(R.drawable.ic_update_notice,"View update",open).build());
