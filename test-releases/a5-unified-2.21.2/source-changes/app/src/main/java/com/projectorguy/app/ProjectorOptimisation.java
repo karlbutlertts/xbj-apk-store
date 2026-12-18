@@ -72,11 +72,11 @@ final class ProjectorOptimisation {
   exitSwitch.setTextSize(20); exitSwitch.setPadding(12,16,12,16); styleSwitch(exitSwitch);
   exitSwitch.setChecked(prefs.getBoolean("close_apps_on_exit",false));
   exitSwitch.setOnClickListener(v -> { prefs.edit().putBoolean("close_apps_on_exit",exitSwitch.isChecked()).putBoolean("close_streaming_on_home",exitSwitch.isChecked()).apply();
-   if(exitSwitch.isChecked())new AlertDialog.Builder(activity).setMessage("When you exit Projector Guy with Back, Android will close eligible background apps. The launcher and essential services stay running. Your choice is saved after reboot.").setPositiveButton("Mate... I know",null).show(); });
+   if(exitSwitch.isChecked())CinemaUi.alertBuilder(activity).setMessage("When you exit Projector Guy with Back, Android will close eligible background apps. The launcher and essential services stay running. Your choice is saved after reboot.").setPositiveButton("Mate... I know",null).show(); });
   panel.addView(exitSwitch,new LinearLayout.LayoutParams(-1,-2));
   android.widget.ScrollView scroll = new android.widget.ScrollView(activity);
   scroll.addView(panel);
-  AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("Optimise A5 Pro").setView(scroll)
+  AlertDialog dialog = CinemaUi.alertBuilder(activity).setTitle("Optimise A5 Pro").setView(scroll)
       .setNegativeButton("Close", null).create();
   dialog.show();
   // Android's default alert width is too narrow for a landscape projector screen.
@@ -170,7 +170,7 @@ final class ProjectorOptimisation {
     if (touchSwitch != null) touchSwitch.setEnabled(true);
     gamingSwitch.setContentDescription("Gaming mode " + (selected ? "on" : "off") + ". Press OK to switch.");
     if (enabled == null) touchscreenControls(null); else gamingSwitch.requestFocus();
-    if (message != null) new AlertDialog.Builder(activity).setTitle("Gaming mode")
+    if (message != null) CinemaUi.alertBuilder(activity).setTitle("Gaming mode")
       .setMessage(message).setPositiveButton("OK", null).show();
    });
   }, "GamingMode").start();
@@ -195,9 +195,9 @@ final class ProjectorOptimisation {
     gamingSwitch.setEnabled(true); touchSwitch.setEnabled(true);
     touchSwitch.setContentDescription("Auto-hide touchscreen controls " + (checked ? "on" : "off") + ". Press OK to switch.");
     if (enabled == null) soundSwitch.requestFocus(); else touchSwitch.requestFocus();
-    if (message != null) new AlertDialog.Builder(activity).setTitle("Auto-hide touchscreen controls")
+    if (message != null) CinemaUi.alertBuilder(activity).setTitle("Auto-hide touchscreen controls")
       .setMessage(message).setPositiveButton("OK", null).show();
-    else if (Boolean.TRUE.equals(enabled)) new AlertDialog.Builder(activity)
+    else if (Boolean.TRUE.equals(enabled)) CinemaUi.alertBuilder(activity)
       .setTitle("Auto-hide touchscreen controls")
       .setMessage("Touch the built-in screen to show its controls. They hide again after five seconds without touch. This preference is saved for reboot. Switch OFF to restore the normal controls.")
       .setPositiveButton("Mate... I know", null).show();
@@ -208,12 +208,16 @@ final class ProjectorOptimisation {
   control.setSwitchMinWidth((int)(68 * activity.getResources().getDisplayMetrics().density));
   control.setThumbDrawable(activity.getDrawable(R.drawable.optimise_switch_thumb));
   control.setTrackDrawable(activity.getDrawable(R.drawable.optimise_switch_track));
-  control.setBackgroundResource(R.drawable.optimise_switch_focus);
+  control.setTextColor(LauncherTheme.light()?0xff102947:0xffe5f2ff);
+  android.graphics.drawable.StateListDrawable focus=new android.graphics.drawable.StateListDrawable();
+  focus.addState(new int[]{android.R.attr.state_focused},CinemaUi.surface(activity,LauncherTheme.light()?0xffdbe9f5:0xff2a4056,12,true));
+  focus.addState(new int[]{},new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+  control.setBackground(focus);CinemaUi.touchFocus(control);
  }
  private void performance(Boolean enabled) {
   if (!busy.compareAndSet(false, true)) return;
   if (Boolean.TRUE.equals(enabled)) {
-   speedProgress = new android.app.ProgressDialog(activity);
+   speedProgress = new android.app.ProgressDialog(new android.view.ContextThemeWrapper(activity,LauncherTheme.light()?android.R.style.Theme_Material_Light_Dialog_Alert:android.R.style.Theme_Material_Dialog_Alert));
    speedProgress.setTitle("Improve projector speed");
    speedProgress.setProgressStyle(android.app.ProgressDialog.STYLE_HORIZONTAL);
    speedProgress.setMessage("Preparing apps…");
@@ -289,10 +293,10 @@ final class ProjectorOptimisation {
     if (touchSwitch != null) touchSwitch.setEnabled(true);
     if (enabled == null) gamingMode(null); else performanceSwitch.requestFocus();
     performanceSwitch.setContentDescription("Improve projector speed " + (selected ? "on" : "off") + ". Press OK to switch.");
-    if (message != null) new AlertDialog.Builder(activity).setTitle("Improve projector speed")
+    if (message != null) CinemaUi.alertBuilder(activity).setTitle("Improve projector speed")
       .setMessage(message).setNeutralButton("Restore saved settings", (dialog, which) -> performance(false))
       .setPositiveButton("OK", null).show();
-    else if (completed != null) new AlertDialog.Builder(activity).setTitle("Optimisation complete")
+    else if (completed != null) CinemaUi.alertBuilder(activity).setTitle("Optimisation complete")
       .setMessage(completed + "\n\nMenu animation delays are removed. App compilation is saved on the projector and normally survives restarting. Android may recompile after app or firmware updates. Switching this toggle off restores your saved animation and Home-route settings; compiled app code is retained.")
       .setPositiveButton("Mate... I know", null).show();
    });
@@ -434,7 +438,7 @@ final class ProjectorOptimisation {
      performanceSwitch.setEnabled(true);
      gamingSwitch.setEnabled(true);
     if (touchSwitch != null) touchSwitch.setEnabled(true);
-     new AlertDialog.Builder(activity).setTitle("Navigation click sounds")
+     CinemaUi.alertBuilder(activity).setTitle("Navigation click sounds")
        .setMessage(error).setPositiveButton("OK", null).show();
     } else {
      soundSwitch.setChecked(selected);
@@ -450,9 +454,9 @@ final class ProjectorOptimisation {
    });
   }, "NavigationSounds").start();
  }
- private void showPerformance(String model){if(!"360".equals(model)||!"uiw4068pxm".equals(Build.DEVICE)){new AlertDialog.Builder(activity).setTitle("Projector optimisation").setMessage("These fixes are tested only on the XBJ 360 (uiw4068pxm). No changes were made.").setPositiveButton("OK",null).show();return;}
+ private void showPerformance(String model){if(!"360".equals(model)||!"uiw4068pxm".equals(Build.DEVICE)){CinemaUi.alertBuilder(activity).setTitle("Projector optimisation").setMessage("These fixes are tested only on the XBJ 360 (uiw4068pxm). No changes were made.").setPositiveButton("OK",null).show();return;}
   LinearLayout box=new LinearLayout(activity);box.setOrientation(1);box.setPadding(28,16,28,16);TextView note=new TextView(activity);note.setText("Remove the Netflix focus helper and turn off animation delays. Netflix remote navigation may change. Your apps, accounts and home layout are kept.\n\nFirst use needs USB debugging enabled and approval of Projector Guy's connection on this projector. If debugging is off, we will guide you through enabling it in Settings.");box.addView(note);CheckBox store=new CheckBox(activity);store.setText("Also disable the bundled app store");box.addView(store);
-  new AlertDialog.Builder(activity).setTitle("Optimise XBJ 360").setView(box).setPositiveButton("Optimise",(d,w)->run(false,store.isChecked())).setNeutralButton("Restore",(d,w)->run(true,false)).setNegativeButton("Cancel",null).show();
+  CinemaUi.alertBuilder(activity).setTitle("Optimise XBJ 360").setView(box).setPositiveButton("Optimise",(d,w)->run(false,store.isChecked())).setNeutralButton("Restore",(d,w)->run(true,false)).setNegativeButton("Cancel",null).show();
  }
  private String command(LocalAdb adb,String c)throws Exception{String s=adb.shell(c+"; printf '\\nPG_EXIT=%s\\n' $?");Matcher m=Pattern.compile("PG_EXIT=(\\d+)").matcher(s);if(!m.find()||!"0".equals(m.group(1)))throw new Exception("Command was not accepted: "+s);return s.substring(0,m.start()).trim();}
  private int state(LocalAdb adb,String pkg)throws Exception{String s=command(adb,"dumpsys package "+pkg);Matcher m=Pattern.compile("User 0:.*?enabled=(\\d+)").matcher(s);if(!m.find())throw new Exception("Cannot read package state: "+pkg);return Integer.parseInt(m.group(1));}
@@ -488,7 +492,7 @@ final class ProjectorOptimisation {
   Button about=new Button(activity);about.setText("1. Open About");about.setOnClickListener(v->openSettings(Settings.ACTION_DEVICE_INFO_SETTINGS));box.addView(about);
   Button developer=new Button(activity);developer.setText("2. Open Developer options");developer.setOnClickListener(v->openSettings(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));box.addView(developer);
   ScrollView scroll=new ScrollView(activity);scroll.addView(box);
-  new AlertDialog.Builder(activity).setTitle("Set up projector optimisation").setView(scroll)
+  CinemaUi.alertBuilder(activity).setTitle("Set up projector optimisation").setView(scroll)
    .setPositiveButton(retryLabel,(d,w)->retry.run())
    .setNegativeButton("Close",null).show();
  }
@@ -511,7 +515,7 @@ final class ProjectorOptimisation {
    String result=message;boolean guide=needsSetup;
    activity.runOnUiThread(()->{
     if(guide)setupGuide(restore,store);
-    else new AlertDialog.Builder(activity).setTitle("Projector optimisation").setMessage(result).setPositiveButton("OK",null).show();
+    else CinemaUi.alertBuilder(activity).setTitle("Projector optimisation").setMessage(result).setPositiveButton("OK",null).show();
    });
   },"ProjectorOptimisation").start();
  }

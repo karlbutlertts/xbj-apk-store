@@ -25,7 +25,7 @@ public class A5SetupActivity extends Activity {
  private String assets(){return is360()?"setup360/":"setup/";}
  private final AtomicBoolean busy=new AtomicBoolean();
  private final Map<String,JSONObject> catalogue=new LinkedHashMap<>();
- private volatile String snapshot="{\"state\":\"scanning\",\"message\":\"Checking the A5 and app library…\"}";
+ private volatile String snapshot="{\"state\":\"scanning\",\"message\":\"Checking the projector and app library…\"}";
  private volatile boolean stop;
  private String activeIcon="",activeName="",activeStage="";private double appFraction;
  private static final String FEED="https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/apps.json";
@@ -35,7 +35,7 @@ public class A5SetupActivity extends Activity {
   if(getSharedPreferences(pref(),0).getBoolean("complete",false) && !getIntent().getBooleanExtra("setup_restart",false) && !getIntent().getBooleanExtra("setup_endcard",false) && !(BuildConfig.DEBUG && getIntent().getBooleanExtra("care_preview",false))) {
    startActivity(new Intent(this,MainActivity.class).putExtra("setup_destination","home"));finish();return;
   }
-  if(!is360()&&!HybridAccess.activated(this)){startActivity(new Intent(this,MainActivity.class));finish();return;}
+  if(!HybridAccess.activated(this)){startActivity(new Intent(this,MainActivity.class));finish();return;}
   getSharedPreferences(pref(),0).edit().putBoolean("started",true).commit();
   getWindow().getDecorView().setSystemUiVisibility(5894);
   web=new WebView(this);LauncherTheme.web(web);setContentView(web);web.setFocusableInTouchMode(true);web.requestFocus();
@@ -54,9 +54,10 @@ public class A5SetupActivity extends Activity {
  }
  private void publish(String state,String message,JSONArray apps,int index,int total)throws Exception{
   JSONObject j=new JSONObject().put("state",state).put("message",message).put("index",index).put("total",total);
-  if("installing".equals(state))j.put("activeIcon",activeIcon).put("activeName",activeName).put("activeStage",activeStage).put("appFraction",appFraction);
+  if("optimising".equals(state)&&message.startsWith("Preparing ")){activeIcon="";activeName=message.substring(10);for(android.content.pm.ApplicationInfo info:getPackageManager().getInstalledApplications(0)){if(!getPackageManager().getApplicationLabel(info).toString().equals(activeName))continue;try{android.graphics.drawable.Drawable drawable=getPackageManager().getApplicationIcon(info);android.graphics.Bitmap bitmap=android.graphics.Bitmap.createBitmap(96,96,android.graphics.Bitmap.Config.ARGB_8888);drawable.setBounds(0,0,96,96);drawable.draw(new android.graphics.Canvas(bitmap));java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,bytes);bitmap.recycle();activeIcon="data:image/png;base64,"+android.util.Base64.encodeToString(bytes.toByteArray(),android.util.Base64.NO_WRAP);}catch(Exception ignored){}break;}}
+  if("installing".equals(state)||"optimising".equals(state))j.put("activeIcon",activeIcon).put("activeName",activeName).put("activeStage",activeStage).put("appFraction",appFraction);
   final boolean working=java.util.Arrays.asList("installing","optimising","integrating").contains(state);runOnUiThread(()->{if(web!=null)web.setKeepScreenOn(working);});
-  if(apps!=null)j.put("apps",apps);if(!is360()){j.put("compilationDeferred",getSharedPreferences("projector_optimisation",0).getBoolean("compilation_pending",false));j.put("compilationNotice",getSharedPreferences("projector_optimisation",0).getString("compilation_notice",""));}snapshot=j.toString();
+  if(apps!=null)j.put("apps",apps);{j.put("compilationDeferred",getSharedPreferences("projector_optimisation",0).getBoolean("compilation_pending",false));j.put("compilationNotice",getSharedPreferences("projector_optimisation",0).getString("compilation_notice",""));}snapshot=j.toString();
  }
  private long code(PackageInfo p){return Build.VERSION.SDK_INT>=28?p.getLongVersionCode():p.versionCode;}
  private PackageInfo installed(String pkg){try{return getPackageManager().getPackageInfo(pkg,PackageManager.GET_SIGNATURES);}catch(Exception e){return null;}}
@@ -86,7 +87,7 @@ public class A5SetupActivity extends Activity {
     if(pkg.equals("org.beebplayer.android"))item.put("detail",item.getString("detail")+" · installs Beeb, independent BBC player");
     item.put("group",live?"live":"streaming");catalogue.put(pkg,item);apps.put(item);
    }
-   if(!is360())apps.put(new JSONObject("{\"id\":\"com.projectorguy.guide\",\"name\":\"Live TV guide\",\"icon\":\"https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/tellygrid-app.svg\",\"group\":\"live\",\"kind\":\"keep\",\"included\":true,\"detail\":\"Included with your new Home\"}"));
+   apps.put(new JSONObject("{\"id\":\"com.projectorguy.guide\",\"name\":\"Live TV guide\",\"icon\":\"https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/tellygrid-app.svg\",\"group\":\"live\",\"kind\":\"keep\",\"included\":true,\"detail\":\"Included with your new Home\"}"));
    publish("scanned","Installed apps checked against the current library",apps,0,apps.length());
   }catch(Exception e){fail(e);}finally{busy.set(false);}
  },"A5SetupScan").start();}
@@ -176,7 +177,7 @@ public class A5SetupActivity extends Activity {
   @JavascriptInterface public void homeUpgradeThenEndCard(){if(busy.get())return;runOnUiThread(()->startActivityForResult(new Intent(A5SetupActivity.this,HomeUpgradeActivity.class),881));}
   @JavascriptInterface public void endCard(){runOnUiThread(()->web.loadUrl("file:///android_asset/"+assets()+"endcard.html"));}
   @JavascriptInterface public String username(){return getIntent().getStringExtra("setup_username")==null?"":getIntent().getStringExtra("setup_username");}
-  @JavascriptInterface public void openDestination(String destination){if(busy.get())return;if(!is360()&&!SetupFlowPolicy.canFinish(false,getSharedPreferences("home_upgrade",0).getString("choice","").equals(getSharedPreferences("home_upgrade",0).getString("boot_choice_verified","!")),getSharedPreferences("home_upgrade",0).getString("choice","")))return;getSharedPreferences(pref(),0).edit().putBoolean("complete",true).putInt("journey_version",2).commit();runOnUiThread(()->{Intent intent;if(is360()){intent=new Intent(A5SetupActivity.this,MainActivity.class);intent.putExtra("setup_destination","entertainment".equals(destination)?"entertainment":"home");}else{if("entertainment".equals(destination))intent=new Intent(A5SetupActivity.this,HybridEntertainmentActivity.class);else intent=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);}intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);startActivity(intent);finish();});}
+  @JavascriptInterface public void openDestination(String destination){if(busy.get())return;if(is360()&&!HomeUpgradeActivity.verified(A5SetupActivity.this))return;if(!is360()&&!SetupFlowPolicy.canFinish(false,getSharedPreferences("home_upgrade",0).getString("choice","").equals(getSharedPreferences("home_upgrade",0).getString("boot_choice_verified","!")),getSharedPreferences("home_upgrade",0).getString("choice","")))return;getSharedPreferences(pref(),0).edit().putBoolean("complete",true).putInt("journey_version",2).commit();runOnUiThread(()->{Intent intent;if(is360()){intent=new Intent(A5SetupActivity.this,"entertainment".equals(destination)?HybridEntertainmentActivity.class:com.projectorguy.cinema.MainActivity.class);}else{if("entertainment".equals(destination))intent=new Intent(A5SetupActivity.this,HybridEntertainmentActivity.class);else intent=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);}intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);startActivity(intent);finish();});}
  }
  @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(request==881&&web!=null){if(result==RESULT_OK){String choice=getSharedPreferences("home_upgrade",0).getString("choice","");if(is360()||SetupFlowPolicy.canFinish(busy.get(),choice.equals(getSharedPreferences("home_upgrade",0).getString("boot_choice_verified","!")),choice)){getSharedPreferences(pref(),0).edit().putBoolean("complete",true).putInt("journey_version",2).commit();web.loadUrl("file:///android_asset/"+assets()+"endcard.html");}}else web.evaluateJavascript("window.pgHomeChoiceCancelled&&window.pgHomeChoiceCancelled()",null);}}
  @Override protected void onPause(){if(web!=null)web.onPause();super.onPause();}

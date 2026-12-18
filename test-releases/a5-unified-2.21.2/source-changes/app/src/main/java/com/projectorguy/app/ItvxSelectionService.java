@@ -10,11 +10,12 @@ import java.util.concurrent.*;
 
 /** Observes native ITVX focus only. Never requests or filters remote key events. */
 public final class ItvxSelectionService extends AccessibilityService {
+ public static volatile boolean bound;
  private final Handler main=new Handler(Looper.getMainLooper());
  private final ExecutorService worker=Executors.newSingleThreadExecutor();
  private WindowManager windows; private Shade shade; private boolean connected,attached,queued,loading;
  private long generation,lastTreeScan; private AccessibilityNodeInfo pendingSource; private final Runnable refresh=this::refresh;
- @Override public void onServiceConnected(){connected=true;windows=(WindowManager)getSystemService(WINDOW_SERVICE);shade=new Shade();schedule();}
+ @Override public void onServiceConnected(){connected=true;bound=true;HelperReadiness.changed();windows=(WindowManager)getSystemService(WINDOW_SERVICE);shade=new Shade();schedule();}
  @Override public void onAccessibilityEvent(AccessibilityEvent e){
   String pkg=String.valueOf(e.getPackageName());int type=e.getEventType();if(getPackageName().equals(pkg)){if(type==AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED&&String.valueOf(e.getClassName()).contains("Activity")){generation++;hide();}return;}
   if(type==AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED&&!pkg.equals("air.ITVMobilePlayer")){generation++;hide();return;}
@@ -63,8 +64,8 @@ public final class ItvxSelectionService extends AccessibilityService {
  private void hide(){if(shade!=null&&!shade.rect.isEmpty()){shade.rect.setEmpty();shade.invalidate();}}
  private void detach(){if(attached){try{windows.removeView(shade);}catch(Exception ignored){}attached=false;}}
  @Override public void onInterrupt(){hide();}
- @Override public boolean onUnbind(Intent intent){connected=false;main.removeCallbacksAndMessages(null);detach();return super.onUnbind(intent);}
- @Override public void onDestroy(){connected=false;main.removeCallbacksAndMessages(null);if(pendingSource!=null)pendingSource.recycle();pendingSource=null;worker.shutdownNow();detach();super.onDestroy();}
+ @Override public boolean onUnbind(Intent intent){connected=false;bound=false;HelperReadiness.changed();main.removeCallbacksAndMessages(null);detach();return super.onUnbind(intent);}
+ @Override public void onDestroy(){connected=false;bound=false;HelperReadiness.changed();main.removeCallbacksAndMessages(null);if(pendingSource!=null)pendingSource.recycle();pendingSource=null;worker.shutdownNow();detach();super.onDestroy();}
  private final class Shade extends View{
   final Rect rect=new Rect();final RectF box=new RectF();final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
   Shade(){super(ItvxSelectionService.this);setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);paint.setColor(0x70000000);paint.setStyle(Paint.Style.FILL);}

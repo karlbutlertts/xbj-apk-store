@@ -233,7 +233,8 @@ public class MainActivity extends AppCompatActivity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 rendererRecoveryAttempts = 0;
-                if(trusted(Uri.parse(url)))try{view.evaluateJavascript(readAll(getAssets().open("setup-colours.js")),null);}catch(IOException e){Log.w(TAG,"Onboarding colours unavailable",e);}
+                if(trusted(Uri.parse(url))&&LauncherTheme.light())try{view.evaluateJavascript(readAll(getAssets().open("web-light-theme.js")),null);}catch(IOException e){Log.w(TAG,"Light account theme unavailable",e);}
+                if(trusted(Uri.parse(url))&&!LauncherTheme.light())try{view.evaluateJavascript(readAll(getAssets().open("setup-colours.js")),null);}catch(IOException e){Log.w(TAG,"Onboarding colours unavailable",e);}
                 if(BuildConfig.A5_SETUP_ENABLED && getIntent().hasExtra("setup_destination")) {
                     openCompletedSetupDestination(getIntent().getStringExtra("setup_destination"));
                 }
@@ -513,7 +514,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void promptForUpdate(String apkUrl) {
         updateStatusText.setText("Update available");
-        new AlertDialog.Builder(this)
+        com.projectorguy.app.CinemaUi.alertBuilder(this)
                 .setTitle("Update available")
                 .setMessage("A new version of this app is available. Download and install it now?")
                 .setCancelable(false)
@@ -943,13 +944,13 @@ public class MainActivity extends AppCompatActivity {
         currentMultiInstallApks = null;
         hideUpdateOverlay();
         String detail = message == null ? "Android did not complete the installation." : message;
-        android.app.AlertDialog.Builder dialog = new android.app.AlertDialog.Builder(this)
+        android.app.AlertDialog.Builder dialog = com.projectorguy.app.CinemaUi.alertBuilder(this)
                 .setTitle("Installation did not complete")
                 .setMessage(detail + "\n\nYour downloaded files are kept. A signature conflict may require uninstalling the existing app; other failures do not.")
                 .setNegativeButton("Close", null);
         if (retryApks != null) dialog.setPositiveButton("Retry", (d, w) -> launchMultiInstaller(retryApks));
         if (retryApks != null && (android.os.Build.DEVICE.equals("pioneer5_sdp_lr") || android.os.Build.DEVICE.equals("uiw4068pxm"))) {
-            dialog.setNeutralButton("Projector install", (d, w) -> new android.app.AlertDialog.Builder(this)
+            dialog.setNeutralButton("Projector install", (d, w) -> com.projectorguy.app.CinemaUi.alertBuilder(this)
                     .setTitle("Install using projector connection")
                     .setMessage("This installs the original signed APK files together. It requires debugging to be enabled and your approval of Projector Guy's connection. Existing app data is kept.")
                     .setPositiveButton("Install", (x, y) -> {
@@ -957,7 +958,7 @@ public class MainActivity extends AppCompatActivity {
                         updateOverlay.setVisibility(View.VISIBLE);
                         ProjectorSplitInstaller.install(this, retryApks, messageText -> {
                             hideUpdateOverlay();
-                            new android.app.AlertDialog.Builder(this).setMessage(messageText).setPositiveButton("OK", null).show();
+                            com.projectorguy.app.CinemaUi.alertBuilder(this).setMessage(messageText).setPositiveButton("OK", null).show();
                         });
                     }).setNegativeButton("Cancel", null).show());
         }
@@ -984,7 +985,7 @@ public class MainActivity extends AppCompatActivity {
                 || awaitingInstallerReturn || awaitingInstallPermission || installFlowBusy()) return;
         recoveryQueued = true;
         if (rendererRecoveryAttempts > 2) {
-            new AlertDialog.Builder(this).setTitle("Reopen the app screen")
+            com.projectorguy.app.CinemaUi.alertBuilder(this).setTitle("Reopen the app screen")
                     .setMessage("Android closed the screen to free memory. Your activation and settings are saved.")
                     .setPositiveButton("Try again", (d, w) -> { rendererRecoveryAttempts = 0; recreate(); })
                     .setNegativeButton("Close", (d, w) -> finish()).setCancelable(false).show();

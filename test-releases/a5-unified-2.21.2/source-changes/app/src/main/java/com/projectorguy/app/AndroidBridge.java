@@ -71,7 +71,7 @@ public class AndroidBridge {
       });
     }
 
-    @JavascriptInterface public boolean hasHomeUpgrade(){return android.os.Build.VERSION.SDK_INT>=26 && android.os.Build.DEVICE.startsWith("pioneer5");}
+    @JavascriptInterface public boolean hasHomeUpgrade(){return android.os.Build.VERSION.SDK_INT>=26 && (DeviceProfile.a5()||DeviceProfile.is360(context));}
     @JavascriptInterface public boolean openHomeUpgrade(){if(!hasHomeUpgrade()||!(context instanceof android.app.Activity))return false;android.app.Activity a=(android.app.Activity)context;a.runOnUiThread(()->a.startActivity(new Intent(a,HomeUpgradeActivity.class)));return true;}
     @JavascriptInterface
     public void startA5Setup(String username) {
@@ -85,7 +85,7 @@ public class AndroidBridge {
     private void open360Setup(String username,boolean restart){
       if(!has360Optimisation() || !(context instanceof android.app.Activity) || (!restart&&context.getSharedPreferences("360_setup",0).getBoolean("complete",false)))return;
       android.app.Activity a=(android.app.Activity)context;
-      a.runOnUiThread(()->{a.startActivity(new Intent(a,A5SetupActivity.class).putExtra("setup_username",username).putExtra("setup_after_selection",true).putExtra("setup_restart",restart));a.finish();});
+      a.runOnUiThread(()->HybridAccess.verifyActivation(a,active->{if(!active)return;HybridAccess.prefs(a).edit().putString("model","360").apply();a.startActivity(new Intent(a,A5SetupActivity.class).putExtra("setup_username",HybridAccess.activationUsername(a)).putExtra("setup_after_selection",true).putExtra("setup_restart",restart));a.finish();}));
     }
     @JavascriptInterface
     public boolean canRestartA5Setup() {
