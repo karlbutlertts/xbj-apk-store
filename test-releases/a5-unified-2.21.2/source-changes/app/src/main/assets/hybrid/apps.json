@@ -694,17 +694,20 @@
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/aksports.png",
     "file": "entertainment/sports/aksports.apk",
     "packageName": "app.aksports.live",
-    "versionCode": 1,
+    "versionCode": 7,
     "category": "Entertainment",
     "tags": [
       "sports"
     ],
-    "size": "12 MB",
+    "size": "12.1 MB",
     "rating": 4.4,
     "color": "linear-gradient(145deg,#1e3a5f,#0a1930)",
     "updated": "August 2026",
     "downloads": "Stream Sports and Live TV",
-    "updatedAt": "2026-08-23T00:00:00Z"
+    "updatedAt": "2026-08-23T00:00:00Z",
+    "versionName": "1.6",
+    "minSdk": 23,
+    "sha256": "155c60abca8963de55d1c39d875b0defb331b948bd8c55c1ee2b7b2a65d66643"
   },
   {
     "models": [
@@ -734,19 +737,23 @@
     "name": "HD Streamz",
     "abbr": "HD",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/hdstreamer.png",
-    "file": "entertainment/livetv/hdstreamer.apk",
-    "packageName": "com.hdstreamz.app",
-    "versionCode": 1,
+    "file": "entertainment/sports/hdstreamer.apk",
+    "packageName": "topic.election.sector",
+    "versionCode": 184,
     "category": "Entertainment",
     "tags": [
+      "sports",
       "livetv"
     ],
-    "size": "22 MB",
+    "size": "23.6 MB",
     "rating": 4.3,
     "color": "linear-gradient(145deg,#3f51b5,#1a237e)",
     "updated": "August 2026",
     "downloads": "Stream Live TV",
-    "updatedAt": "2026-08-23T00:00:00Z"
+    "updatedAt": "2026-12-18T11:28:06.567879+00:00",
+    "sha256": "b6bca0e34ca4236d0af2eed3f69a2b852b60f97680e028fa44b14ad89056d255",
+    "versionName": "3.15-a",
+    "minSdk": 23
   },
   {
     "models": [
