@@ -41,7 +41,7 @@ final class UpdateNotifications {
   String id=fingerprint(updates);if(id.equals(prefs(c).getString("last_batch","")))return "already-notified";
   prefs(c).edit().putString("pending",updates.toString()).putBoolean("pending_test",test).apply();deliverPending(c);return "queued";
  }
- static void deliverPending(Context context){Context c=context.getApplicationContext();new Handler(Looper.getMainLooper()).post(()->{if(!enabled(c)||!LauncherUpdateService.isHome(c))return;try{JSONArray updates=new JSONArray(prefs(c).getString("pending","[]"));if(updates.length()==0||fingerprint(updates).equals(prefs(c).getString("last_batch","")))return;UpdateBanner.showBatch(c,updates,prefs(c).getBoolean("pending_test",false));}catch(Exception ignored){}});}
+ static void deliverPending(Context context){Context c=context.getApplicationContext();new Handler(Looper.getMainLooper()).post(()->{if(!enabled(c)||!LauncherUpdateService.isHome(c))return;try{JSONArray updates=new JSONArray(prefs(c).getString("pending","[]"));if(updates.length()==0||fingerprint(updates).equals(prefs(c).getString("last_batch","")))return;if(!HomeUpdateCheck.offer(c,updates,prefs(c).getBoolean("pending_test",false)))UpdateBanner.showBatch(c,updates,prefs(c).getBoolean("pending_test",false));}catch(Exception ignored){}});}
 
  static String candidate(Context c,long version,String name,boolean test)throws Exception{
   if(test&&!BuildConfig.DEBUG)throw new SecurityException("Test updates are debug only");

@@ -6,7 +6,7 @@ final class UpdateBanner {
  static boolean allowed(Context c){return Build.VERSION.SDK_INT<23||Settings.canDrawOverlays(c);}
  static void hide(){main.post(()->{if(banner!=null)try{windows.removeView(banner);}catch(Exception ignored){}banner=null;});}
  static boolean isShowing(){return banner!=null;}
- static void showBatch(Context c,org.json.JSONArray updates,boolean test){if(!allowed(c))return;Context app=c.getApplicationContext();main.post(()->{
+ static void showBatch(Context c,org.json.JSONArray updates,boolean test){if(!allowed(c))return;Context app=c.getApplicationContext();main.post(()->{if(!LauncherUpdateService.isHome(app)||!UpdateNotifications.enabled(app))return;
   if(!UpdateNotifications.enabled(app)||!LauncherUpdateService.isHome(app)||banner!=null)return;
   try{org.json.JSONObject notice=updates.optJSONObject(0);boolean isNotice=notice!=null&&notice.has("noticeId");if(isNotice&&(System.currentTimeMillis()>notice.optLong("noticeExpiresAt",1796083199000L)||UpdateNotifications.prefs(app).getBoolean(notice.optString("noticeId"),false)))return;String batch=UpdateNotifications.fingerprint(updates);if(batch.equals(UpdateNotifications.prefs(app).getString("last_batch","")))return;
    windows=(WindowManager)app.getSystemService(Context.WINDOW_SERVICE);LinearLayout box=new LinearLayout(app);box.setOrientation(1);box.setPadding(22,18,22,18);
@@ -23,7 +23,7 @@ final class UpdateBanner {
    org.json.JSONObject seen=new org.json.JSONObject(UpdateNotifications.prefs(app).getString("seen_versions","{}"));for(int k=0;k<updates.length();k++){org.json.JSONObject a=updates.getJSONObject(k);if(!isNotice)seen.put(a.getString("packageName"),a.getLong("versionCode"));}UpdateNotifications.prefs(app).edit().putString("last_batch",batch).putString("seen_versions",seen.toString()).apply();if(isNotice)UpdateNotifications.prefs(app).edit().putBoolean(notice.getString("noticeId"),true).apply();box.setOnClickListener(v->{hide();app.startActivity(UpdateNotifications.openUpdateIntent(app));});main.postDelayed(()->{if(banner==box){try{windows.removeView(box);}catch(Exception ignored){}banner=null;}},15000);
   }catch(Exception e){android.util.Log.w("UpdateBanner","Launcher banner unavailable",e);}
  });}
- static void show(Context c,String version,boolean test){if(!allowed(c))return;Context app=c.getApplicationContext();main.post(()->{
+ static void show(Context c,String version,boolean test){if(!allowed(c))return;Context app=c.getApplicationContext();main.post(()->{if(!LauncherUpdateService.isHome(app)||!UpdateNotifications.enabled(app))return;
   if(banner!=null)try{windows.removeView(banner);}catch(Exception ignored){}banner=null;
   try{windows=(WindowManager)app.getSystemService(Context.WINDOW_SERVICE);LinearLayout box=new LinearLayout(app);box.setOrientation(1);box.setPadding(24,18,24,18);
    GradientDrawable bg=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xff18374f,0xff101b30});bg.setCornerRadius(18);bg.setStroke(2,0xff73d8df);box.setBackground(bg);box.setElevation(12);
