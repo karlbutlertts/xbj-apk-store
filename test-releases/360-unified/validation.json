@@ -1,0 +1,13 @@
+{
+  "version": "0.21-unified-360-candidate",
+  "versionCode": 21,
+  "package": "com.projectorguy.os360.test",
+  "apk_sha256": "f7d06a580c2309f52152da9ccbc2724077db17a38455c87cbe626f331fd609f5",
+  "apk_bytes": 11623655,
+  "unit_tests": 36,
+  "failures": 0,
+  "errors": 0,
+  "distribution": "360 test channel only",
+  "device_test": "pending; no projector used or woken for this release",
+  "update_notes": "Adds Sports to the native Entertainment filters. HD Streamz and AK47 Sports use verified existing-APK catalogue metadata and Sports paths. Includes reviewed Home navigation, themed app options, artwork fallback, setup date/time check and Home-only update checks with a thirty-minute cooldown. Streaming-helper and fresh-setup acceptance remain pending. This is not an XBJ firmware update."
+}
