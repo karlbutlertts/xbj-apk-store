@@ -13,7 +13,7 @@ SOURCE = 'https://linkdrop.store/browse/firestick'
 ALIASES = {'org.clipbox.player':['ClipBox'], 'com.rmedia.rplayer':['Reezn'],
  'app.netmirror.newtv':['NetMirrorTV','NetMirror TV'], 'com.amhkor.voltratv':['Voltra TV'],
  'app.aksports.live':['AK47 Sports'], 'com.community.mbox.tv':['MovieBox','Movie Box'],
- 'com.hdstreamz.app':['HD Streamz'], 'com.vyse.vyse_tv':['VyseTV','Vyse TV','Streaming Services'],
+ 'topic.election.sector':['HD Streamz'], 'com.vyse.vyse_tv':['VyseTV','Vyse TV','Streaming Services'],
  'com.linkdrop.tvapp':['LinkDrop']}
 
 def entertainment_folder(entry):
