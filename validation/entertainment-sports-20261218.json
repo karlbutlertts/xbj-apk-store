@@ -1,0 +1,30 @@
+{
+  "scope": "Sports categorisation and existing APK catalogue metadata",
+  "new_linkdrop_candidates_published": false,
+  "apps": [
+    {
+      "name": "AK47 Sports",
+      "file": "entertainment/sports/aksports.apk",
+      "package": "app.aksports.live",
+      "versionCode": 7,
+      "versionName": "1.6",
+      "sha256": "155c60abca8963de55d1c39d875b0defb331b948bd8c55c1ee2b7b2a65d66643",
+      "certificate_sha256": "98b7f4eeb9cfc4f723d1d1fc2b210d07254e714db29f9069ccc4d4eac3b794f9",
+      "armv7": true,
+      "bytes_unchanged": true,
+      "device_test": "No new device test; this is metadata/path correction for previously hosted APKs"
+    },
+    {
+      "name": "HD Streamz",
+      "file": "entertainment/sports/hdstreamer.apk",
+      "package": "topic.election.sector",
+      "versionCode": 184,
+      "versionName": "3.15-a",
+      "sha256": "b6bca0e34ca4236d0af2eed3f69a2b852b60f97680e028fa44b14ad89056d255",
+      "certificate_sha256": "5eaaca0a2c72ccc4c5e369d0009c98c44b638557f5f5c1eb67fec3feb4eba3bb",
+      "armv7": true,
+      "bytes_unchanged": true,
+      "device_test": "No new device test; this is metadata/path correction for previously hosted APKs"
+    }
+  ]
+}
