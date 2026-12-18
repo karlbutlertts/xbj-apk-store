@@ -734,11 +734,12 @@
     "name": "HD Streamz",
     "abbr": "HD",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/hdstreamer.png",
-    "file": "entertainment/livetv/hdstreamer.apk",
+    "file": "entertainment/sports/hdstreamer.apk",
     "packageName": "com.hdstreamz.app",
     "versionCode": 1,
     "category": "Entertainment",
     "tags": [
+      "sports",
       "livetv"
     ],
     "size": "22 MB",
@@ -746,7 +747,8 @@
     "color": "linear-gradient(145deg,#3f51b5,#1a237e)",
     "updated": "August 2026",
     "downloads": "Stream Live TV",
-    "updatedAt": "2026-08-23T00:00:00Z"
+    "updatedAt": "2026-12-18T11:28:06.567879+00:00",
+    "sha256": "b6bca0e34ca4236d0af2eed3f69a2b852b60f97680e028fa44b14ad89056d255"
   },
   {
     "models": [
