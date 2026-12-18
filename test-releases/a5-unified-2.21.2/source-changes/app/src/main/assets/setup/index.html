@@ -86,6 +86,7 @@ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.di
 });
 root.addEventListener('change',e=>{const x=e.target;if(x.dataset.app){s.selected=x.checked?[...new Set([...s.selected,x.dataset.app])]:s.selected.filter(id=>id!==x.dataset.app);save();}if(x.dataset.opt!==undefined){s.opts[+x.dataset.opt]=x.checked;save();}});
 root.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;const c=document.activeElement;if(!root.contains(c))return;const a=c.getBoundingClientRect(),x=a.x+a.width/2,y=a.y+a.height/2,h=e.key==='ArrowLeft'||e.key==='ArrowRight',sign=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1;const next=[...root.querySelectorAll('button:not(:disabled),input:not(:disabled)')].filter(b=>b!==c&&b.getClientRects().length).map(b=>{const r=b.getBoundingClientRect(),dx=r.x+r.width/2-x,dy=r.y+r.height/2-y;return {b,f:(h?dx:dy)*sign,c:Math.abs(h?dy:dx)};}).filter(z=>z.f>4).sort((a,b)=>(a.f+a.c*3)-(b.f+b.c*3))[0];if(next){e.preventDefault();next.b.focus();}});
+window.pgClockReturn=()=>{if(s.step===-2)render();};
 window.pgSetupBack=()=>{if(!busy)go(s.step===-2?0:s.step===1?-2:s.step===8?4:Math.max(0,s.step-1));};window.pgHomeChoiceCancelled=()=>go(7);
 render();setInterval(poll,500);poll();
 

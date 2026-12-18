@@ -180,7 +180,7 @@ public class A5SetupActivity extends Activity {
  }
  @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(request==881&&web!=null){if(result==RESULT_OK){String choice=getSharedPreferences("home_upgrade",0).getString("choice","");if(is360()||SetupFlowPolicy.canFinish(busy.get(),choice.equals(getSharedPreferences("home_upgrade",0).getString("boot_choice_verified","!")),choice)){getSharedPreferences(pref(),0).edit().putBoolean("complete",true).putInt("journey_version",2).commit();web.loadUrl("file:///android_asset/"+assets()+"endcard.html");}}else web.evaluateJavascript("window.pgHomeChoiceCancelled&&window.pgHomeChoiceCancelled()",null);}}
  @Override protected void onPause(){if(web!=null)web.onPause();super.onPause();}
- @Override protected void onResume(){super.onResume();if(web!=null){web.onResume();web.evaluateJavascript("window.pgPermissionReturn&&window.pgPermissionReturn()",null);}}
+ @Override protected void onResume(){super.onResume();if(web!=null){web.onResume();web.evaluateJavascript("window.pgClockReturn&&window.pgClockReturn()",null);web.evaluateJavascript("window.pgPermissionReturn&&window.pgPermissionReturn()",null);}}
  @Override protected void onDestroy(){if(web!=null){web.stopLoading();web.removeJavascriptInterface("A5Setup");web.destroy();web=null;}super.onDestroy();}
  @Override public boolean dispatchKeyEvent(android.view.KeyEvent event){
   int key=event.getKeyCode();
