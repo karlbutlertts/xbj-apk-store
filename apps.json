@@ -828,21 +828,23 @@
     "name": "ITVX",
     "abbr": "IT",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/itvx.png",
-    "file": "ITVX-17.20-single.apk",
+    "file": "ITVX-TV-1.29.0-single.apk",
     "packageName": "air.ITVMobilePlayer",
-    "versionCode": 1301720000,
+    "versionCode": 1301720001,
     "category": "Entertainment",
     "tags": [
       "livetv"
     ],
-    "size": "48.0 MB",
+    "size": "7.6 MB",
     "rating": 4,
     "color": "linear-gradient(145deg,#d9e85c,#8a9c1e)",
-    "updated": "2 November 2026",
-    "downloads": "Single APK · manual sign-in · uninstall older build first",
-    "updatedAt": "2026-11-02T16:45:34.582466+00:00",
-    "versionName": "17.20.0",
-    "minSdk": 28
+    "updated": "18 December 2026",
+    "downloads": "Android TV · remote-friendly · single APK",
+    "updatedAt": "2026-12-18T00:17:28.183752+00:00",
+    "versionName": "1.29.0",
+    "minSdk": 26,
+    "sha256": "1d5d23712a99a0ffc60b2fba08fd47200c33bd1c7741a216d0af232777126dd0",
+    "description": "Remote-friendly ITVX TV interface. Single APK tested for installation and launch on XBJ A5 Pro and black XBJ 360; playback confirmed by the tester on both. A different signing key requires your permission to remove the old copy, and you may need to sign in again."
   },
   {
     "models": [
