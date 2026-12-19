@@ -1,16 +1,16 @@
 {
-  "version": "2.22.20-unified-test",
-  "versionCode": 174,
+  "version": "2.23.0",
+  "versionCode": 175,
   "package": "com.projectorguy.app",
-  "apk_sha256": "bf489a2bc7ab8590e8619156cc7c8aab1a33a79169c3afe1ed96a7d03dba3336",
-  "apk_bytes": 37572231,
-  "unit_tests": 96,
+  "apk_sha256": "0639af1fd5be565726cf3cd9a0601fd1c342ab2d67c993c39bc4072e2f0132e9",
+  "apk_bytes": 37572225,
+  "unit_tests": 100,
   "failures": 0,
   "models": [
     "a5pro",
     "360"
   ],
-  "distribution": "private-test",
+  "distribution": "production-stable",
   "customer_release_ready": false,
   "fresh_setup": {
     "a5": "Completed through native sign-in, detection, optimisation, helper integration, phone setup, theme and Home choice",
@@ -28,7 +28,7 @@
     "saved_pairing_after_reboot": true,
     "physical_iphone_home_screen_install_tested": false
   },
-  "update_notes": "Harden update notifications against replayed batches and stale already-installed updates; record shown versions durably, migrate legacy own-app state, preserve the displayed update destination and delay offers until Home settles. Bottom-right banners name the affected app. 96 unit tests pass. Customer popup/model/version and native reproduction remain unconfirmed. New clock setup: live date, time and time zone; automatic-time status; original projector settings; explicit customer confirmation and saved review. Readback refreshes after returning from settings. Clock settings are reachable before an app-library scan succeeds and from code entry if an incorrect clock blocks sign-in. Built and 14 browser-flow checks passed; native projector test pending. Combined A5/360 test. Full real Home screenshots replace miniature theme previews; setup remains dark. A5 phone guide and QR popup explain Safari Share/Add to Home Screen, Android menu/Add to Home screen, and opening the saved shortcut to reconnect. Optional Show code and clear incomplete-code guidance. A5 supplied code passed after verified slow entry; earlier ADB typing dropped digits. A5 completed setup and selected our Home. Opted-in phone service also starts when Home opens; Stop remains respected. 360 picture-mode and TV guide routing fixes retained. Private test only; complete physical app acceptance remains open.",
+  "update_notes": "Projector Guy OS 2.23.0: unified A5 Pro and XBJ 360 release. Updates this test installation onto the stable production channel. Date/time guidance and repeat-update notification fixes included.",
   "manifest_validation": "passed",
   "reboot": {
     "a5": {
@@ -87,5 +87,7 @@
     "new_regression_tests": 12,
     "native_device_tested": false,
     "reported_customer_cause_confirmed": false
-  }
+  },
+  "production_stable_url": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/apks/ProjectorGuyApp.apk",
+  "latest_native_retest_pending": true
 }
