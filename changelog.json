@@ -1,5 +1,16 @@
 [
   {
+    "id": 44,
+    "date": "19 December 2026",
+    "title": "More control, a cleaner experience — 2.23.6",
+    "items": [
+      "A5 Quick controls has two pages with touch swipes, remote navigation and corner arrows. Phone remote is first; Picture presets is second.",
+      "Triple-tap the phone remote centre to toggle a visible cursor; double-tap switches Remote/Swipe. Refresh the saved phone remote after updating.",
+      "Quieter Netflix selection markers and an explicit PIN/code number-key option. Netflix PIN entry still awaits real-device acceptance.",
+      "Continue Watching uses changing artwork cache keys and retries unsuccessful lookups sooner. Includes verified HD Living The Dream series artwork."
+    ]
+  },
+  {
     "id": 43,
     "date": "19 December 2026",
     "title": "A more polished setup — 2.23.5",

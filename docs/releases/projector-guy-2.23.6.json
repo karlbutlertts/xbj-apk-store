@@ -1,0 +1,28 @@
+{
+  "versionCode": 181,
+  "versionName": "2.23.6",
+  "sha256": "b4893a3c890ed310b92f4209ced904519bc364cfd9bf9013fd37bb8dd2ed5816",
+  "bytes": 38181279,
+  "certificateSha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
+  "unitTests": 122,
+  "unitFailures": 0,
+  "setupFlows": "A5 and 360 passed",
+  "phoneGestures": "single, double and triple tap dispatch passed without stray Select; cursor click and previous-mode restoration passed",
+  "deviceChecks": [
+    "A5 in-place install",
+    "D-pad page navigation",
+    "touch page navigation",
+    "phone remote first tile opens",
+    "updated phone page served",
+    "stock Netflix selection bounds cleared"
+  ],
+  "artwork": "immutable shared-image cache keys; bounded lookup retry; official Living The Dream 1280x720 series image",
+  "limitations": [
+    "Netflix PIN/code acceptance not yet confirmed by user",
+    "Real-phone cursor acceptance not yet confirmed",
+    "General artwork remains dependent on supported app metadata and reliable matches",
+    "360 hardware not retested for this release"
+  ],
+  "productionPromoted": true,
+  "mainAliasChanged": true
+}
