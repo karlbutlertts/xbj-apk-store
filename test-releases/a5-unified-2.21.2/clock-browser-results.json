@@ -1,0 +1,62 @@
+{
+  "setup": [
+    {
+      "name": "live clock fields shown; continuation requires confirmation",
+      "passed": true
+    },
+    {
+      "name": "clock updates without stealing remote focus",
+      "passed": true
+    },
+    {
+      "name": "native settings return refreshes zone and requires recheck",
+      "passed": true
+    },
+    {
+      "name": "manual time gets a clear warning",
+      "passed": true
+    },
+    {
+      "name": "failed review save cannot advance",
+      "passed": true
+    },
+    {
+      "name": "confirmed review saves before proceeding",
+      "passed": true
+    },
+    {
+      "name": "clock settings remain reachable while app scan is pending",
+      "passed": true
+    }
+  ],
+  "setup360": [
+    {
+      "name": "live clock fields shown; continuation requires confirmation",
+      "passed": true
+    },
+    {
+      "name": "clock updates without stealing remote focus",
+      "passed": true
+    },
+    {
+      "name": "native settings return refreshes zone and requires recheck",
+      "passed": true
+    },
+    {
+      "name": "manual time gets a clear warning",
+      "passed": true
+    },
+    {
+      "name": "failed review save cannot advance",
+      "passed": true
+    },
+    {
+      "name": "confirmed review saves before proceeding",
+      "passed": true
+    },
+    {
+      "name": "clock settings remain reachable while app scan is pending",
+      "passed": true
+    }
+  ]
+}

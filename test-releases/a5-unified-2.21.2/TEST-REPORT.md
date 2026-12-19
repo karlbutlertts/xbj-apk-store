@@ -1,6 +1,6 @@
 # Combined A5 / 360 test — 19 December 2026
 
-Private test build 172 (2.22.18-unified-test). Production APK has not been replaced.
+Private test build 173 (2.22.19-unified-test). Prior on-device evidence below was collected on builds through 172. Production APK has not been replaced.
 
 ## Latest requested changes
 
@@ -46,3 +46,13 @@ Private test build 172 (2.22.18-unified-test). Production APK has not been repla
 ## Latest A5 reboot result
 
 Passed: selected Home and saved phone pairing were ready at the post-reboot check.
+
+## Build173 date/time setup
+
+- Both profiles show live projector date, time, time-zone ID/name, automatic-time and automatic-time-zone state.
+- Opens the original Android/projector Date & time screen. For the UK, explains Europe/London; elsewhere the customer chooses the local zone. No timezone is silently inferred or overwritten.
+- On return, readback refreshes and confirmation resets. The next step requires the customer to confirm and the review snapshot to save successfully.
+- Clock settings remain reachable from the welcome screen during a failed/pending online scan and from native code entry.
+- Live clock refresh changes text only, preserving remote focus.
+- Release build, original signing certificate, 84 unit tests and manifest checks pass. Fourteen browser UX checks pass across A5 and 360.
+- Projectors remain off. The native settings route/readback and saved review still need physical device acceptance. A system automatic-time flag is not proof of correct network synchronisation; the customer explicitly reviews the displayed values.
