@@ -1,7 +1,7 @@
-# Combined A5 / 360 test build
+# Combined A5 / 360 private test
 
-One signed APK, com.projectorguy.app, version 2.22.14-unified-test (168).
+Version 2.22.18-unified-test, build 172.
 
-Combined A5/360 test. Dark setup and separate light/dark Home choice; matching phone remote with centre tap to select, double-tap to switch Remote/Swipe and directional edges in both modes. A5-only phone walkthrough. Offline HD show artwork; right-aligned hero. Grid settings and favourites help. Fixed 360 branded picture modes and direct installed-guide launch. Suppress obsolete OS-coming teaser. Correct setup theme-card clipping. 360 completed customer setup and returned to our Home after reboot. A5 manual sign-in acceptance remains open. Production release is not signed off.
+Combined A5/360 test. Full real Home screenshots replace miniature theme previews; setup remains dark. A5 phone guide and QR popup explain Safari Share/Add to Home Screen, Android menu/Add to Home screen, and opening the saved shortcut to reconnect. Optional Show code and clear incomplete-code guidance. A5 supplied code passed after verified slow entry; earlier ADB typing dropped digits. A5 completed setup and selected our Home. Opted-in phone service also starts when Home opens; Stop remains respected. 360 picture-mode and TV guide routing fixes retained. Private test only; complete physical app acceptance remains open.
 
-See TEST-REPORT.md for actual device results and open acceptance checks. No production replacement has been made.
+[Download setup PNG screenshots](screenshots/ProjectorGuy-Updated-Setup-PNGs.zip). See TEST-REPORT.md for actual results and remaining acceptance checks. Production unchanged.

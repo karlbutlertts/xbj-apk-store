@@ -1,9 +1,9 @@
 {
-  "version": "2.22.14-unified-test",
-  "versionCode": 168,
+  "version": "2.22.18-unified-test",
+  "versionCode": 172,
   "package": "com.projectorguy.app",
-  "apk_sha256": "c0c1b58852bfda2e2ba17dcf65b35d7dd061cfd818a0aef854df9e8a20bbc457",
-  "apk_bytes": 36107024,
+  "apk_sha256": "ab3b713c4dd6fad0a12f8e22987b7f205add3abbd8205c82d1d4aae0847bf838",
+  "apk_bytes": 37568139,
   "unit_tests": 84,
   "failures": 0,
   "models": [
@@ -13,29 +13,48 @@
   "distribution": "private-test",
   "customer_release_ready": false,
   "fresh_setup": {
-    "a5": "Blocked at automated code entry; manual entry requested",
-    "360": "Build166 fresh setup completed; targeted build167/168 fixes retested"
+    "a5": "Completed through native sign-in, detection, optimisation, helper integration, phone setup, theme and Home choice",
+    "360": "Completed in build166; picture, guide shortcut and reboot fixes retested"
   },
   "phone_remote": {
     "a5_only": true,
     "browser_gesture_tests": 5,
-    "fresh_a5_pairing_this_run": false
+    "auto_qr_popup": true,
+    "home_screen_save_instructions": true,
+    "paired_control_ready": true,
+    "dpad_command_accepted": true,
+    "explicit_stop_respected": true,
+    "same_saved_pairing_after_reenable": true,
+    "saved_pairing_after_reboot": true,
+    "physical_iphone_home_screen_install_tested": false
   },
-  "update_notes": "Combined A5/360 test. Dark setup and separate light/dark Home choice; matching phone remote with centre tap to select, double-tap to switch Remote/Swipe and directional edges in both modes. A5-only phone walkthrough. Offline HD show artwork; right-aligned hero. Grid settings and favourites help. Fixed 360 branded picture modes and direct installed-guide launch. Suppress obsolete OS-coming teaser. Correct setup theme-card clipping. 360 completed customer setup and returned to our Home after reboot. A5 manual sign-in acceptance remains open. Production release is not signed off.",
+  "update_notes": "Combined A5/360 test. Full real Home screenshots replace miniature theme previews; setup remains dark. A5 phone guide and QR popup explain Safari Share/Add to Home Screen, Android menu/Add to Home screen, and opening the saved shortcut to reconnect. Optional Show code and clear incomplete-code guidance. A5 supplied code passed after verified slow entry; earlier ADB typing dropped digits. A5 completed setup and selected our Home. Opted-in phone service also starts when Home opens; Stop remains respected. 360 picture-mode and TV guide routing fixes retained. Private test only; complete physical app acceptance remains open.",
   "manifest_validation": "passed",
   "reboot": {
+    "a5": {
+      "secondsAfterRebootRequest": 52.35,
+      "bootCompleted": "1",
+      "foreground": "ActivityRecord{ec43e2d u0 com.projectorguy.app/com.projectorguy.cinema.MainActivity t12133}",
+      "services": "com.newlink.accessibility/com.newlink.accessibility.NewLinkAccessibilityService:com.sstar.systemcontrol/com.sstar.systemcontrol.lowramservice.LowRamService:com.projectorguy.app/com.projectorguy.app.ItvxSelectionService:com.projectorguy.app/com.projectorguy.app.PictureMenuShortcutService:com.projectorguy.app/com.projectorguy.app.FactoryMenuEnglishService:com.projectorguy.app/com.projectorguy.phoneremote.PointerService:com.projectorguy.app/com.projectorguy.app.LauncherUpdateService",
+      "notificationListeners": "com.projectorguy.app/com.projectorguy.app.PlaybackWatcherService",
+      "savedPairingStatus": {
+        "ready": true,
+        "sequence": -1,
+        "theme": "dark"
+      }
+    },
     "360": {
       "foreground": "ActivityRecord{49cfc55 u0 com.projectorguy.app/com.projectorguy.cinema.MainActivity t522}",
       "bootCompleted": "1",
       "services": "com.projectorguy.app/com.projectorguy.app.KeystoneEnglishService:com.projectorguy.app/com.projectorguy.app.ItvxSelectionService:com.projectorguy.app/com.projectorguy.app.LauncherUpdateService",
       "notificationListeners": "com.projectorguy.app/com.projectorguy.app.PlaybackWatcherService"
-    },
-    "a5": "not tested this run; sign-in blocked"
+    }
   },
   "known_issues": [
-    "A5 automated sign-in code rejected; manual check pending",
+    "All streaming-app playback and physical touch/remote acceptance not completed this run",
+    "iPhone Add to Home Screen itself requires physical phone acceptance; saved server pairing tested",
     "Bundled guide Android app label differs from Telly Grid UI",
-    "Guide first launch requires Android installation confirmation",
-    "Full physical remote/touch and all app playback acceptance not completed"
-  ]
+    "Guide can show illustrative rows while first live EPG refresh loads"
+  ],
+  "screenshots": "screenshots/ProjectorGuy-Updated-Setup-PNGs.zip"
 }
