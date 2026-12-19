@@ -1,7 +1,7 @@
 [
   {
     "id": "projector-guy-os-preview-20261216",
-    "enabled": true,
+    "enabled": false,
     "minVersionCode": 67,
     "models": [
       "all"

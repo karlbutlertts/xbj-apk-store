@@ -1,0 +1,24 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const start=html.indexOf('<script>',html.indexOf('id="pgOsTeaser"'))+8;
+const code=html.slice(start,html.indexOf('</script>',start));
+const key='pg_os_release_175_seen_v1',url='https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/apks/ProjectorGuyApp.apk';
+function run(version,bridgeType='check',extra={}){const stored={xbj_activated:'1',pg_os_teaser_seen_v1:'1',...extra},events={},calls=[];let doc;
+const node=id=>({id,hidden:id==='pgOsTeaser',offsetParent:{},addEventListener(t,f){this[t]=f},focus(){doc.activeElement=this}});
+const nodes={pgOsTeaser:node('pgOsTeaser'),pgOsTeaserContinue:node('pgOsTeaserContinue'),pgOsTeaserLater:node('pgOsTeaserLater')};nodes.pgOsTeaser.contains=el=>Object.values(nodes).includes(el);
+doc={readyState:'complete',activeElement:null,getElementById:id=>nodes[id],contains:()=>true,addEventListener:(t,f)=>events[t]=f};
+const bridge=bridgeType==='browser'?undefined:{installedVersionCode:()=>version};if(bridgeType==='check')bridge.checkForUpdates=()=>calls.push('check');if(bridgeType==='download')bridge.downloadApp=(...args)=>calls.push(args);
+const win={AndroidBridge:bridge,location:{href:''},dispatchEvent:()=>{},addEventListener:()=>{}};
+const context={document:doc,window:win,AndroidBridge:bridge,localStorage:{getItem:k=>stored[k]||null,setItem:(k,v)=>stored[k]=v},history:{pushState(){},back(){}},location:{href:'https://example.test/'},Event:function(){}};
+vm.runInNewContext(code,context);return {nodes,stored,calls,win,events,key(k){events.keydown({key:k,preventDefault(){},stopImmediatePropagation(){}})}};}
+let r=run(67);assert.equal(r.nodes.pgOsTeaser.hidden,false);r.nodes.pgOsTeaserContinue.click();assert.deepEqual(r.calls,['check']);assert.equal(r.stored.xbj_activated,'1');assert.equal(r.stored[key],'1');
+r=run(175);assert.equal(r.nodes.pgOsTeaser.hidden,true);
+r=run(176);assert.equal(r.nodes.pgOsTeaser.hidden,true);
+r=run(67,'check',{[key]:'1'});assert.equal(r.nodes.pgOsTeaser.hidden,true);
+r=run(67);r.nodes.pgOsTeaserLater.click();assert.equal(r.calls.length,0);assert.equal(r.nodes.pgOsTeaser.hidden,true);
+r=run(67,'download');r.nodes.pgOsTeaserContinue.click();assert.equal(r.calls[0][0],url);
+r=run(67,'browser');r.nodes.pgOsTeaserContinue.click();assert.equal(r.win.location.href,url);
+r=run(67);r.key('ArrowRight');r.key('Enter');assert.equal(r.calls.length,0);assert.equal(r.nodes.pgOsTeaser.hidden,true);
+r=run(67);r.key('Enter');assert.deepEqual(r.calls,['check']);
+r=run(67);r.key('Escape');assert.equal(r.nodes.pgOsTeaser.hidden,true);assert.equal(r.calls.length,0);
+console.log('PASS: legacy customers see release card; native update, browser fallback, remote selection, dismissal, current-version suppression and activation preservation.');

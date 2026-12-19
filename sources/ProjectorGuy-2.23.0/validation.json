@@ -1,0 +1,32 @@
+{
+  "version": "2.23.0",
+  "versionCode": 175,
+  "package": "com.projectorguy.app",
+  "channel": "production",
+  "models": [
+    "a5pro",
+    "360"
+  ],
+  "apk_bytes": 37572225,
+  "apk_sha256": "0639af1fd5be565726cf3cd9a0601fd1c342ab2d67c993c39bc4072e2f0132e9",
+  "signer_sha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
+  "debuggable": false,
+  "unit_tests": 100,
+  "failures": 0,
+  "manifest_validation": "passed",
+  "web_release_card_checks": "passed",
+  "legacy_activation_web_checks": "passed",
+  "native_device_tests_last_a5_build": 172,
+  "native_device_tests_last_360_build": 168,
+  "clock_and_notification_native_retest_pending": true,
+  "all_physical_acceptance_complete": false,
+  "publication_authorized": true,
+  "stable_update_channel": true,
+  "update_notes": "Projector Guy OS for supported A5 Pro and XBJ 360 projectors. New Home, guided setup, light/dark themes, integrated apps/updates/tools, supported-app Continue Watching, projector controls and optional A5 phone remote. Date/time guidance and repeat-update notification fixes included.",
+  "previous_release": {
+    "file": "ProjectorGuyApp-2.15.20.apk",
+    "versionCode": 67,
+    "sha256": "16ad2db07122c67261320780024c5e703b3c9eee5fbb139211f57dd8c5477d0c"
+  },
+  "published_download_hash_verified": false
+}

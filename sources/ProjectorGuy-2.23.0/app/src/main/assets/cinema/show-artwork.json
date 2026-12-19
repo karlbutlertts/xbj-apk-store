@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Home Alone",
+    "package": "com.disney.disneyplus",
+    "asset": "cinema/starter-homealone.jpg",
+    "source": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/089a656e-49c8-4a27-b338-e820b46a785c/scale?format=jpeg&height=1080&width=1920",
+    "bytes": 225524,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "EastEnders",
+    "package": "org.beebplayer.android",
+    "asset": "cinema/starter-eastenders.jpg",
+    "source": "https://ichef.bbci.co.uk/images/ic/1920x1080/p0c12ydf.jpg",
+    "bytes": 432491,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "LOL: Last One Laughing Halloween UK",
+    "package": "com.amazon.amazonvideo.livingroom",
+    "asset": "cinema/starter-lolhalloween.jpg",
+    "source": "https://images-eu.ssl-images-amazon.com/images/S/pv-target-images/a798f7e9a83b0880ede8abfa94491c73d327b9f6e8f97e18113cffd5276c070d._FMjpg_.jpg",
+    "bytes": 839801,
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "title": "Toy Story",
+    "package": "com.disney.disneyplus",
+    "asset": "cinema/starter-toystory.jpg",
+    "source": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/34ea6e34-3762-401c-8ba2-825e36983e3f/scale?format=jpeg&height=1080&width=1920",
+    "bytes": 150716,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "Toy Story 4",
+    "package": "com.disney.disneyplus",
+    "asset": "cinema/starter-toystory4.jpg",
+    "source": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/519a9fda-b879-4666-bd49-b8131a7014bd/scale?format=jpeg&height=1080&width=1920",
+    "bytes": 357116,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "Star Wars: The Mandalorian and Grogu",
+    "package": "com.disney.disneyplus",
+    "asset": "cinema/starter-mandalorian.jpg",
+    "source": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/01a06213-956b-76f9-a529-60c1a2c534e8/scale?format=jpeg&height=1080&width=1920",
+    "bytes": 318698,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "Judy Justice",
+    "package": "com.amazon.amazonvideo.livingroom",
+    "asset": "cinema/starter-judyjustice.jpg",
+    "source": "https://images-eu.ssl-images-amazon.com/images/S/pv-target-images/4a03330e80ae2dcdae2733b0dfe475d7ed72f6da45d31f238b3948eecaa0722e._FMjpg_.png",
+    "bytes": 371078,
+    "width": 3840,
+    "height": 2160
+  },
+  {
+    "title": "Behind Enemy Lines",
+    "package": "com.disney.disneyplus",
+    "asset": "cinema/starter-behind-enemy-lines.jpg",
+    "source": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/019b282d-62e5-7b59-8f3b-d2097903f0d2/scale?format=jpeg&height=1080&width=1920",
+    "bytes": 343373,
+    "width": 1920,
+    "height": 1080
+  }
+]

@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.ProjectorGuy" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#0b1424</item>
+        <item name="android:statusBarColor" tools:targetApi="lollipop">#0b1424</item>
+        <item name="android:navigationBarColor" tools:targetApi="lollipop">#0b1424</item>
+    </style>
+    <style name="Theme.ProjectorGuy.Light" parent="Theme.AppCompat.Light.NoActionBar">
+      <item name="android:windowBackground">#e5f1fa</item><item name="android:statusBarColor">#e5f1fa</item><item name="android:navigationBarColor">#e5f1fa</item><item name="android:colorAccent">#52616e</item><item name="android:textColorPrimary">#102947</item><item name="android:textColorSecondary">#345b7b</item>
+    </style>
+</resources>

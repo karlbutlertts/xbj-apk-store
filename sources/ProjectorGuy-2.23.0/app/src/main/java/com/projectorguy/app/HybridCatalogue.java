@@ -1,0 +1,9 @@
+package com.projectorguy.app;
+import android.content.*;import org.json.*;import java.io.*;import java.util.*;
+final class HybridCatalogue {
+ static boolean singleApkPath(String file){return file!=null&&file.matches("entertainment/(streaming|tools|sports|movies|livetv)/[A-Za-z0-9_ .()@+-]+[.]apk")&&!file.contains("..");}
+ static ArrayList<JSONObject> entries(Context c)throws Exception{File cache=new File(c.getFilesDir(),"hybrid-apps.json");String text;try{text=HybridAccess.read(cache.exists()?new FileInputStream(cache):c.getAssets().open("hybrid/apps.json"));return filter(text,DeviceProfile.model(c));}catch(Exception e){return filter(HybridAccess.read(c.getAssets().open("hybrid/apps.json")),DeviceProfile.model(c));}}
+ static ArrayList<JSONObject> filter(String text)throws Exception{return filter(text,"a5pro");}
+ static ArrayList<JSONObject> filter(String text,String model)throws Exception{JSONArray all=new JSONArray(text);ArrayList<JSONObject> result=new ArrayList<>();for(int i=0;i<all.length();i++){JSONObject a=all.getJSONObject(i);if(!a.optString("file").startsWith("entertainment/")||a.optString("packageName").isEmpty())continue;JSONArray models=a.optJSONArray("models");boolean compatible=models==null;for(int j=0;models!=null&&j<models.length();j++)if("all".equals(models.optString(j))||model.equals(models.optString(j)))compatible=true;if(compatible)result.add(a);}return result;}
+ static void refresh(Context c)throws Exception{String text=GuideInstallActivity.readLimited(GuideInstallActivity.connection(GuideInstallActivity.FEED+"?check="+System.currentTimeMillis()),2*1024*1024);filter(text);File tmp=new File(c.getFilesDir(),"hybrid-apps.tmp"),dest=new File(c.getFilesDir(),"hybrid-apps.json");try(FileOutputStream out=new FileOutputStream(tmp)){out.write(text.getBytes("UTF-8"));}if(!tmp.renameTo(dest))throw new IOException("Catalogue cache could not be saved");}
+}

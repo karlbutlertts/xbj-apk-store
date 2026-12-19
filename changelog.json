@@ -1,5 +1,17 @@
 [
   {
+    "id": 39,
+    "date": "19 December 2026",
+    "title": "Projector Guy OS is here — 2.23.0",
+    "items": [
+      "One Projector Guy APK for supported A5 Pro and XBJ 360 projectors, with model-specific setup and controls.",
+      "Choose Projector Guy OS or your original Home, with light/dark themes, favourites and Continue Watching from supported apps.",
+      "Apps, updates and tools are integrated. TV guide support requires the relevant streaming apps and any required sign-in.",
+      "A5 Pro includes optional phone control with QR pairing and Home Screen shortcut instructions.",
+      "Guided date/time/time-zone review and fixes for stale or repeated update notices. Android confirms installation; install over the existing Projector Guy app."
+    ]
+  },
+  {
     "id": 38,
     "date": "14 December 2026",
     "title": "A cleaner Home screen — 2.15.19",
