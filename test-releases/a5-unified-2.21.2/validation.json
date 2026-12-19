@@ -1,9 +1,9 @@
 {
-  "version": "2.22.5-unified-test",
-  "versionCode": 159,
+  "version": "2.22.6-unified-test",
+  "versionCode": 160,
   "package": "com.projectorguy.app",
-  "apk_sha256": "7e0ec44346d722b23fd7450b78c593736b70ace325f97956e3e5158b00bfe534",
-  "apk_bytes": 33019441,
+  "apk_sha256": "e9576c4cf4007ee5811b6995e62e244e8a5c1a8310c92c688024f062288e6b6a",
+  "apk_bytes": 33020022,
   "unit_tests": 75,
   "failures": 0,
   "models": [
@@ -12,10 +12,10 @@
   ],
   "distribution": "test_branch_only",
   "customer_release_ready": false,
-  "fresh_setup": "Both models reached Home selection. 360 helper binding passed after final service permission fix. Reboot persistence pending. A5 native login not passed: activation only restored from owner backup for setup testing.",
-  "phone_remote": "A5 only; combined pad and selection helper require live validation",
-  "update_notes": "One signed APK for A5 Pro and supported XBJ 360 firmware. Shared Home and integrated Projector Guy hub; model-specific controls and setup. Persistent show artwork with full-bleed service fallback; alternate provider lookup proceeds if the primary source fails. A5 Settings > Phone remote and A5-only setup introduction. Single pad with directional edge taps, centre mode toggle and double-tap selection. Saved app and favourite ordering. 360 helper repair resumes on returning from Android settings. Non-root 360 cleaning avoids unsupported root cache access. Optional 360 app compilation cannot block the rest of setup. Native sign-in and projector confirmation replace the old first-run web teaser. Access-code entry is masked. Setup resumes after interruption; first local approval allows 60 seconds. Both hardware profiles include a native sound control. A5 optional compilation is time-bounded during setup. Required foreground-service permissions are checked by a manifest validator. Phone remote follows the shared theme. Ambiguous TV-series-only artwork requires series metadata instead of guessing from film titles. Quick controls delegates to the verified 360 endpoint panel on 360 hardware.",
-  "published_commit": "a4a8df883184683ab2e246040ef8e0e0e53edf92",
+  "fresh_setup": "Earlier candidate fresh-installed on both, latest installed from verified Git download. Both completed helper setup and Home choice; A5 activation only restored from owner backup after automated code entry failed. Final clean-run acceptance remains open.",
+  "phone_remote": "A5 only: permission, HTTP page, pairing, service readiness and one D-pad command passed. Physical iPhone gestures and cross-app selection not yet accepted.",
+  "update_notes": "One signed APK for A5 Pro and supported XBJ 360 firmware. Shared Home and integrated Projector Guy hub; model-specific controls and setup. Persistent show artwork with full-bleed service fallback; alternate provider lookup proceeds if the primary source fails. A5 Settings > Phone remote and A5-only setup introduction. Single pad with directional edge taps, centre mode toggle and double-tap selection. Saved app and favourite ordering. 360 helper repair resumes on returning from Android settings. Non-root 360 cleaning avoids unsupported root cache access. Optional 360 app compilation cannot block the rest of setup. Native sign-in and projector confirmation replace the old first-run web teaser. Access-code entry is masked. Setup resumes after interruption; first local approval allows 60 seconds. Both hardware profiles include a native sound control. A5 optional compilation is time-bounded during setup. Required foreground-service permissions are checked by a manifest validator. Phone remote follows the shared theme. Ambiguous TV-series-only artwork requires series metadata instead of guessing from film titles. Quick controls delegates to the verified 360 endpoint panel on 360 hardware. Restore customer-selected A5 helpers when Home becomes active; redirect the verified 360 stock boot screen only when new Home is selected.",
+  "published_commit": "9068bf90d85c1118c1c9516dad4b732a9445986f",
   "published_download_hash_verified": false,
   "mac_download_seconds": 15.09,
   "fresh_install_findings": [
@@ -23,5 +23,10 @@
     "The current 12-digit backup-code validation matches the existing web app; no code bypass was added."
   ],
   "manifest_validation": "passed",
-  "setup_javascript": "passed"
+  "setup_javascript": "passed",
+  "controls": "Final 360 route verified visually: no A5 autofocus menu. Physical output tests not performed.",
+  "reboot": {
+    "a5": "Passed: new Home foreground, watcher and selected ITVX/picture/translation/update helpers bound after reboot.",
+    "360": "Blocked: selected helpers and watcher bound, default Home correct, but stock Home remains foreground after boot; Home key opens Projector Guy."
+  }
 }
