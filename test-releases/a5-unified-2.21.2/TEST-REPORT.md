@@ -35,7 +35,7 @@ One APK, `com.projectorguy.app`, version 2.22.6-unified-test (160). Same release
 
 ## Timings
 
-Earlier fresh combined candidate: A5 APK install 12.34 seconds; 360 9.86 seconds, plus initial-screen capture approximately 9–10 seconds. Final hash-verified package installed in place in 11.26 seconds on A5 and 15.61 seconds on 360. These are ADB delivery/install measurements, not customer Wi-Fi downloads. The setup walkthrough included debugging and deliberate pauses, so no defensible complete customer setup time was measured.
+Earlier fresh combined candidate: A5 APK install 12.34 seconds; 360 9.86 seconds, plus initial-screen capture approximately 9–10 seconds. The previous code159 hash-verified package installed in place in 11.26 seconds on A5 and 15.61 seconds on 360. Code160 also installed successfully, but was not separately timed. These are ADB delivery/install measurements, not customer Wi-Fi downloads. The setup walkthrough included debugging and deliberate pauses, so no defensible complete customer setup time was measured.
 
 ## Remaining customer release gates
 
@@ -44,7 +44,7 @@ Earlier fresh combined candidate: A5 APK install 12.34 seconds; 360 9.86 seconds
 - iPhone combined-pad ergonomics, edge taps, centre toggle, double-tap selection and actual focus indication across streaming apps.
 - Full streaming playback/login/return-to-episode tests and artwork capture across every app. Fire Stick playback metadata is not available to the local A5 watcher.
 - Confirm physical autofocus/keystone, sound and image output. Menu routing alone does not verify the projected result.
-- End-to-end fresh app-download/install batch; actual uninstall completion and move-order persistence through reboot.
+- End-to-end fresh app-download/install batch; 360 launcher-to-uninstall completion and move-order persistence through reboot. A5 opened Android’s uninstall prompt and a temporary test app was removed with remote Left/OK; touch automation did not confirm it.
 - 360 approval behaviour on other firmware variants; unsupported firmware must not be advertised as verified.
 
 ## Final reboot result
@@ -57,4 +57,4 @@ A5: new Home was foreground after reboot; playback watcher, ITVX selection, pict
 
 Ready for controlled testing, not yet signed off as a finished customer release. No claim of universal artwork, fully silent setup, universal helpers, or measured performance improvement.
 
-[Screenshot walkthrough](screenshots.html)
+Screenshots are retained in the local customer-release audit gallery.
