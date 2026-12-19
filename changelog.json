@@ -1,5 +1,15 @@
 [
   {
+    "id": 43,
+    "date": "19 December 2026",
+    "title": "A more polished setup — 2.23.5",
+    "items": [
+      "Consistent spacing, tile padding and button gaps across setup and sign-in.",
+      "Clearer one-time connection approval with two simple numbered steps.",
+      "Full light/dark Home previews stay clear of navigation controls; refreshed phone-remote artwork included."
+    ]
+  },
+  {
     "id": 42,
     "date": "19 December 2026",
     "title": "A cleaner phone-remote guide — 2.23.4",

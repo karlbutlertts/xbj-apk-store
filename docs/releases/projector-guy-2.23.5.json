@@ -1,0 +1,16 @@
+{
+  "versionCode": 180,
+  "versionName": "2.23.5",
+  "sha256": "56163febeae2b8fbe50fe804ad7066543f41b1f7f79099bb708461f5636404be",
+  "bytes": 37933597,
+  "unitTests": 119,
+  "unitFailures": 0,
+  "setupFlows": "A5 and 360 passed",
+  "nativeScreens": "username and code layout captured on A5 without activation submission",
+  "visualReview": "slides 1,2,4,5,6,13,14,18 approved",
+  "limitations": [
+    "360 hardware not retested in this spacing release",
+    "Netflix email-field entry may need physical remote"
+  ],
+  "productionPromoted": true
+}
