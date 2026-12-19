@@ -28,9 +28,9 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.23.2.apk",
+    "file": "ProjectorGuyApp-2.23.3.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 177,
+    "versionCode": 178,
     "category": "Tools",
     "tags": [
       "tools"
@@ -40,10 +40,10 @@
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
     "updated": "19 December 2026",
     "downloads": "Projector Guy OS · one app for A5 Pro and XBJ 360",
-    "updatedAt": "2026-12-19T14:10:39Z",
-    "versionName": "2.23.2",
-    "sha256": "fd17dfa7882dd5c63e1bbdfd7b1e8083f8d85fc695fdbd1b9e73b34537d4b47e",
-    "notes": "Clearer projector setup, projector photos, one A5 phone-remote guide, clock choices and refreshed Wallpaper/Continue Watching settings. A5 phone-remote login selection improved. Netflix email entry may still require the physical remote. One APK for supported A5 Pro and XBJ 360 projectors.",
+    "updatedAt": "2026-12-19T15:01:19Z",
+    "versionName": "2.23.3",
+    "sha256": "452af3609a9d2191b1cb20bb9110f7300c7dc6b424d4ca96b6cf3648b73e58a4",
+    "notes": "Round phone remote with centre Select, four configurable shortcuts, supported-field phone keyboard, synced light/dark themes and a simpler illustrated setup guide. A5 phone remote only. Netflix email-field selection may still require the physical remote. One APK for supported A5 Pro and XBJ 360 projectors.",
     "minSdk": 21
   },
   {

@@ -1,0 +1,25 @@
+{
+  "versionCode": 178,
+  "versionName": "2.23.3",
+  "sha256": "452af3609a9d2191b1cb20bb9110f7300c7dc6b424d4ca96b6cf3648b73e58a4",
+  "bytes": 37836922,
+  "certificateSha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
+  "unitTests": 119,
+  "unitFailures": 0,
+  "fourShortcutDeviceCheck": "passed: fourth slot saved and launched, other slots preserved, fifth slot rejected",
+  "checks": [
+    "A5 in-place install",
+    "centre Select and double-tap mode switch",
+    "bidirectional theme sync",
+    "supported native field text entry",
+    "shortcut persistence across update",
+    "A5 and 360 setup-flow checks"
+  ],
+  "limitations": [
+    "360 hardware not retested for this release",
+    "Netflix email-field selection still requires physical remote fallback",
+    "Real iPhone final acceptance remains customer testing"
+  ],
+  "productionPromoted": true,
+  "mainAliasChanged": true
+}
