@@ -1,5 +1,16 @@
 [
   {
+    "id": 40,
+    "date": "19 December 2026",
+    "title": "Clearer setup and controls — 2.23.2",
+    "items": [
+      "Projector detection now includes model pictures and a clearer confirmation screen.",
+      "One A5 phone-remote guide, full Home theme previews, clearer date/time choices and a simpler Let’s go finish.",
+      "Wallpaper and Continue Watching access use the matching controls layout; the Projector settings shortcut opens factory settings.",
+      "Cleaner phone Remote/Swipe styling and Projector Remote Home Screen naming. Netflix email-field selection may still need the physical remote."
+    ]
+  },
+  {
     "id": 39,
     "date": "19 December 2026",
     "title": "Projector Guy OS is here — 2.23.0",
