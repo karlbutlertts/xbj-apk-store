@@ -356,10 +356,11 @@ final class ProjectorOptimisation {
    }
   }
   int done = 0;
-  int processed = 0;
+  int processed = 0;long started=android.os.SystemClock.elapsedRealtime();
   java.util.List<String> skipped = new java.util.ArrayList<>();
   for (String name : packages) {
    long available = new android.os.StatFs(android.os.Environment.getDataDirectory().getAbsolutePath()).getAvailableBytes();
+   if(setupProgress!=null&&android.os.SystemClock.elapsedRealtime()-started>45000)throw new CompilationStoragePolicy.Pause(available,processed,true);
    if(CompilationStoragePolicy.defer(available))throw new CompilationStoragePolicy.Pause(available,processed);
    if(setupProgress!=null)setupProgress.update("Preparing apps for faster launch · "+(done+1)+" of "+packages.size(),done,packages.size());
    int progress = done;
@@ -372,7 +373,7 @@ final class ProjectorOptimisation {
    });
    String mode = name.equals("com.zeasn.launcher") || name.equals("com.android.tv.settings")
        || name.equals("com.zhiying.settings") ? "speed" : "speed-profile";
-   String result = adb.shell("timeout 45 cmd package compile -m " + mode + " " + name);
+   String result = adb.shell("timeout "+(setupProgress!=null?8:45)+" cmd package compile -m " + mode + " " + name);
    if (result.trim().equals("Success")) processed++; else skipped.add(name);
    done++;
    int finished = done;

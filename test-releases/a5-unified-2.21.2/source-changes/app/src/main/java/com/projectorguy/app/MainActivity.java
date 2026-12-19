@@ -233,6 +233,7 @@ public class MainActivity extends AppCompatActivity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 rendererRecoveryAttempts = 0;
+                if(trusted(Uri.parse(url))){view.evaluateJavascript("(function(){var b=document.getElementById('pgOsTeaserContinue');if(b&&window.pgOsTeaserActive&&pgOsTeaserActive())b.click();})()",null);}
                 if(trusted(Uri.parse(url))&&LauncherTheme.light())try{view.evaluateJavascript(readAll(getAssets().open("web-light-theme.js")),null);}catch(IOException e){Log.w(TAG,"Light account theme unavailable",e);}
                 if(trusted(Uri.parse(url))&&!LauncherTheme.light())try{view.evaluateJavascript(readAll(getAssets().open("setup-colours.js")),null);}catch(IOException e){Log.w(TAG,"Onboarding colours unavailable",e);}
                 if(BuildConfig.A5_SETUP_ENABLED && getIntent().hasExtra("setup_destination")) {
