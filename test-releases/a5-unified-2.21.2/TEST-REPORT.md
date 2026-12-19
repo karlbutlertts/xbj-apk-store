@@ -1,6 +1,6 @@
 # Combined A5 / 360 test — 19 December 2026
 
-Private test build 173 (2.22.19-unified-test). Prior on-device evidence below was collected on builds through 172. Production APK has not been replaced.
+Private test build 174 (2.22.20-unified-test). Prior on-device evidence below was collected on builds through 172. Production APK has not been replaced.
 
 ## Latest requested changes
 
@@ -56,3 +56,12 @@ Passed: selected Home and saved phone pairing were ready at the post-reboot chec
 - Live clock refresh changes text only, preserving remote focus.
 - Release build, original signing certificate, 84 unit tests and manifest checks pass. Fourteen browser UX checks pass across A5 and 360.
 - Projectors remain off. The native settings route/readback and saved review still need physical device acceptance. A system automatic-time flag is not proof of correct network synchronisation; the customer explicitly reviews the displayed values.
+
+## Build174 customer feedback / update notification hardening
+
+- An anonymised pilot report describes improved responsiveness, low Netflix picture quality and repeated bottom-right update notices. The notification itself and installed version/model are not yet supplied; its exact source is not confirmed. Netflix quality has not been diagnosed or changed.
+- Confirmed code gaps: queued offers were not rechecked against installed/already-shown versions at replay time; last-batch identity alone was insufficient.
+- Recheck eligibility at queue, delivery and display; ignore installed/equal/older, already-shown or removed packages; deduplicate duplicate catalogue versions.
+- Record shown versions monotonically and durably; migrate legacy own-app notification state; clear the displayed pending payload. Click destinations use the actual displayed payload, not a subsequently cleared/replaced queue.
+- Keep offers on Home after its two-second settle delay and retain the existing check cooldown. Titles identify the affected app instead of calling every update a Projector Guy update.
+- 96 unit tests pass (12 new regressions), build and manifest checks pass. Native notification display/lifecycle remains untested because both projectors remain off. Production APK is unchanged.

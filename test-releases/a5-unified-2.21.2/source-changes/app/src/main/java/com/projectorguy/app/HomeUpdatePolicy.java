@@ -1,5 +1,7 @@
 package com.projectorguy.app;
 final class HomeUpdatePolicy {
+ static final long OFFER_DELAY=2000;
+ static boolean settled(long now,long entered){return now>=entered&&now-entered>=OFFER_DELAY;}
  static final long COOLDOWN=30*60*1000L;
  static boolean due(long now,long last){return last<=0||now<last||now-last>=COOLDOWN;}
 }
