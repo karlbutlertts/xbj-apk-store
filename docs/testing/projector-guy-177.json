@@ -1,0 +1,31 @@
+{
+  "versionCode": 177,
+  "versionName": "2.23.2-setup-test",
+  "sha256": "ab2db22c6102e6b323bc233c794bd1f1df21e44abeb3cd4253063298344116d1",
+  "bytes": 37756214,
+  "certificateSha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
+  "unitTests": 113,
+  "unitFailures": 0,
+  "setupFlowChecks": [
+    "A5 forward/back/duplicate launch passed",
+    "360 forward/back/duplicate launch passed"
+  ],
+  "a5Device": [
+    "in-place install passed",
+    "clock settings save passed",
+    "full setup walkthrough passed",
+    "light/dark menus captured",
+    "factory settings route opened",
+    "Continue Watching access route opened"
+  ],
+  "limitations": [
+    "360 hardware not retested in this run",
+    "Real iPhone keyboard acceptance not yet confirmed"
+  ],
+  "productionPromoted": false,
+  "status": "test-only; not promoted",
+  "blockers": [
+    "Netflix Get Started reaches the email-entry page, but email focus/text entry failed final device acceptance. Android IME was not shown."
+  ],
+  "mainAliasChanged": false
+}
