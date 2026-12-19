@@ -1,5 +1,15 @@
 [
   {
+    "id": 42,
+    "date": "19 December 2026",
+    "title": "A cleaner phone-remote guide — 2.23.4",
+    "items": [
+      "Updated remote artwork in both themes with proportional centred Netflix and Disney+ wordmarks and four shortcut examples.",
+      "Removed the duplicate phone headline and kept setup instructions clear of footer controls.",
+      "Cleaner settings cog and more space above remote shortcuts."
+    ]
+  },
+  {
     "id": 41,
     "date": "19 December 2026",
     "title": "Your phone remote, personalised — 2.23.3",

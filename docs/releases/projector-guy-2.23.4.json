@@ -1,0 +1,16 @@
+{
+  "versionCode": 179,
+  "versionName": "2.23.4",
+  "sha256": "2d1163169e22211628c6611ba6ff12a4ad65f574aef228367cfb559f7b984b9c",
+  "bytes": 37932341,
+  "unitTests": 119,
+  "unitFailures": 0,
+  "setupFlows": "A5 and 360 passed",
+  "phoneJavaScript": "syntax check passed",
+  "artwork": "dark and light remote artwork and A5 setup slide refreshed",
+  "limitations": [
+    "Netflix email field may need physical remote",
+    "360 hardware not retested in this artwork release"
+  ],
+  "productionPromoted": true
+}
