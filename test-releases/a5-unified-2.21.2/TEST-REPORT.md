@@ -1,60 +1,42 @@
-# Projector Guy OS unified customer test — 19 December 2026
+# Combined A5 / 360 setup test — 19 December 2026
 
-## Package
+Status: private test only. Production APK has not been replaced.
 
-One APK, `com.projectorguy.app`, version 2.22.6-unified-test (160). Same release signing identity as the A5 app. Both models installed the exact hash-verified Git download successfully. Test channel only; stable production catalogue was not changed.
+## Confirmed this run
 
-## Confirmed in this audit
+- Both backed-up test units were uninstalled and freshly installed with signed combined build 166. Uninstall + install took 9.4 seconds on A5 and 10.9 seconds on 360. These are installation times, not the full customer setup time.
+- 360 native username/code sign-in passed and detected Black Edition correctly.
+- 360 setup progressed through date/time guidance, its own device-local approval prompt, app detection, default optimisation choices, helper integration, dark setup, light/dark Home choice and Home selection. No Mac permission grant was used for setup.
+- Existing streaming apps were detected and kept. This run did not download replacements for those apps.
+- 360 selected helpers and playback notification access were active after setup. This does not prove playback capture works in every streaming app.
+- Light Home opened with favourites and the unit's existing shared viewing feed. Known shows used bundled HD art; The Grand Tour used its service-logo fallback.
+- Quick controls and Home settings were captured in light and dark themes. Home key returned to Projector Guy OS.
+- Included TV guide installed through the normal Android confirmation and launched. Its initial illustrative rows were replaced by real BBC listings after refresh.
+- Build 167 fixed the 360 picture API mismatch. Vivid was selected and read back; Standard was restored. A visual change on the wall was not independently observed.
+- Build 168 fixed the 360 guide shortcut reopening setup. It opened com.projectorguy.guide directly in the real-device retest.
+- Latest release APK builds; 84 unit tests pass, zero failures/errors. Manifest validation passes. Signing certificate matches the existing release key.
+- Five phone browser gesture checks pass: centre select, double-tap mode change, directional edge in Swipe mode, vertical swipe, horizontal swipe. These browser checks do not replace a fresh A5 phone pairing test.
 
-- Existing launcher APKs, settings and history backed up privately before replacement. Streaming apps and their logins were not removed.
-- One APK selects the A5 or supported Android 14 black 360 profile. Black 360 shown correctly during setup.
-- Fresh package uninstall/reinstall tested on both models with the earlier combined candidate. Current final build installed in place successfully on both.
-- Native sign-in succeeded on 360. A5 automated code entry dropped digits; its existing activation alone was restored from backup to continue setup. A5 fresh native login remains an acceptance check.
-- On-device ADB connection approved on both models. 360 required a reboot to clear a stale ignored approval; genuine Always allow / Allow prompt accepted through the device UI. No Mac permission grants were used to make these fresh setup helpers pass.
-- Both setup flows reached Home choice with improvements saved and helpers connected. A5 includes phone-remote introduction; 360 does not.
-- App setup detected installed streaming apps instead of downloading duplicates. These tests selected zero new streaming-app downloads, so this is not a fresh download-batch timing result.
-- All 75 unit tests, release build/lint gate, setup JavaScript syntax and manifest checks passed.
-- Home, Apps and app options captured in both themes on both models. Final 360 Quick controls now opens Image zoom, auto-keystone settings, four-corner adjustment, picture modes, Wi-Fi and Bluetooth; A5 opens its own autofocus controls.
-- App and favourite order persistence code included; directional move menu and Android uninstall confirmation flow included. Touch drag-to-reorder is not implemented.
-- Artwork disk writes persist in app files across reboot and use atomic writes. Low-resolution/unavailable artwork uses a full-region branded service fallback. Ambiguous TV-series searches require series metadata; title-only matching cannot guarantee a correct show.
-- Projector Guy library, tools and updates are integrated into the native hub.
-- A5 phone-remote permission enabled via its own consent UI; pairing page loaded, local pairing succeeded, accessibility readiness true, one directional command returned OK in 0.158 seconds. Session then disconnected and stopped. This is not an iPhone ergonomics test.
+## Fixes included
 
-## Bugs fixed during this run
+- Correct 360 picture enum-to-HIDL parameter mapping.
+- Direct installed-guide launch on 360.
+- Smaller theme preview cards and internal content so descriptions/favourites fit above the setup footer.
+- Suppress the obsolete OS-coming teaser in the new combined launcher.
+- Phone remote shares XBJ branding, light/dark colours and rounded controls; clearer direction zones and mode guidance.
 
-- 360 foreground helper service lacked the base FOREGROUND_SERVICE permission and crashed repeatedly.
-- 360 Quick controls link still opened the A5 menu.
-- Returning from Android settings could leave 360 helper repair paused.
-- Interrupted setup could stay on a processing screen.
-- First-run web teaser/blank activation replaced by native activation and projector confirmation.
-- Optional app compilation could hold up setup; now time-bounded and can finish later.
-- A5/360 setup shared model wording and phone-remote theme mismatches.
-- Failed artwork provider stopped alternate lookup; simultaneous artwork downloads could conflict.
-- Film titles could pick an unrelated same-name TV series; now use a service fallback when identification is uncertain.
-- First reboot lost A5 selection/picture/translation helpers and left the 360 on stock Home despite its saved default. Startup restore and stock-Home redirection added; final reboot result recorded below.
+## Open acceptance checks / findings
 
-## Timings
+- A5 automated access-code entry remains rejected. One evidence-based retry also failed; manual entry has been requested. A5 fresh setup, phone service pairing, phone focus-helper behaviour and reboot remain unsigned-off this run.
+- Full physical touchscreen/remote use and every vendor endpoint have not been exercised this run. Do not mark all menus or all apps passed.
+- Theme-card layout fix is source-preview checked; full patched setup replay on a device remains to be checked.
+- Android still labels the bundled guide Projector Guy TV Guide, while our UI says Telly Grid TV Guide.
+- First guide launch requires a separate installation approval; initial illustrative EPG rows are visible while the live feed loads.
+- 360 reboot result is stored separately when complete.
+- Screenshots under setup-previews are rendered from source. Screenshots under screenshots are real device captures. Failed A5 code entries are masked. Private backups are excluded from publication.
 
-Earlier fresh combined candidate: A5 APK install 12.34 seconds; 360 9.86 seconds, plus initial-screen capture approximately 9–10 seconds. The previous code159 hash-verified package installed in place in 11.26 seconds on A5 and 15.61 seconds on 360. Code160 also installed successfully, but was not separately timed. These are ADB delivery/install measurements, not customer Wi-Fi downloads. The setup walkthrough included debugging and deliberate pauses, so no defensible complete customer setup time was measured.
+## Publication
 
-## Remaining customer release gates
+Publish only to the existing private test URL. Do not replace main/apks/ProjectorGuyApp.apk until the release gate passes.
 
-- Final-build clean setup from first launch on a brand-new unit of each model, especially A5 native code entry.
-- Physical remote and touchscreen smoothness; screenshots/ADB input do not prove how the hardware feels.
-- iPhone combined-pad ergonomics, edge taps, centre toggle, double-tap selection and actual focus indication across streaming apps.
-- Full streaming playback/login/return-to-episode tests and artwork capture across every app. Fire Stick playback metadata is not available to the local A5 watcher.
-- Confirm physical autofocus/keystone, sound and image output. Menu routing alone does not verify the projected result.
-- End-to-end fresh app-download/install batch; 360 launcher-to-uninstall completion and move-order persistence through reboot. A5 opened Android’s uninstall prompt and a temporary test app was removed with remote Left/OK; touch automation did not confirm it.
-- 360 approval behaviour on other firmware variants; unsupported firmware must not be advertised as verified.
-
-## Final reboot result
-
-A5: new Home was foreground after reboot; playback watcher, ITVX selection, picture shortcut, English factory menus and update service were all bound.
-
-360: watcher and selected helpers were bound after reboot, and Android resolved Home to our launcher. Nevertheless the factory launcher stayed in front. Pressing Home opened ours. Automatic boot into the new launcher is still a release blocker for 360.
-
-## Release verdict
-
-Ready for controlled testing, not yet signed off as a finished customer release. No claim of universal artwork, fully silent setup, universal helpers, or measured performance improvement.
-
-Screenshots are retained in the local customer-release audit gallery.
+360 reboot passed: completed boot and returned to com.projectorguy.cinema.MainActivity without a Home press; selected helpers and playback listener persisted.

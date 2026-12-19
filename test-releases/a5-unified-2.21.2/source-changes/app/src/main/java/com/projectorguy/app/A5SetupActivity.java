@@ -30,7 +30,7 @@ public class A5SetupActivity extends Activity {
  private String activeIcon="",activeName="",activeStage="";private double appFraction;
  private static final String FEED="https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/apps.json";
  private static final String BASE="https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/apks/";
- @Override public void onCreate(Bundle saved){super.onCreate(saved);
+ @Override public void onCreate(Bundle saved){super.onCreate(saved);LauncherTheme.beginSetup();
   if((!android.os.Build.DEVICE.startsWith("pioneer5") && !is360()) || (!getIntent().getBooleanExtra("setup_after_selection",false) && !(BuildConfig.DEBUG && getIntent().getBooleanExtra("care_preview",false)))) { startActivity(new Intent(this,MainActivity.class));finish();return; }
   if(getSharedPreferences(pref(),0).getBoolean("complete",false) && !getIntent().getBooleanExtra("setup_restart",false) && !getIntent().getBooleanExtra("setup_endcard",false) && !(BuildConfig.DEBUG && getIntent().getBooleanExtra("care_preview",false))) {
    startActivity(new Intent(this,MainActivity.class).putExtra("setup_destination","home"));finish();return;
@@ -168,6 +168,8 @@ public class A5SetupActivity extends Activity {
     getSharedPreferences(pref(),0).edit().putString("optimise",json).commit();publish("optimised","Your optimisation choices are saved."+cleanupMessage,null,1,1);
    }catch(Exception e){fail(e);}finally{busy.set(false);}
   },"A5SetupOptimise").start();}
+  @JavascriptInterface public void phoneRemoteSetup(){if(!is360())runOnUiThread(()->startActivity(new Intent(A5SetupActivity.this,com.projectorguy.phoneremote.MainActivity.class)));}
+  @JavascriptInterface public void chooseHomeTheme(String theme){if(theme.equals("dark")||theme.equals("light"))LauncherTheme.chooseHomeTheme(A5SetupActivity.this,theme.equals("light"));}
   @JavascriptInterface public void markComplete(){if(is360()&&!busy.get())getSharedPreferences(pref(),0).edit().putBoolean("complete",true).commit();}
   @JavascriptInterface public void checkConnection(){if(!busy.compareAndSet(false,true))return;new Thread(()->{try{publish("connecting","Checking the projector’s one-time approval…",null,0,1);String message=SetupIntegration.connect(A5SetupActivity.this);publish("connected",message,null,1,1);}catch(Exception e){fail(e);}finally{busy.set(false);}},"SetupConnection").start();}
   @JavascriptInterface public void experience(String json){if(!busy.compareAndSet(false,true))return;new Thread(()->{try{JSONObject choices=new JSONObject(json);publish("integrating","Connecting playback history, HD artwork and app navigation…",null,0,1);SetupIntegration.apply(A5SetupActivity.this,choices.optBoolean("history",true),true,choices.optBoolean("shade",true),choices.optBoolean("alerts",true),choices.optBoolean("picture",true));getSharedPreferences(pref(),0).edit().putBoolean("experience_ready",true).commit();publish("integrated","Your Home helpers and preferences are connected.",null,1,1);}catch(Exception e){fail(e);}finally{busy.set(false);}},"SetupExperience").start();}

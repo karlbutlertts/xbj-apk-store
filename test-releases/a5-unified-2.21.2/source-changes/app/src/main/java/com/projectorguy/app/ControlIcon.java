@@ -19,6 +19,12 @@ public final class ControlIcon extends View {
  case 12:for(int y:new int[]{10,20,30})c.drawLine(5,y,35,y,p);c.drawCircle(13,10,3,p);c.drawCircle(27,20,3,p);c.drawCircle(17,30,3,p);break;
  case 13:c.drawArc(5,7,35,37,180,180,false,p);c.drawLine(20,22,29,12,p);c.drawCircle(20,22,3,p);c.drawLine(7,30,33,30,p);break;
  case 14:c.drawArc(10,5,30,28,180,180,false,p);c.drawLine(10,16,10,27,p);c.drawLine(30,16,30,27,p);c.drawLine(7,29,33,29,p);c.drawArc(16,28,24,37,0,180,false,p);break;
+ case 16:c.drawRoundRect(11,3,29,37,4,4,p);c.drawLine(17,7,23,7,p);c.drawCircle(20,32,1,p);break;
+ case 17:c.drawLine(33,20,7,20,p);c.drawLine(7,20,17,10,p);c.drawLine(7,20,17,30,p);break;
+ case 18:c.drawLine(7,20,33,20,p);c.drawLine(33,20,23,10,p);c.drawLine(33,20,23,30,p);break;
+ case 19:c.drawRoundRect(10,11,30,35,3,3,p);c.drawLine(7,10,33,10,p);c.drawLine(15,5,25,5,p);c.drawLine(16,17,16,29,p);c.drawLine(24,17,24,29,p);break;
+ case 20:for(int x:new int[]{7,23})for(int y:new int[]{7,23})c.drawRoundRect(x,y,x+10,y+10,2,2,p);break;
+ case 21:c.drawLine(7,21,16,30,p);c.drawLine(16,30,34,10,p);break;
  case 15:c.drawCircle(20,20,14,p);c.drawLine(20,11,20,21,p);c.drawLine(20,21,28,25,p);break;
  default:c.drawRoundRect(5,7,35,33,3,3,p);c.drawCircle(27,14,3,p);Path pic=new Path();pic.moveTo(7,30);pic.lineTo(17,18);pic.lineTo(24,26);pic.lineTo(29,22);pic.lineTo(34,30);c.drawPath(pic,p);
  }c.restore();}
