@@ -1,5 +1,13 @@
 [
   {
+    "id": 45,
+    "date": "20 December 2026",
+    "title": "A5 Pro Home selection fix — 2.23.8",
+    "items": [
+      "Fixes the Home selection loop on the grey A5 Pro. Selecting the new Home now saves the factory launcher preference and survives reboot."
+    ]
+  },
+  {
     "id": 44,
     "date": "19 December 2026",
     "title": "More control, a cleaner experience — 2.23.6",
