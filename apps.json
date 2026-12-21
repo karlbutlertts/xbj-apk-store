@@ -28,9 +28,9 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.23.8.apk",
+    "file": "ProjectorGuyApp-2.23.9.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 183,
+    "versionCode": 184,
     "category": "Tools",
     "tags": [
       "tools"
@@ -38,12 +38,12 @@
     "size": "38.2 MB",
     "rating": 5,
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
-    "updated": "20 December 2026",
+    "updated": "21 December 2026",
     "downloads": "Projector Guy OS · one app for A5 Pro and XBJ 360",
-    "updatedAt": "2026-12-20T00:42:54Z",
-    "versionName": "2.23.8",
-    "sha256": "c6a0634ca00bc0500f83bff82115612defe172fef4688a9b518298d3a4021a99",
-    "notes": "Fixes the Home selection loop on the grey A5 Pro. Selecting the new Home now saves the factory launcher preference and survives reboot.",
+    "updatedAt": "2026-12-21T10:36:09Z",
+    "versionName": "2.23.9",
+    "sha256": "c63c507748a21f7f56467f8048171ebb52080df3612e845588748d689f2711c3",
+    "notes": "A5 Pro setup now previews picture modes inline. Keep your preferred mode to restore it automatically at startup. Change it later in Quick controls → Picture presets → Startup picture preset.",
     "minSdk": 21
   },
   {

@@ -1,5 +1,13 @@
 [
   {
+    "id": 46,
+    "date": "21 December 2026",
+    "title": "Remember your A5 picture preset · 2.23.9",
+    "items": [
+      "A5 Pro setup now previews picture modes inline. Keep your preferred mode to restore it automatically at startup. Change it later in Quick controls → Picture presets → Startup picture preset."
+    ]
+  },
+  {
     "id": 45,
     "date": "20 December 2026",
     "title": "A5 Pro Home selection fix — 2.23.8",

@@ -1,0 +1,16 @@
+{
+  "versionCode": 184,
+  "versionName": "2.23.9",
+  "sha256": "c63c507748a21f7f56467f8048171ebb52080df3612e845588748d689f2711c3",
+  "bytes": 38183825,
+  "unitTests": 122,
+  "unitFailures": 0,
+  "deviceChecks": [
+    "Grey A5 setup slide previews and saves Sports",
+    "Background picture mode readback after reboot"
+  ],
+  "limitations": [
+    "A5-specific feature; 360 not retested",
+    "Physical brightness of the Home screen was not measured"
+  ]
+}
