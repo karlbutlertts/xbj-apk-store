@@ -1,5 +1,13 @@
 [
   {
+    "id": 49,
+    "date": "21 December 2026",
+    "title": "360 streaming app setup fix · 2.23.24",
+    "items": [
+      "Fixes a 360 setup error when installing the split APKs for Prime Video and Disney+. Android verifies the complete app installation together."
+    ]
+  },
+  {
     "id": 48,
     "date": "21 December 2026",
     "title": "Picture presets for A5 Pro and 360 · 2.23.17",
