@@ -438,8 +438,7 @@
   },
   {
     "models": [
-      "a5pro",
-      "360"
+      "a5pro"
     ],
     "name": "Downloader",
     "abbr": "DL",
@@ -473,6 +472,31 @@
         "file": "Downloader-2.0.4-xhdpi.apk"
       }
     ]
+  },
+  {
+    "models": [
+      "360"
+    ],
+    "name": "Downloader",
+    "abbr": "DL",
+    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/downloader.png",
+    "file": "Downloader-2.0.4-PG-single.apk",
+    "packageName": "com.esaba.downloader",
+    "versionCode": 75,
+    "category": "Tools",
+    "tags": [
+      "tools"
+    ],
+    "size": "8.3 MB",
+    "rating": 4.9,
+    "color": "linear-gradient(145deg,#f4511e,#bf360c)",
+    "updated": "21 December 2026",
+    "downloads": "Single APK · uninstall existing Downloader first",
+    "updatedAt": "2026-12-21T00:00:00Z",
+    "versionName": "2.0.4-ForGoogleAndroidDevices",
+    "minSdk": 23,
+    "sha256": "3da1a4ae07916cf84c0fbec12ebc40345d5ae0fb29925b5efebcdaf745bde4a5",
+    "notes": "Projector Guy-repacked single APK for XBJ 360 (ARMv7). Uses a different signing certificate from the original Downloader. If Downloader is already installed, uninstall it first; saved settings and favourites will be lost. Fresh installations do not need this step. Package and signature checks passed; device installation and runtime behaviour have not yet been verified."
   },
   {
     "models": [
