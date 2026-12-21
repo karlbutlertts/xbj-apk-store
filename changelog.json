@@ -1,5 +1,13 @@
 [
   {
+    "id": 48,
+    "date": "21 December 2026",
+    "title": "Picture presets for A5 Pro and 360 · 2.23.17",
+    "items": [
+      "Quick controls now opens the setup picture picker on A5 Pro and 360. Use the arrows to preview a preset, then choose Keep. The 360 shows its six presets in two rows. This release also fixes in-place OS update verification on affected 360 projectors."
+    ]
+  },
+  {
     "id": 47,
     "date": "21 December 2026",
     "title": "Live A5 picture preview · 2.23.10",

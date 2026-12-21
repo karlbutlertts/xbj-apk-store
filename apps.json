@@ -28,9 +28,9 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.23.10.apk",
+    "file": "ProjectorGuyApp-2.23.17.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 185,
+    "versionCode": 192,
     "category": "Tools",
     "tags": [
       "tools"
@@ -40,10 +40,10 @@
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
     "updated": "21 December 2026",
     "downloads": "Projector Guy OS · one app for A5 Pro and XBJ 360",
-    "updatedAt": "2026-12-21T10:45:19Z",
-    "versionName": "2.23.10",
-    "sha256": "3c35135dcfdef61ba7eaab64fe29041ee8a9a9ad41aec4c1bc7ebbeb10969268",
-    "notes": "Compare picture presets live on a larger video preview during A5 Pro setup. Keep your preferred mode to restore it automatically at startup. Change it later in Quick controls → Picture presets → Startup picture preset.",
+    "updatedAt": "2026-12-21T11:09:28Z",
+    "versionName": "2.23.17",
+    "sha256": "5b19513ab64412dc167ee46ea4380ead831274c3e93486c247e8150ca03fd76b",
+    "notes": "Quick controls now opens the setup picture picker on A5 Pro and 360. Use the arrows to preview a preset, then choose Keep. The 360 shows its six presets in two rows. This release also fixes in-place OS update verification on affected 360 projectors.",
     "minSdk": 21
   },
   {

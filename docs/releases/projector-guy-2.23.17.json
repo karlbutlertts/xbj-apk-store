@@ -1,0 +1,12 @@
+{
+  "versionCode": 192,
+  "versionName": "2.23.17",
+  "bytes": 38184920,
+  "sha256": "5b19513ab64412dc167ee46ea4380ead831274c3e93486c247e8150ca03fd76b",
+  "unitTests": 122,
+  "unitFailures": 0,
+  "deviceChecks": [
+    "Signed customer APK installed in place on A5 Pro and 360",
+    "Launcher opened on both devices"
+  ]
+}
