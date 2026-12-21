@@ -1,0 +1,15 @@
+{
+  "versionCode": 185,
+  "versionName": "2.23.10",
+  "sha256": "3c35135dcfdef61ba7eaab64fe29041ee8a9a9ad41aec4c1bc7ebbeb10969268",
+  "bytes": 38184522,
+  "unitTests": 122,
+  "unitFailures": 0,
+  "deviceChecks": [
+    "Customer confirmed visible picture changes on the setup preview"
+  ],
+  "limitations": [
+    "A5-specific feature; 360 not retested",
+    "Physical brightness of the Home screen was not measured"
+  ]
+}
