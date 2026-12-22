@@ -235,8 +235,7 @@
   {
     "models": [
       "a5pro",
-      "other",
-      "360"
+      "other"
     ],
     "name": "BBC iPlayer",
     "abbr": "iP",
@@ -254,6 +253,30 @@
     "updated": "2 November 2026",
     "downloads": "Installs Beeb · independent BBC player",
     "updatedAt": "2026-11-02T12:03:57.413292+00:00",
+    "versionName": "0.1.6",
+    "minSdk": 26,
+    "sourceUrl": "https://github.com/usefulappmaker/beeb-android/tree/v0.1.6"
+  },
+  {
+    "models": [
+      "360"
+    ],
+    "name": "BBC iPlayer",
+    "abbr": "iP",
+    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/bbciplayer.png",
+    "file": "BBCiPlayer-Beeb-0.1.6-360.apk",
+    "packageName": "org.beebplayer.android",
+    "versionCode": 7,
+    "category": "Entertainment",
+    "tags": [
+      "livetv"
+    ],
+    "size": "5.5 MB",
+    "rating": 4.8,
+    "color": "linear-gradient(145deg,#e6197e,#7a0c46)",
+    "updated": "2 November 2026",
+    "downloads": "Installs Beeb · independent BBC player",
+    "updatedAt": "2026-11-02T12:03:57.414651+00:00",
     "versionName": "0.1.6",
     "minSdk": 26,
     "sourceUrl": "https://github.com/usefulappmaker/beeb-android/tree/v0.1.6"
