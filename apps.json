@@ -313,20 +313,21 @@
     "name": "Channel 5",
     "abbr": "M5",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/my5.png",
-    "file": "Channel5-4.30.4-A5-single.apk",
+    "file": "Channel5-4.34.0-single.apk",
     "packageName": "com.channel5.my5",
-    "versionCode": 193,
+    "versionCode": 194,
     "category": "Entertainment",
     "tags": [
       "livetv"
     ],
-    "size": "23.6 MB",
+    "size": "23.8 MB",
     "rating": 4.4,
     "color": "linear-gradient(145deg,#1a4d8f,#0a2340)",
-    "updated": "11 November 2026",
-    "downloads": "Single APK · remove old copy first if installed",
-    "updatedAt": "2026-11-11T19:19:50Z",
-    "versionName": "4.30.4"
+    "updated": "22 December 2026",
+    "downloads": "Single APK · existing copy needs replacement",
+    "updatedAt": "2026-12-22T20:00:00Z",
+    "versionName": "4.34.0",
+    "sha256": "60bdcfe004c9d029302638d7b1f9d42511ee86442ab6cff43096c9d931bcc733"
   },
   {
     "models": [
@@ -335,21 +336,21 @@
     "name": "Channel 5",
     "abbr": "M5",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/my5.png",
-    "file": "MY5.apk",
+    "file": "Channel5-4.34.0-single.apk",
     "packageName": "com.channel5.my5",
-    "versionCode": 159,
+    "versionCode": 194,
     "category": "Entertainment",
     "tags": [
       "livetv"
     ],
-    "size": "32.5 MB",
+    "size": "23.8 MB",
     "rating": 4.4,
     "color": "linear-gradient(145deg,#1a4d8f,#0a2340)",
-    "updated": "11 November 2026",
-    "downloads": "XBJ 360 single APK",
-    "updatedAt": "2026-11-11T19:19:50Z",
-    "versionName": "4.21.0",
-    "sha256": "9f7db6966b507c9374e09f00beec89ad422fc7ddadabb970b85a4055621ac30c"
+    "updated": "22 December 2026",
+    "downloads": "Single APK · existing copy needs replacement",
+    "updatedAt": "2026-12-22T20:00:00Z",
+    "versionName": "4.34.0",
+    "sha256": "60bdcfe004c9d029302638d7b1f9d42511ee86442ab6cff43096c9d931bcc733"
   },
   {
     "models": [

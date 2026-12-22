@@ -1,0 +1,18 @@
+{
+  "packageName": "com.channel5.my5",
+  "versionName": "4.34.0",
+  "versionCode": 194,
+  "sha256": "60bdcfe004c9d029302638d7b1f9d42511ee86442ab6cff43096c9d931bcc733",
+  "size": 23818939,
+  "source": "Official Google Play TV update, four splits merged into one APK",
+  "verified": [
+    "A5 fresh install, launch and D-pad browse",
+    "Black 360 fresh install, launch and D-pad browse"
+  ],
+  "notVerified": [
+    "Account login and playback",
+    "Customer installer and Play Protect prompts",
+    "White 360 - unplugged"
+  ],
+  "replacementRequired": true
+}
