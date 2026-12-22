@@ -1,5 +1,13 @@
 [
   {
+    "id": 52,
+    "date": "22 December 2026",
+    "title": "Model-specific app setup · 2.23.27",
+    "items": [
+      "Setup selects downloads for your A5 Pro or XBJ 360 and improves APK signing checks on the 360."
+    ]
+  },
+  {
     "id": 51,
     "date": "22 December 2026",
     "title": "Shared A5 Pro and 360 downloads · 2.23.26",

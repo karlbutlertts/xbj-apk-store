@@ -1,0 +1,8 @@
+{
+  "versionName": "2.23.27-setup-test",
+  "versionCode": 203,
+  "bytes": 38354612,
+  "sha256": "f8f5ebd26d90ed4fc15175f181b5d91d047c4a961e7559d4d1ff1f0c56fe41af",
+  "unitTests": 122,
+  "unitFailures": 0
+}
