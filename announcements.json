@@ -1,5 +1,18 @@
 [
   {
+    "id": "pg-os-2-23-25-360-phone-remote",
+    "enabled": true,
+    "minVersionCode": 67,
+    "maxVersionCode": 201,
+    "models": [
+      "360"
+    ],
+    "title": "Phone remote update for the black XBJ 360",
+    "body": "With Projector Guy OS 2.23.25 on a supported black 360, you can use your phone to choose a Netflix profile, browse posters and open a title. On your projector, go to Quick controls → Phone remote to pair.",
+    "actionLabel": "Open Projector Guy",
+    "expiresAt": 1800489874000
+  },
+  {
     "id": "projector-guy-os-preview-20261216",
     "enabled": false,
     "minVersionCode": 67,
