@@ -1,5 +1,13 @@
 [
   {
+    "id": 50,
+    "date": "21 December 2026",
+    "title": "Black 360 phone remote · 2.23.25",
+    "items": [
+      "Updates paired phone navigation on the black XBJ 360 August firmware and opens the pairing QR when you request a new code."
+    ]
+  },
+  {
     "id": 49,
     "date": "21 December 2026",
     "title": "360 streaming app setup fix · 2.23.24",

@@ -28,9 +28,9 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.23.24.apk",
+    "file": "ProjectorGuyApp-2.23.25.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 200,
+    "versionCode": 201,
     "category": "Tools",
     "tags": [
       "tools"
@@ -40,10 +40,10 @@
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
     "updated": "21 December 2026",
     "downloads": "Projector Guy OS · one app for A5 Pro and XBJ 360",
-    "updatedAt": "2026-12-21T18:16:08Z",
-    "versionName": "2.23.24",
-    "sha256": "47ef8090f6d1ad5806fda2130e139b4b314d289513f25d0aefe765ec54344577",
-    "notes": "Fixes a 360 setup error when installing the split APKs for Prime Video and Disney+. Android verifies the complete app installation together.",
+    "updatedAt": "2026-12-21T23:56:55Z",
+    "versionName": "2.23.25",
+    "sha256": "4fa77f8a57010a34cbe4fee405a24945378883b8218dd6a73fb342be585f0656",
+    "notes": "Updates paired phone navigation on the black XBJ 360 August firmware and opens the pairing QR when you request a new code.",
     "minSdk": 21
   },
   {
