@@ -117,8 +117,7 @@
   },
   {
     "models": [
-      "a5pro",
-      "360"
+      "a5pro"
     ],
     "name": "Google Play Services",
     "abbr": "GS",
@@ -140,8 +139,7 @@
   },
   {
     "models": [
-      "a5pro",
-      "360"
+      "a5pro"
     ],
     "name": "Google Play Store",
     "abbr": "GP",
@@ -352,8 +350,7 @@
   },
   {
     "models": [
-      "a5pro",
-      "360"
+      "a5pro"
     ],
     "name": "Channel 5",
     "abbr": "M5",
@@ -372,6 +369,29 @@
     "downloads": "Single APK · remove old copy first if installed",
     "updatedAt": "2026-11-11T19:19:50Z",
     "versionName": "4.30.4"
+  },
+  {
+    "models": [
+      "360"
+    ],
+    "name": "Channel 5",
+    "abbr": "M5",
+    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/my5.png",
+    "file": "MY5.apk",
+    "packageName": "com.channel5.my5",
+    "versionCode": 159,
+    "category": "Entertainment",
+    "tags": [
+      "livetv"
+    ],
+    "size": "32.5 MB",
+    "rating": 4.4,
+    "color": "linear-gradient(145deg,#1a4d8f,#0a2340)",
+    "updated": "11 November 2026",
+    "downloads": "XBJ 360 single APK",
+    "updatedAt": "2026-11-11T19:19:50Z",
+    "versionName": "4.21.0",
+    "sha256": "9f7db6966b507c9374e09f00beec89ad422fc7ddadabb970b85a4055621ac30c"
   },
   {
     "models": [
@@ -396,8 +416,7 @@
   },
   {
     "models": [
-      "a5pro",
-      "360"
+      "a5pro"
     ],
     "name": "Downloader",
     "abbr": "DL",
@@ -434,7 +453,33 @@
   },
   {
     "models": [
-      "all"
+      "360"
+    ],
+    "name": "Downloader",
+    "abbr": "DL",
+    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/downloader.png",
+    "file": "Downloader-2.0.4-PG-single.apk",
+    "packageName": "com.esaba.downloader",
+    "versionCode": 75,
+    "category": "Tools",
+    "tags": [
+      "tools"
+    ],
+    "size": "8.3 MB",
+    "rating": 4.9,
+    "color": "linear-gradient(145deg,#f4511e,#bf360c)",
+    "updated": "21 December 2026",
+    "downloads": "Single APK · uninstall existing Downloader first",
+    "updatedAt": "2026-12-21T00:00:00Z",
+    "versionName": "2.0.4-ForGoogleAndroidDevices",
+    "minSdk": 23,
+    "sha256": "3da1a4ae07916cf84c0fbec12ebc40345d5ae0fb29925b5efebcdaf745bde4a5",
+    "notes": "Projector Guy-repacked single APK for XBJ 360 (ARMv7). Uses a different signing certificate from the original Downloader. If Downloader is already installed, uninstall it first; saved settings and favourites will be lost. Fresh installations do not need this step. Package and signature checks passed; device installation and runtime behaviour have not yet been verified."
+  },
+  {
+    "models": [
+      "a5pro",
+      "other"
     ],
     "name": "NetMirrorTV",
     "abbr": "NM",
@@ -454,6 +499,29 @@
     "updatedAt": "2026-12-16T12:31:10.899480+00:00",
     "versionName": "1.0",
     "sha256": "e99229ea8d49b217ef59b6e20c31cbe3de0d0e297c679a98445044ba20ad0dba"
+  },
+  {
+    "models": [
+      "360"
+    ],
+    "name": "NetMirrorTV",
+    "abbr": "NM",
+    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/netmirrortv.png",
+    "file": "entertainment/streaming/netmirrortv.apk",
+    "packageName": "app.netmirror.newtv",
+    "versionCode": 1,
+    "category": "Entertainment",
+    "tags": [
+      "streaming"
+    ],
+    "size": "61.0 MB",
+    "rating": 4.6,
+    "color": "linear-gradient(145deg,#e2202f,#1a0505)",
+    "updated": "December 2026",
+    "downloads": "XBJ 360 single APK",
+    "updatedAt": "2026-12-16T12:31:10.899480+00:00",
+    "versionName": "1.0",
+    "sha256": "6f2a798deae32e729390911ac14036e6c0ca461979b04b0b733ec7468939fa28"
   },
   {
     "models": [
@@ -504,7 +572,8 @@
   },
   {
     "models": [
-      "all"
+      "a5pro",
+      "other"
     ],
     "name": "Reezn",
     "abbr": "RZ",
@@ -527,7 +596,31 @@
   },
   {
     "models": [
-      "all"
+      "360"
+    ],
+    "name": "Reezn",
+    "abbr": "RZ",
+    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/reezn.png",
+    "file": "entertainment/streaming/reezn.apk",
+    "packageName": "com.rmedia.rplayer",
+    "versionCode": 35,
+    "category": "Entertainment",
+    "tags": [
+      "livetv"
+    ],
+    "size": "27.2 MB",
+    "rating": 4.3,
+    "color": "linear-gradient(145deg,#f01e34,#150000)",
+    "updated": "December 2026",
+    "downloads": "XBJ 360 single APK",
+    "updatedAt": "2026-12-16T04:27:05.195839+00:00",
+    "versionName": "2.0.16",
+    "sha256": "6dfa7cab9738b8c8f892b892d8973f9e1fa44a1652d56d4fdf5ecc46c4bc0030"
+  },
+  {
+    "models": [
+      "a5pro",
+      "other"
     ],
     "name": "ClipBox",
     "abbr": "CB",
@@ -694,7 +787,8 @@
   },
   {
     "models": [
-      "all"
+      "a5pro",
+      "other"
     ],
     "name": "Streaming Services",
     "abbr": "SS",
