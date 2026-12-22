@@ -28,9 +28,9 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.23.25.apk",
+    "file": "ProjectorGuyApp-2.23.26.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 201,
+    "versionCode": 202,
     "category": "Tools",
     "tags": [
       "tools"
@@ -38,17 +38,18 @@
     "size": "38.2 MB",
     "rating": 5,
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
-    "updated": "21 December 2026",
+    "updated": "22 December 2026",
     "downloads": "Projector Guy OS · one app for A5 Pro and XBJ 360",
-    "updatedAt": "2026-12-21T23:56:55Z",
-    "versionName": "2.23.25",
-    "sha256": "4fa77f8a57010a34cbe4fee405a24945378883b8218dd6a73fb342be585f0656",
-    "notes": "Updates paired phone navigation on the black XBJ 360 August firmware and opens the pairing QR when you request a new code.",
+    "updatedAt": "2026-12-22T15:49:06Z",
+    "versionName": "2.23.26",
+    "sha256": "6f4adffb05f51f16da5fd24be75dc2faa46a13cce39e432506ade3d8f832231e",
+    "notes": "The XBJ 360 now uses the same app downloads as the A5 Pro, including in the built-in offline catalogue.",
     "minSdk": 21
   },
   {
     "models": [
-      "a5pro"
+      "a5pro",
+      "360"
     ],
     "name": "Netflix",
     "abbr": "NF",
@@ -71,7 +72,8 @@
   },
   {
     "models": [
-      "a5pro"
+      "a5pro",
+      "360"
     ],
     "name": "Prime Video",
     "abbr": "PV",
@@ -89,29 +91,6 @@
     "updated": "11 November 2026",
     "downloads": "Single APK · remove old copy first if installed",
     "updatedAt": "2026-11-11T19:19:50Z",
-    "versionName": "6.24.13+v16.0.1.93-allAbis",
-    "minSdk": 21
-  },
-  {
-    "models": [
-      "360"
-    ],
-    "name": "Prime Video",
-    "abbr": "PV",
-    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/primevideo.png",
-    "file": "PrimeVideo-6.24.13-A5-single.apk",
-    "packageName": "com.amazon.amazonvideo.livingroom",
-    "versionCode": 606024130,
-    "category": "Entertainment",
-    "tags": [
-      "streaming"
-    ],
-    "size": "21.5 MB",
-    "rating": 4.4,
-    "color": "linear-gradient(145deg,#29b6f6,#0a6ea8)",
-    "updated": "30 October 2026",
-    "downloads": "Single APK · same download as A5 Pro",
-    "updatedAt": "2026-10-30T15:30:00Z",
     "versionName": "6.24.13+v16.0.1.93-allAbis",
     "minSdk": 21
   },
@@ -138,7 +117,8 @@
   },
   {
     "models": [
-      "a5pro"
+      "a5pro",
+      "360"
     ],
     "name": "Google Play Services",
     "abbr": "GS",
@@ -160,7 +140,8 @@
   },
   {
     "models": [
-      "a5pro"
+      "a5pro",
+      "360"
     ],
     "name": "Google Play Store",
     "abbr": "GP",
@@ -206,30 +187,7 @@
   },
   {
     "models": [
-      "a5pro"
-    ],
-    "name": "Disney+",
-    "abbr": "D+",
-    "bg": "https://play-lh.googleusercontent.com/jk4yLcR_Ev-vB7fmD5LXPl4ujsclvTSW7-Own-ud7W-VK_TdzsoVsWal3vKYDBYKewA=w5120-h2880-rw",
-    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/disneyplus.png",
-    "file": "DisneyPlus-26.20-single.apk",
-    "packageName": "com.disney.disneyplus",
-    "versionCode": 1792707940,
-    "category": "Entertainment",
-    "tags": [
-      "streaming"
-    ],
-    "size": "30 MB",
-    "rating": 4.6,
-    "color": "linear-gradient(145deg,#12586b,#082436)",
-    "updated": "2 November 2026",
-    "downloads": "Single APK · manual sign-in",
-    "updatedAt": "2026-11-02T15:57:39.277318+00:00",
-    "versionName": "26.20.0+rc1-2026.10.22",
-    "minSdk": 32
-  },
-  {
-    "models": [
+      "a5pro",
       "360"
     ],
     "name": "Disney+",
@@ -247,7 +205,7 @@
     "rating": 4.6,
     "color": "linear-gradient(145deg,#12586b,#082436)",
     "updated": "2 November 2026",
-    "downloads": "Single APK · same download as A5 Pro",
+    "downloads": "Single APK · manual sign-in",
     "updatedAt": "2026-11-02T15:57:39.277318+00:00",
     "versionName": "26.20.0+rc1-2026.10.22",
     "minSdk": 32
@@ -277,7 +235,8 @@
   {
     "models": [
       "a5pro",
-      "other"
+      "other",
+      "360"
     ],
     "name": "BBC iPlayer",
     "abbr": "iP",
@@ -295,30 +254,6 @@
     "updated": "2 November 2026",
     "downloads": "Installs Beeb · independent BBC player",
     "updatedAt": "2026-11-02T12:03:57.413292+00:00",
-    "versionName": "0.1.6",
-    "minSdk": 26,
-    "sourceUrl": "https://github.com/usefulappmaker/beeb-android/tree/v0.1.6"
-  },
-  {
-    "models": [
-      "360"
-    ],
-    "name": "BBC iPlayer",
-    "abbr": "iP",
-    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/bbciplayer.png",
-    "file": "BBCiPlayer-Beeb-0.1.6.apk",
-    "packageName": "org.beebplayer.android",
-    "versionCode": 7,
-    "category": "Entertainment",
-    "tags": [
-      "livetv"
-    ],
-    "size": "5.5 MB",
-    "rating": 4.8,
-    "color": "linear-gradient(145deg,#e6197e,#7a0c46)",
-    "updated": "2 November 2026",
-    "downloads": "Single APK · installs Beeb · independent BBC player",
-    "updatedAt": "2026-11-02T12:03:57.414651+00:00",
     "versionName": "0.1.6",
     "minSdk": 26,
     "sourceUrl": "https://github.com/usefulappmaker/beeb-android/tree/v0.1.6"
@@ -394,7 +329,8 @@
   },
   {
     "models": [
-      "a5pro"
+      "a5pro",
+      "360"
     ],
     "name": "Channel 5",
     "abbr": "M5",
@@ -416,7 +352,6 @@
   },
   {
     "models": [
-      "360",
       "other"
     ],
     "name": "My5",
@@ -438,7 +373,8 @@
   },
   {
     "models": [
-      "a5pro"
+      "a5pro",
+      "360"
     ],
     "name": "Downloader",
     "abbr": "DL",
@@ -472,31 +408,6 @@
         "file": "Downloader-2.0.4-xhdpi.apk"
       }
     ]
-  },
-  {
-    "models": [
-      "360"
-    ],
-    "name": "Downloader",
-    "abbr": "DL",
-    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/downloader.png",
-    "file": "Downloader-2.0.4-PG-single.apk",
-    "packageName": "com.esaba.downloader",
-    "versionCode": 75,
-    "category": "Tools",
-    "tags": [
-      "tools"
-    ],
-    "size": "8.3 MB",
-    "rating": 4.9,
-    "color": "linear-gradient(145deg,#f4511e,#bf360c)",
-    "updated": "21 December 2026",
-    "downloads": "Single APK · uninstall existing Downloader first",
-    "updatedAt": "2026-12-21T00:00:00Z",
-    "versionName": "2.0.4-ForGoogleAndroidDevices",
-    "minSdk": 23,
-    "sha256": "3da1a4ae07916cf84c0fbec12ebc40345d5ae0fb29925b5efebcdaf745bde4a5",
-    "notes": "Projector Guy-repacked single APK for XBJ 360 (ARMv7). Uses a different signing certificate from the original Downloader. If Downloader is already installed, uninstall it first; saved settings and favourites will be lost. Fresh installations do not need this step. Package and signature checks passed; device installation and runtime behaviour have not yet been verified."
   },
   {
     "models": [
@@ -709,34 +620,10 @@
   },
   {
     "models": [
-      "a5pro"
-    ],
-    "name": "TellyGrid (A5 Pro)",
-    "abbr": "TG",
-    "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/tellygrid-app.svg",
-    "file": "TellyGrid-0.8.4-PG1.apk",
-    "packageName": "io.github.lozza.tellygrid.speedtest",
-    "versionCode": 13,
-    "versionName": "0.8.4-alpha.8.4-PG1",
-    "minSdk": 26,
-    "category": "Entertainment",
-    "tags": [
-      "livetv"
-    ],
-    "size": "11.0 MB",
-    "rating": 4.5,
-    "color": "linear-gradient(145deg,#7249ac,#201533)",
-    "updated": "14 December 2026",
-    "downloads": "Latest alpha compatibility build",
-    "updatedAt": "2026-12-14T00:00:00Z",
-    "description": "TellyGrid 0.8.4-alpha.8.4, rebuilt for Projector Guy as a non-debug compatibility update. Updates the earlier Projector Guy faster copy while keeping its settings. Separate from the official TellyGrid package. Alpha software may contain bugs.",
-    "heroTitle": "Live TV guide for your XBJ projector"
-  },
-  {
-    "models": [
+      "a5pro",
       "360"
     ],
-    "name": "TellyGrid (360)",
+    "name": "TellyGrid TV Guide",
     "abbr": "TG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/tellygrid-app.svg",
     "file": "TellyGrid-0.8.4-PG1.apk",
