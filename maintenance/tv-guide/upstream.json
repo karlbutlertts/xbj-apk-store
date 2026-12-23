@@ -1,0 +1,14 @@
+{
+  "upstreamRepository": "lozza/TellyGrid",
+  "upstreamReleaseTag": "v0.8.4-alpha.8.4",
+  "lastCheckedUpstreamCommit": "c702d017b2437fd4e304e28628c52626a2394a37",
+  "sourceBaseArchive": "sources/TellyGrid-0.8.4-PG1-source.zip",
+  "sourceBaseSha256": "1ea4d2bb510b7207c1715d619ff5b523b7e92bd1d490ebde940749a0617a7724",
+  "projectorPatch": "maintenance/tv-guide/projector-guy.patch",
+  "releasePackage": "com.projectorguy.guide",
+  "releaseVersion": "1.0.1",
+  "releaseVersionCode": 2,
+  "releaseApk": "apks/ProjectorGuyTVGuide-1.0.1.apk",
+  "releaseSha256": "4abaa29c179931830ea09832ca150090d33168baecad959f678f725b7ff3faed",
+  "releaseSource": "sources/ProjectorGuyTVGuide-1.0.1-source.zip"
+}

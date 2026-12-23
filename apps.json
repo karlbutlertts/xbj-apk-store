@@ -688,23 +688,24 @@
     "name": "TellyGrid TV Guide",
     "abbr": "TG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icons/tellygrid-app.svg",
-    "file": "TellyGrid-0.8.4-PG1.apk",
-    "packageName": "io.github.lozza.tellygrid.speedtest",
-    "versionCode": 13,
-    "versionName": "0.8.4-alpha.8.4-PG1",
+    "file": "ProjectorGuyTVGuide-1.0.1.apk",
+    "packageName": "com.projectorguy.guide",
+    "versionCode": 2,
+    "versionName": "1.0.1",
     "minSdk": 26,
     "category": "Entertainment",
     "tags": [
       "livetv"
     ],
-    "size": "11.0 MB",
+    "size": "11.5 MB",
     "rating": 4.5,
     "color": "linear-gradient(145deg,#7249ac,#201533)",
-    "updated": "14 December 2026",
-    "downloads": "Latest alpha compatibility build",
-    "updatedAt": "2026-12-14T00:00:00Z",
-    "description": "TellyGrid 0.8.4-alpha.8.4, rebuilt for Projector Guy as a non-debug compatibility update. Updates the earlier Projector Guy faster copy while keeping its settings. Separate from the official TellyGrid package. Alpha software may contain bugs.",
-    "heroTitle": "Live TV guide for your XBJ projector"
+    "updated": "23 December 2026",
+    "downloads": "New",
+    "updatedAt": "2026-12-23T00:57:25Z",
+    "description": "Live TV guide for your projector.",
+    "heroTitle": "Live TV guide for your XBJ projector",
+    "sha256": "4abaa29c179931830ea09832ca150090d33168baecad959f678f725b7ff3faed"
   },
   {
     "models": [
