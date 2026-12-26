@@ -1,0 +1,22 @@
+{
+  "versionName": "2.23.32",
+  "versionCode": 210,
+  "packageName": "com.projectorguy.app",
+  "sha256": "9846890f241bc65c12c30a0a95ab76383e5311e1c26405d9d5db8318f0a7ee3f",
+  "bytes": 40405139,
+  "unitTests": 131,
+  "unitFailures": 0,
+  "changes": [
+    "Use provider-supplied programme artwork and saved playback thumbnails on A5 and 360",
+    "Accept genuine provider thumbnails instead of requiring HD dimensions",
+    "Retain verified series artwork and existing optional online lookup"
+  ],
+  "limitations": [
+    "Some apps supply logos instead of programme images; this update cannot recover metadata they do not share",
+    "White 360 not connected for physical testing"
+  ],
+  "deviceValidation": {
+    "black360": "Actual Netflix, YouTube and Prime artwork now visible in history cards",
+    "a5": "In-place install and Home artwork rendering passed; displayed starter programme cards"
+  }
+}
