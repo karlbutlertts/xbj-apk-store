@@ -1,0 +1,31 @@
+{
+  "versionName": "2.23.30",
+  "versionCode": 206,
+  "packageName": "com.projectorguy.app",
+  "bytes": 38356798,
+  "sha256": "984dcefea32d9c7cf933f05a4b444f68a8ea64f76fc8af45b2617caccaf8ade9",
+  "unitTests": 122,
+  "unitFailures": 0,
+  "bundledGuide": {
+    "version": "1.0.1",
+    "versionCode": 2,
+    "sha256": "4abaa29c179931830ea09832ca150090d33168baecad959f678f725b7ff3faed"
+  },
+  "verifiedDevices": [
+    "A5 192.168.1.150",
+    "black360 192.168.1.31"
+  ],
+  "verification": [
+    "360 automatic existing-approval connection",
+    "360 date settings return and one-press Continue",
+    "360 Quick Controls paging",
+    "A5 existing-approval connection"
+  ],
+  "limits": [
+    "Fresh denied install-source permission was not reset or tested",
+    "White360 was not connected for this test batch"
+  ],
+  "excluded": [
+    "Unreliable early-boot Home experiment"
+  ]
+}
