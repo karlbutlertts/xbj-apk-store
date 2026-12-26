@@ -1,0 +1,22 @@
+{
+  "versionName": "2.23.31",
+  "versionCode": 209,
+  "packageName": "com.projectorguy.app",
+  "bytes": 40404463,
+  "sha256": "21ca3f2d53f21200c0d4dd3c2d9583d73508d036ebb05d9c16da21a8852710bf",
+  "unitTests": 127,
+  "unitFailures": 0,
+  "changes": [
+    "Approved poster-collage startup design",
+    "Single Direct Boot HOME entry and verified post-unlock Home preference repair"
+  ],
+  "validation": [
+    "Black 360 two reboots and mains cold start passed for included Home routing",
+    "A5 Home compatibility reboot passed",
+    "Approved artwork preview verified on black 360"
+  ],
+  "limitations": [
+    "White 360 unavailable for physical testing",
+    "Continue Watching artwork investigation is not included"
+  ]
+}
