@@ -1,0 +1,29 @@
+{
+  "versionName": "2.23.33",
+  "versionCode": 212,
+  "packageName": "com.projectorguy.app",
+  "bytes": 40406668,
+  "sha256": "073f242f6b219a67c5264adfb9008094cc0a2d549f239dadb1797bfc064d4ae9",
+  "signerSha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
+  "unitTests": 132,
+  "unitFailures": 0,
+  "changes": [
+    "Restore Custom alongside A5 setup picture presets",
+    "Add matching inline brightness, contrast, colour and sharpness controls with remote navigation",
+    "Cyan glow and label highlight identify the focused slider",
+    "Read back and save Custom values, restoring unsaved preview adjustments on cancellation"
+  ],
+  "deviceValidation": [
+    "A5 Custom factory slider readback and D-pad adjustment passed",
+    "Keep Custom and reopen retained selection and values",
+    "Cyan focus appearance verified on A5"
+  ],
+  "limitations": [
+    "No reboot or cold-start check for the Custom values in this test batch",
+    "360 hardware not tested; vendor-specific picture mode list retained"
+  ],
+  "bundledGuide": {
+    "versionName": "1.0.1",
+    "versionCode": 2
+  }
+}
