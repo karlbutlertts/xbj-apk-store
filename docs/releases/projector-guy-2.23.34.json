@@ -1,0 +1,30 @@
+{
+  "versionName": "2.23.34",
+  "versionCode": 213,
+  "packageName": "com.projectorguy.app",
+  "bytes": 40406727,
+  "sha256": "ca6709852ba54a26dc1f94720ed72cc5780525e97445a5a06281dc697d70ba62",
+  "signerSha256": "e09af7e9cae987c2d610e5f892b96369b417bb18b8b32dcf9d5645736be8334e",
+  "unitTests": 137,
+  "unitFailures": 0,
+  "changes": [
+    "Recognise Marvel Studios branding in Disney title lookups",
+    "Resolve branded The Avengers to the verified 2012 Marvel film",
+    "Accept genuine film posters at native 600x900 or better portrait dimensions",
+    "Retry failed artwork lookups using the corrected matching policy",
+    "Reduce the light and dark hero fades for stronger artwork colour"
+  ],
+  "deviceValidation": [
+    "A5 automatically retrieved correct Avengers poster from title-only Disney metadata",
+    "Correct Avengers image visible in the Continue Watching card and focused hero",
+    "Stronger hero presentation visually checked on A5 dark theme"
+  ],
+  "limitations": [
+    "Light theme fade changed in shared rendering code; not separately photographed in this batch",
+    "360 not online for physical verification"
+  ],
+  "bundledGuide": {
+    "versionName": "1.0.1",
+    "versionCode": 2
+  }
+}
