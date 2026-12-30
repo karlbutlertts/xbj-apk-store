@@ -1,0 +1,25 @@
+{
+  "versionName": "2.23.35",
+  "versionCode": 214,
+  "packageName": "com.projectorguy.app",
+  "bytes": 40821369,
+  "sha256": "b68a706feb84dcf5345dd550f969a548e34c2a070d4cefdae542558c888ff10c",
+  "unitTests": 140,
+  "unitFailures": 0,
+  "changes": [
+    "Verified Disney+ Avengers landscape artwork at 1920x1080",
+    "Request 1920x1080 versions of supported Disney/BBC programme artwork",
+    "Hero image scaling never enlarges low-resolution bitmaps and fits portrait posters intact",
+    "Preserve shared playback artwork up to 1920x1080 instead of reducing it to 960x540",
+    "Retain stronger hero colour and corrected Marvel title matching"
+  ],
+  "limitations": [
+    "Full-HD availability depends on provider artwork; smaller images are not magnified",
+    "360 offline for physical verification"
+  ],
+  "deviceValidation": [
+    "A5 Continue Watching card and hero display verified 1920x1080 Disney Avengers landscape",
+    "Title and detail remain readable with stronger hero colour",
+    "Original 2012 movie identity confirmed against the official Disney+ title page"
+  ]
+}
