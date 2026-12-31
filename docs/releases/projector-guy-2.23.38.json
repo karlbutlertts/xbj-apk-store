@@ -1,0 +1,30 @@
+{
+  "versionCode": 217,
+  "versionName": "2.23.38",
+  "packageName": "com.projectorguy.app",
+  "sha256": "102d33edb713f3d2dea361c55de9dee5841b311b9a59466e48064b626df84bf0",
+  "bytes": 40829561,
+  "unitTests": 145,
+  "unitFailures": 0,
+  "changes": [
+    "360 cinematic hero removes pale image wash with readable light text; retains chosen theme below",
+    "Capture original provider image references and exact media IDs",
+    "Retain YouTube creator for exact title-and-channel identification",
+    "Use verified 1280x720 YouTube thumbnail when available; reject ambiguous matches",
+    "Prefer official Netflix title-page landscape images over small playback posters",
+    "Keep cached artwork and fallback when original or exact identity is unavailable",
+    "Update artwork opt-in description to name the public providers used"
+  ],
+  "deviceValidation": [
+    "Black 360 actual saved YouTube test upgraded from 426x239 to verified 1280x720",
+    "Black 360 Netflix test upgraded from 304x426 poster to official 1200x633 landscape",
+    "Exact lookups validated on 360 without root, accounts or private provider databases",
+    "A5 and black 360 in-place update; no app data reset"
+  ],
+  "limitations": [
+    "Provider artwork availability varies; does not promise full HD for every programme",
+    "Older YouTube entries lacking a creator may require replay to identify exactly",
+    "Netflix episode-only titles may remain unidentified without the parent series; A5 existing series helper retained",
+    "White 360 offline and not physically tested"
+  ]
+}
