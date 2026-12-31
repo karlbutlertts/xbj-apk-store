@@ -1,0 +1,34 @@
+{
+  "versionCode": 218,
+  "versionName": "2.23.39",
+  "packageName": "com.projectorguy.app",
+  "sha256": "d1d724a05e9d2cb9d0587195fb6d62b212dd774a29af51cde2d25f36089bf69f",
+  "bytes": 41339203,
+  "unitTests": 153,
+  "unitFailures": 0,
+  "publishedAt": "2026-12-31T18:29:26Z",
+  "changes": [
+    "Shared verified Disney+ The Lowdown artwork for existing and new history",
+    "Match 360 light-mode hero rendering to A5; preserve dark mode",
+    "Normalise verified artwork titles, including The Avengers and The Grinch",
+    "360 phone remote uses buttons only; A5 gesture modes retained",
+    "Recover factory phone receiver through exported factory Home when needed without changing the default Home",
+    "Add safe horizontal padding to receiver startup screen",
+    "Retain stock Netflix focus outside custom login and cursor modes",
+    "Support click-only remote input without duplicate gesture clicks"
+  ],
+  "validation": [
+    "153 Android unit tests passed",
+    "Phone remote mode and click-only event regression checks passed",
+    "APK signing certificate matches existing public release",
+    "A5 actual phone: Prime Right, Select, Back and Home observed",
+    "A5 actual phone: YouTube directions, Back and Home observed",
+    "A5 Netflix Home observed; profile directional navigation failed"
+  ],
+  "limitations": [
+    "Netflix navigation remains an outstanding known issue; user explicitly authorised release with this unresolved",
+    "Full cross-app and post-reboot remote acceptance testing is not complete",
+    "White 360 was offline and not physically tested",
+    "Original HD artwork availability varies by provider and exact title identification"
+  ]
+}
