@@ -1,0 +1,25 @@
+{
+  "versionName": "2.23.36",
+  "versionCode": 215,
+  "packageName": "com.projectorguy.app",
+  "sha256": "ea072f1507feceb00336ae8926fb6cdfd145edfc3af813923de509d5e9dbb3cc",
+  "bytes": 40822313,
+  "unitTests": 141,
+  "unitFailures": 0,
+  "changes": [
+    "360 Home connection failures open customer instructions instead of socket errors",
+    "Connection settings button, automatic return check, remembered choice and manual retry",
+    "Artwork matrices recalculate when images arrive",
+    "Full-frame hero artwork across all provider image sizes",
+    "Reduced middle and right theme overlay for stronger artwork colour"
+  ],
+  "limitations": [
+    "Source image resolution depends on provider; small thumbnails can remain soft",
+    "White 360 offline; A5 and black 360 validated"
+  ],
+  "deviceValidation": [
+    "A5 YouTube, Beeb and Disney Forky hero backgrounds verified",
+    "Black 360 full-size hero artwork confirmed",
+    "Black 360 connection guide visible and remote-focusable"
+  ]
+}
