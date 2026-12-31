@@ -29,9 +29,9 @@
     "name": "Projector Guy App",
     "abbr": "PG",
     "icon": "https://raw.githubusercontent.com/karlbutlertts/xbj-apk-store/main/icon-512.png",
-    "file": "ProjectorGuyApp-2.23.40.apk",
+    "file": "ProjectorGuyApp-2.23.41.apk",
     "packageName": "com.projectorguy.app",
-    "versionCode": 219,
+    "versionCode": 220,
     "category": "Tools",
     "tags": [
       "tools"
@@ -41,9 +41,9 @@
     "color": "linear-gradient(145deg,#5aa6ff,#2563d6)",
     "updated": "31 December 2026",
     "downloads": "Projector Guy OS \u00b7 one app for A5 Pro and XBJ 360",
-    "updatedAt": "2026-12-31T19:39:38Z",
-    "versionName": "2.23.40",
-    "sha256": "6b56281f45f1532e9e69ab211b14c9eafd6ff0eb083c170911950cd65eadc29f",
+    "updatedAt": "2026-12-31T20:00:26Z",
+    "versionName": "2.23.41",
+    "sha256": "8442d0e53864b97d57a200299da55f79f3d3fe6b3e8c6d3f4e08ef1ee4b4b7d1",
     "notes": "Setup selects downloads for your A5 Pro or XBJ 360 and improves APK signing checks on the 360.",
     "minSdk": 21
   },

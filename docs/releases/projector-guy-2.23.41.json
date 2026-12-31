@@ -1,0 +1,22 @@
+{
+  "versionCode": 220,
+  "versionName": "2.23.41",
+  "packageName": "com.projectorguy.app",
+  "sha256": "8442d0e53864b97d57a200299da55f79f3d3fe6b3e8c6d3f4e08ef1ee4b4b7d1",
+  "bytes": 41342653,
+  "unitTests": 170,
+  "unitFailures": 0,
+  "publishedAt": "2026-12-31T20:00:26Z",
+  "changes": [
+    "Recover the verified black 360 factory phone receiver when Home gains window focus after boot"
+  ],
+  "validation": [
+    "170 Android unit tests passed",
+    "A5 phone remote and Netflix source files unchanged",
+    "Black 360 automatic receiver recovery and actual paired phone navigation passed after reboot"
+  ],
+  "limitations": [
+    "Vendor Netflix helper scroll-highlight drift remains unresolved",
+    "White 360 not tested; receiver recovery is limited to verified black360 firmware"
+  ]
+}
