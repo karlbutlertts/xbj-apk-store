@@ -1,0 +1,27 @@
+{
+  "versionCode": 223,
+  "versionName": "2.23.44",
+  "packageName": "com.projectorguy.app",
+  "sha256": "01304889956e2601232536f23d60f224a8602eab21a9abb4c47e3c116ec852df",
+  "bytes": 41343025,
+  "unitTests": 175,
+  "unitFailures": 0,
+  "publishedAt": "2027-01-01T23:40:43Z",
+  "source": "sources/ProjectorGuyApp-2.23.44-source.zip",
+  "sourceSha256": "f3570dafde32b536be83f7c0949c92d5e70b5478fe3cc766d7ecc8f719d58661",
+  "changes": [
+    "Bound YouTube artwork search to results and omit irrelevant renderer metadata so exact matches survive the existing traversal limit",
+    "Retry saved artwork lookups using a new cache epoch"
+  ],
+  "validation": [
+    "175 unit checks passed",
+    "Captured public YouTube response resolves the exact title and creator",
+    "Existing A5 saved entry upgraded to verified 1280x720 YouTube artwork; Home card and hero image verified",
+    "A5 Netflix and phone remote source unchanged from build 219",
+    "Built from public 220; private 360 Netflix candidate excluded"
+  ],
+  "limitations": [
+    "360 device validation not performed for this artwork-only change",
+    "YouTube artwork resolution depends on available original thumbnails; no upscaling promise"
+  ]
+}
